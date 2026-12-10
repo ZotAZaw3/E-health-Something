@@ -5,7 +5,7 @@ const sizeOf = (p) => { const b = require("fs").readFileSync(p); return { w: b.r
 const ROOT = "/mnt/project-files/ehealth-ea/";
 const EXP = ROOT + "02-models/exports/";
 const SHOT = ROOT + "04-prototype/screenshots/";
-const OUT = process.argv[2] || "/tmp/build/Slides-BTL-EHealth-HUST-4x3.pptx";
+const OUT = process.argv[2] || "/tmp/build/v2/Slides-BTL-EHealth-HUST-4x3.pptx";
 
 const THEME = {
   name: "HUST Red",
@@ -53,7 +53,7 @@ pres.defineSlideMaster({
   objects: [
     ...logo(0.5, 0.35, 0.55, false),
     { line: { x: 0.5, y: 6.95, w: 9.0, h: 0, line: { color: RED, width: 1 } } },
-    { text: { text: "ĐẠI HỌC BÁCH KHOA HÀ NỘI · BTL Kiến trúc HTTT 2026", options: { x: 0.5, y: 7.0, w: 6.5, h: 0.3, fontSize: 10, color: GREY, margin: 0 } } },
+    { text: { text: "ĐẠI HỌC BÁCH KHOA HÀ NỘI · Kiến trúc hệ thống thông tin 2026", options: { x: 0.5, y: 7.0, w: 6.5, h: 0.3, fontSize: 10, color: GREY, margin: 0 } } },
     { text: { text: "ONE LOVE. ONE FUTURE.", options: { x: 6.2, y: 7.0, w: 2.7, h: 0.3, fontSize: 10, bold: true, color: RED, align: "right", margin: 0 } } },
     { placeholder: { options: { name: "title", type: "title", x: 1.2, y: 0.3, w: 8.3, h: 0.7, fontSize: 24, bold: true, color: DARK, valign: "middle", align: "left", margin: 0 }, text: "" } },
   ],
@@ -78,54 +78,54 @@ const bullets = (items, opt = {}) => items.map((t, i) => {
   return runs.map((r, j) => ({ text: r.text, options: { ...(r.options || {}), bullet: j === 0 ? { indent: 14 } : undefined, breakLine: j === runs.length - 1 && i < items.length - 1, paraSpaceAfter: 6, ...opt } }));
 }).flat();
 
-// ---------- 1. Title ----------
+const HDR = { bold: true, color: "FFFFFF", fill: { color: RED }, fontSize: 13 };
+const cl = (t, o = {}) => ({ text: t, options: { fontSize: 13, color: TXT, valign: "middle", ...o } });
+const BORDER = { type: "solid", pt: 0.5, color: "D9D9D9" };
+
+// 1. Title
 pres.addSection({ title: "Mở đầu" });
 {
   const s = pres.addSlide({ masterName: "HUST Title", sectionTitle: "Mở đầu" });
-  s.addText("E-Health ngoại trú", { placeholder: "title" });
+  s.addText("Y tế điện tử cho phòng khám ngoại trú", { placeholder: "title", fontSize: 34 });
   s.addText([
-    { text: "Kiến trúc hệ thống thông tin cho Phòng khám Đa khoa An Tâm: đặt lịch, tiếp đón, khám, kê đơn điện tử, kết nối nhà thuốc, phân quyền và lưu vết", options: { breakLine: true, paraSpaceAfter: 14 } },
+    { text: "Thiết kế hệ thống cho Phòng khám Đa khoa An Tâm: đặt lịch, tiếp đón, khám, kê đơn điện tử, gửi đơn tới nhà thuốc, phân quyền và ghi nhật ký truy cập", options: { breakLine: true, paraSpaceAfter: 14 } },
     { text: "Bài tập lớn 2026 · Học phần Kiến trúc hệ thống thông tin và ứng dụng", options: { fontSize: 14, color: "F3C9CD", breakLine: true } },
-    { text: "Biến thể [A / B / C] · Nhóm [__] · GVHD: [__]", options: { fontSize: 14, color: "F3C9CD", breakLine: true } },
-    { text: "TV1 [Họ tên – MSSV] · TV2 [Họ tên – MSSV] · TV3 [Họ tên – MSSV]", options: { fontSize: 14, color: "F3C9CD" } },
+    { text: "Biến thể [A / B / C] · Nhóm [__] · Giảng viên hướng dẫn: [__]", options: { fontSize: 14, color: "F3C9CD", breakLine: true } },
+    { text: "[Họ tên – MSSV] · [Họ tên – MSSV] · [Họ tên – MSSV]", options: { fontSize: 14, color: "F3C9CD" } },
   ], { placeholder: "body" });
-  s.addNotes("Mở đầu (TV1, ~20 giây). Giới thiệu nhóm, đề tài III E-Health ngoại trú và biến thể được giao.");
+  s.addNotes("Em chào thầy cô. Nhóm em gồm ba bạn [đọc tên]. Đề tài của nhóm là thiết kế hệ thống y tế điện tử cho một phòng khám ngoại trú, tức là phòng khám chỉ khám rồi cho về, không nằm viện. Nhóm được giao biến thể [A/B/C].");
 }
 
-// ---------- 2. Team & AI ----------
+// 2. Team + AI
 {
-  const s = content("Mở đầu", "Phân công nhóm và công cụ AI đã dùng");
-  const hdr = { bold: true, color: "FFFFFF", fill: { color: RED }, fontSize: 13 };
-  const cell = (t, o = {}) => ({ text: t, options: { fontSize: 13, color: TXT, valign: "middle", ...o } });
-  const rows = [
-    [{ text: "Thành viên", options: hdr }, { text: "Phụ trách chính", options: hdr }, { text: "Trình bày", options: hdr }],
-    [cell("TV1 [__]", { bold: true }), cell("Bối cảnh, Motivation, Chiến lược, Nghiệp vụ, BPMN"), cell("Slide 3–5")],
-    [cell("TV2 [__]", { bold: true }), cell("Ứng dụng & Dữ liệu, ADR-001, ADR-004, ma trận truy vết"), cell("Slide 6, 8, 10")],
-    [cell("TV3 [__]", { bold: true }), cell("Công nghệ, ADR-002, ADR-003, lộ trình, rủi ro, prototype"), cell("Slide 7, 9, 11, 12")],
-    [cell("Cả nhóm", { bold: true }), cell("Mô hình Archi tổng hợp, tình huống thay đổi, báo cáo, 63 ca kiểm thử chạy chéo"), cell("Hỏi đáp")],
-  ];
-  s.addTable(rows, { x: 0.5, y: 1.25, w: 9.0, colW: [1.5, 5.8, 1.7], rowH: 0.48, border: { type: "solid", pt: 0.5, color: "D9D9D9" }, fill: { color: "FFFFFF" }, objectName: "Bảng phân công" });
-
+  const s = content("Mở đầu", "Ai làm phần nào, nhóm dùng AI ra sao");
+  s.addTable([
+    [{ text: "Thành viên", options: HDR }, { text: "Phụ trách", options: HDR }, { text: "Trình bày", options: HDR }],
+    [cl("[Thành viên 1]", { bold: true }), cl("Bối cảnh, mục tiêu, quy trình khám bệnh"), cl("Slide 3–5")],
+    [cl("[Thành viên 2]", { bold: true }), cl("Phần mềm và dữ liệu, cách gửi đơn tới nhà thuốc, cách lưu đơn"), cl("Slide 6, 8, 10")],
+    [cl("[Thành viên 3]", { bold: true }), cl("Máy chủ, phân quyền, nhật ký, kế hoạch triển khai, rủi ro, bản chạy thử"), cl("Slide 7, 9, 11, 12")],
+    [cl("Cả nhóm", { bold: true }), cl("Ghép mô hình, viết báo cáo, chạy chéo 63 bài kiểm thử"), cl("Hỏi đáp")],
+  ], { x: 0.5, y: 1.25, w: 9.0, colW: [1.9, 5.4, 1.7], rowH: 0.48, border: BORDER, fill: { color: "FFFFFF" }, objectName: "Bảng phân công" });
   card(s, 0.5, 4.05, 9.0, 2.3, TINT, "Khối công cụ AI");
-  s.addText("Công cụ AI: Claude (Anthropic), qua Claude Code và dự án claude.ai", { isTextBox: true, x: 0.75, y: 4.2, w: 8.5, h: 0.4, fontSize: 15, bold: true, color: DARK, margin: 0 });
+  s.addText("Công cụ AI duy nhất: Claude (của công ty Anthropic)", { isTextBox: true, x: 0.75, y: 4.2, w: 8.5, h: 0.4, fontSize: 15, bold: true, color: DARK, margin: 0 });
   s.addText(bullets([
-    [{ text: "AI làm: ", options: { bold: true } }, { text: "tóm tắt đề, soạn nháp catalog và ADR, sinh script mô hình Archi/BPMN, mock server, 63 ca kiểm thử, ghép báo cáo" }],
-    [{ text: "Nhóm làm: ", options: { bold: true } }, { text: "chốt giả định, trọng số và quyết định ADR, thứ tự lộ trình; nhập mô hình vào Archi và kiểm tra quan hệ" }],
-    [{ text: "Kiểm soát: ", options: { bold: true } }, { text: "đối chiếu căn cứ pháp lý, ký pháp ArchiMate với bài giảng; mỗi người giải thích được phần mình" }],
+    [{ text: "AI làm: ", options: { bold: true } }, { text: "tóm tắt đề, viết nháp tài liệu, viết chương trình vẽ sơ đồ, làm bản chạy thử và bài kiểm thử" }],
+    [{ text: "Nhóm làm: ", options: { bold: true } }, { text: "chọn giả định, chốt mọi quyết định thiết kế và thứ tự triển khai, kiểm tra sơ đồ" }],
+    [{ text: "Kiểm tra lại: ", options: { bold: true } }, { text: "so điều luật và cách vẽ sơ đồ với nguồn chính thức, bài giảng" }],
   ], { fontSize: 14, color: TXT }), { isTextBox: true, x: 0.75, y: 4.65, w: 8.5, h: 1.6, valign: "top", margin: 0 });
-  caption(s, "Chi tiết ở báo cáo mục 1.5 (phân công) và 1.6 (công cụ AI)");
-  s.addNotes("TV1 (~40 giây). Giới thiệu ai phụ trách phần nào và ai trình bày slide nào. Nói rõ: nhóm chỉ dùng Claude; AI soạn nháp và sinh mã, nhóm chốt mọi quyết định kiến trúc và đối chiếu nguồn.");
+  caption(s, "Chi tiết ở báo cáo mục 1.5 và 1.6");
+  s.addNotes("Nhóm chia việc theo ba phần. Bạn thứ nhất lo bối cảnh, mục tiêu và quy trình khám. Bạn thứ hai lo phần mềm, dữ liệu và cách gửi đơn thuốc. Bạn thứ ba lo máy chủ, bảo mật, kế hoạch triển khai và bản chạy thử. Về AI, nhóm chỉ dùng Claude. AI giúp viết nháp và viết chương trình; còn quyết định chọn phương án nào là do nhóm bàn và chốt, và nhóm kiểm tra lại những chỗ AI có thể sai như số hiệu văn bản luật.");
 }
 
-// ---------- 3. Context ----------
-pres.addSection({ title: "Tầm nhìn & Nghiệp vụ" });
+// 3. Context
+pres.addSection({ title: "Vấn đề và mục tiêu" });
 {
-  const s = content("Tầm nhìn & Nghiệp vụ", "Bối cảnh: hai cơ sở, chuỗi giấy, phần mềm rời rạc");
+  const s = content("Vấn đề và mục tiêu", "Phòng khám hôm nay: giấy tờ và phần mềm rời rạc");
   const stats = [
-    ["500", "lượt khám/ngày ở 2 cơ sở, 45% dồn vào 7h–10h"],
-    ["70′", "chờ trung bình giờ cao điểm; 60% đến không hẹn"],
-    ["3%", "đơn phải sửa; chưa có cảnh báo dị ứng, tương tác"],
-    ["0", "nhật ký truy cập hồ sơ; tài khoản dùng chung theo quầy"],
+    ["500", "lượt khám mỗi ngày ở 2 cơ sở; gần một nửa dồn vào 7–10 giờ sáng"],
+    ["70′", "bệnh nhân chờ trung bình giờ cao điểm; 60% đến không hẹn trước"],
+    ["3%", "đơn thuốc phải sửa; chưa có máy cảnh báo dị ứng, thuốc kỵ nhau"],
+    ["0", "dòng ghi lại ai đã xem hồ sơ; nhân viên dùng chung tài khoản"],
   ];
   stats.forEach(([big, lab], i) => {
     const x = 0.5 + (i % 2) * 4.6, y = 1.3 + Math.floor(i / 2) * 1.75;
@@ -134,196 +134,188 @@ pres.addSection({ title: "Tầm nhìn & Nghiệp vụ" });
     s.addText(lab, { isTextBox: true, x: x + 1.85, y: y + 0.15, w: 2.4, h: 1.25, fontSize: 14, color: TXT, valign: "middle", margin: 0 });
   });
   s.addText([
-    { text: "Ràng buộc quyết định: ", options: { bold: true, color: DARK } },
-    { text: "kê đơn điện tử bắt buộc từ 01/01/2026 (TT 26/2025/TT-BYT) nên CS2 đang vi phạm; dữ liệu sức khỏe là dữ liệu nhạy cảm theo Luật Bảo vệ dữ liệu cá nhân 2025." },
+    { text: "Vì sao phải làm ngay: ", options: { bold: true, color: DARK } },
+    { text: "từ 01/01/2026 Bộ Y tế bắt buộc kê đơn điện tử, mà cơ sở 2 vẫn kê đơn bằng tay. Hồ sơ sức khỏe là dữ liệu nhạy cảm, luật bắt buộc phải bảo vệ." },
   ], { isTextBox: true, x: 0.5, y: 4.95, w: 9.0, h: 1.2, fontSize: 15, color: TXT, valign: "top", margin: 0 });
-  caption(s, "CS1 dùng HIS-Lite, CS2 dùng ClinicSoft · 2 nhà thuốc nội bộ + 6 đối tác · số liệu hiện trạng là giả định có chủ đích (ASSUMP-09)");
-  s.addNotes("TV1 (~50 giây). Phòng khám hư cấu An Tâm, hai cơ sở với hai phần mềm khác nhau, lịch hẹn trên Google Sheet, bệnh án giấy. Bốn con số là điểm đau. Ràng buộc pháp lý khiến kê đơn điện tử phải đi đầu.");
+  caption(s, "Phòng khám là giả định của nhóm · 2 cơ sở dùng 2 phần mềm khác nhau · 2 nhà thuốc riêng + 6 nhà thuốc đối tác");
+  s.addNotes("Phòng khám An Tâm là phòng khám giả định, có hai cơ sở, mỗi cơ sở dùng một phần mềm khác nhau. Lịch hẹn ghi trên bảng tính, bệnh án vẫn là giấy. Bốn con số trên slide là bốn nỗi đau: đông, chờ lâu, đơn thuốc hay sai, và không biết ai đã xem hồ sơ bệnh nhân. Điều quan trọng nhất là luật: từ đầu năm 2026 bắt buộc kê đơn điện tử, mà cơ sở 2 chưa làm, tức là đang vi phạm. Vì vậy việc này phải làm trước.");
 }
 
-// ---------- 4. Goals & strategy ----------
+// 4. Goals
 {
-  const s = content("Tầm nhìn & Nghiệp vụ", "Năm mục tiêu đo được và năng lực cần xây");
-  const hdr = { bold: true, color: "FFFFFF", fill: { color: RED }, fontSize: 13 };
-  const c = (t, o = {}) => ({ text: t, options: { fontSize: 13, color: TXT, valign: "middle", ...o } });
+  const s = content("Vấn đề và mục tiêu", "Năm mục tiêu, mỗi mục tiêu đều đo được");
   s.addTable([
-    [{ text: "Goal", options: hdr }, { text: "Outcome đo sau triển khai", options: hdr }],
-    [c("G-01 Giảm thời gian chờ", { bold: true }), c("Chờ ≤ 45 phút; ≥ 60% lượt có hẹn")],
-    [c("G-02 An toàn kê đơn", { bold: true }), c("100% đơn có kiểm tra; đơn phải sửa ≤ 0,5%")],
-    [c("G-03 Bảo mật, truy vết", { bold: true }), c("100% truy cập có log bất biến; 0 tài khoản chung")],
-    [c("G-04 Liên thông đơn", { bold: true }), c("≥ 95% đơn tới nhà thuốc ≤ 5 phút")],
-    [c("G-05 Hồ sơ thống nhất", { bold: true }), c("Mỗi bệnh nhân một hồ sơ dùng chung")],
-  ], { x: 0.5, y: 1.25, w: 9.0, colW: [3.2, 5.8], rowH: 0.4, border: { type: "solid", pt: 0.5, color: "D9D9D9" }, objectName: "Bảng Goal-Outcome" });
-
-  s.addText("Năng lực mới, theo thứ tự xây (COA-01 “tuân thủ trước, tối ưu sau”)", { isTextBox: true, x: 0.5, y: 3.9, w: 9, h: 0.35, fontSize: 15, bold: true, color: DARK, margin: 0 });
-  const caps = [["1", "CAP-04", "Kê đơn an toàn"], ["2", "CAP-06", "Kiểm soát truy cập & lưu vết"], ["3", "CAP-01", "Lịch hẹn & công suất"], ["4", "CAP-05", "Liên thông đơn & cấp thuốc"]];
-  caps.forEach(([k, code, name], i) => {
+    [{ text: "Mục tiêu", options: HDR }, { text: "Đo bằng gì sau khi làm xong", options: HDR }],
+    [cl("Bớt phải chờ", { bold: true }), cl("Chờ không quá 45 phút; ít nhất 60% lượt khám có hẹn")],
+    [cl("Kê đơn an toàn", { bold: true }), cl("Mọi đơn được máy kiểm tra; đơn phải sửa dưới 0,5%")],
+    [cl("Bảo mật hồ sơ", { bold: true }), cl("Mọi lần xem hồ sơ đều được ghi lại; hết tài khoản dùng chung")],
+    [cl("Gửi đơn tới nhà thuốc", { bold: true }), cl("95% đơn tới nhà thuốc trong vòng 5 phút")],
+    [cl("Một hồ sơ duy nhất", { bold: true }), cl("Mỗi bệnh nhân một hồ sơ, dùng chung cho cả 2 cơ sở")],
+  ], { x: 0.5, y: 1.25, w: 9.0, colW: [2.8, 6.2], rowH: 0.4, border: BORDER, objectName: "Bảng mục tiêu" });
+  s.addText("Thứ tự xây: làm đúng luật và an toàn trước, làm nhanh tiện sau", { isTextBox: true, x: 0.5, y: 3.9, w: 9, h: 0.35, fontSize: 15, bold: true, color: DARK, margin: 0 });
+  const caps = [["1", "Kê đơn an toàn"], ["2", "Phân quyền và ghi nhật ký"], ["3", "Đặt lịch hẹn"], ["4", "Gửi đơn tới nhà thuốc"]];
+  caps.forEach(([k, name], i) => {
     const x = 0.5 + i * 2.3, y = 4.4;
-    card(s, x, y, 2.1, 1.75, TINT, "Năng lực " + code);
+    card(s, x, y, 2.1, 1.75, TINT, "Bước " + k);
     s.addShape(pres.shapes.OVAL, { x: x + 0.2, y: y + 0.2, w: 0.5, h: 0.5, fill: { color: RED }, line: { color: RED }, objectName: "Số thứ tự " + k });
     s.addText(k, { isTextBox: true, x: x + 0.2, y: y + 0.2, w: 0.5, h: 0.5, fontSize: 16, bold: true, color: "FFFFFF", align: "center", valign: "middle", margin: 0 });
-    s.addText([{ text: code, options: { bold: true, color: RED, breakLine: true } }, { text: name, options: { color: TXT } }], { isTextBox: true, x: x + 0.2, y: y + 0.8, w: 1.75, h: 0.85, fontSize: 14, valign: "top", margin: 0 });
+    s.addText(name, { isTextBox: true, x: x + 0.2, y: y + 0.8, w: 1.75, h: 0.85, fontSize: 15, bold: true, color: TXT, valign: "top", margin: 0 });
   });
-  caption(s, "V-MOT-1/2, V-STR-1/2/3 · 8 nguyên tắc, nổi bật PR-01 an toàn người bệnh, PR-04 mọi truy cập để lại vết, PR-05 không ghi đè");
-  s.addNotes("TV1 (~50 giây). Mỗi Goal có một Outcome đo được (Goal là định hướng, con số đặt ở Outcome). Bản đồ năng lực: kê đơn an toàn và kiểm soát truy cập đi trước vì là nghĩa vụ pháp lý và rủi ro lớn nhất; đặt lịch đứng sau vì cần dữ liệu bệnh nhân sạch.");
+  caption(s, "Nguyên tắc số một: an toàn người bệnh trên hết · mọi lần truy cập đều để lại dấu vết · không bao giờ ghi đè dữ liệu khám chữa bệnh");
+  s.addNotes("Nhóm đặt năm mục tiêu, và mục tiêu nào cũng có con số để đo, ví dụ chờ không quá 45 phút. Phía dưới là thứ tự xây. Nhóm làm kê đơn an toàn và bảo mật trước, vì đó là yêu cầu của luật và là rủi ro lớn nhất. Đặt lịch hẹn tuy là thứ bệnh nhân thấy rõ nhất, nhưng cần dữ liệu bệnh nhân sạch trước, nên để sau.");
 }
 
-// ---------- 5. BPMN ----------
+// 5. Process
 {
-  const s = content("Tầm nhìn & Nghiệp vụ", "Nghiệp vụ: một luồng từ đặt lịch đến nhận thuốc");
-  fit(s, EXP + "BPMN-01-kham-ngoai-tru.png", 0.5, 1.2, 9.0, 3.6, "BPMN-01 khám ngoại trú");
-  const steps = ["BP-01 Đặt lịch", "BP-02 Tiếp đón", "BP-03 Khám", "BP-04 Kê đơn ĐT", "BP-05 Cấp thuốc"];
+  const s = content("Vấn đề và mục tiêu", "Quy trình: từ đặt lịch đến nhận thuốc");
+  fit(s, EXP + "BPMN-01-kham-ngoai-tru.png", 0.5, 1.2, 9.0, 3.6, "Sơ đồ quy trình khám ngoại trú");
+  const steps = ["Đặt lịch", "Tiếp đón", "Khám", "Kê đơn", "Nhận thuốc"];
   steps.forEach((t, i) => {
     const x = 0.5 + i * 1.84;
     s.addShape(pres.shapes.CHEVRON, { x, y: 5.0, w: 1.78, h: 0.6, fill: { color: i === 3 ? RED : TINT }, line: { color: i === 3 ? RED : TINT }, objectName: "Bước " + t });
-    s.addText(t, { isTextBox: true, x: x + 0.2, y: 5.0, w: 1.45, h: 0.6, fontSize: 11, bold: true, color: i === 3 ? "FFFFFF" : DARK, align: "center", valign: "middle", margin: 0 });
+    s.addText(t, { isTextBox: true, x: x + 0.2, y: 5.0, w: 1.45, h: 0.6, fontSize: 13, bold: true, color: i === 3 ? "FFFFFF" : DARK, align: "center", valign: "middle", margin: 0 });
   });
-  s.addText("Vòng “Có cảnh báo?” quay lại lập đơn; mỗi task mang mã BP-0x.y trùng với phần tử ArchiMate. Ngoại lệ theo biến thể ở BPMN-02[A/B/C].", { isTextBox: true, x: 0.5, y: 5.75, w: 9, h: 0.65, fontSize: 14, color: TXT, valign: "top", margin: 0 });
-  caption(s, "BPMN-01 kham-ngoai-tru · V-BUS-0 Baseline, V-BUS-1 Target");
-  s.addNotes("TV1 (~50 giây). Đi theo luồng 5 bước. Nhấn vòng lặp cảnh báo dị ứng/tương tác ở bước kê đơn. Cổng BHXH và hệ thống quốc gia là pool đóng. Nêu BPMN ngoại lệ ứng với biến thể được giao.");
+  s.addText("Ở bước kê đơn, máy tự kiểm tra dị ứng và thuốc kỵ nhau. Nếu có cảnh báo, bác sĩ phải sửa đơn rồi mới phát hành được.", { isTextBox: true, x: 0.5, y: 5.75, w: 9, h: 0.65, fontSize: 14, color: TXT, valign: "top", margin: 0 });
+  caption(s, "Sơ đồ vẽ theo chuẩn BPMN · có thêm sơ đồ riêng cho tình huống bất thường của biến thể");
+  s.addNotes("Đây là quy trình khám một lượt, gồm năm bước: đặt lịch, tiếp đón, khám, kê đơn, nhận thuốc. Mỗi làn ngang trên sơ đồ là một người hoặc một bộ phận. Chỗ quan trọng là bước kê đơn: máy kiểm tra bệnh nhân có dị ứng không, các thuốc có kỵ nhau không. Nếu có vấn đề thì quay lại sửa đơn. Nhóm cũng vẽ thêm một sơ đồ cho tình huống bất thường của biến thể được giao.");
 }
 
-// ---------- 6. App & data ----------
-pres.addSection({ title: "Ứng dụng, Dữ liệu, Công nghệ" });
+// 6. Software & data
+pres.addSection({ title: "Thiết kế" });
 {
-  const s = content("Ứng dụng, Dữ liệu, Công nghệ", "Ứng dụng và dữ liệu: một cửa ra ngoài");
-  fit(s, EXP + "V-APP-1.png", 0.5, 1.2, 9.0, 3.6, "V-APP-1 hợp tác ứng dụng");
-  const pts = [["11", "thành phần mới; HIS-Lite và ClinicSoft chỉ giữ thu ngân, BHYT"], ["1", "cổng AC-PharmacyGateway cho mọi đơn ra nhà thuốc và hệ thống quốc gia"], ["FHIR", "R4 để trao đổi; mỗi Data Object có một nguồn chuẩn"]];
+  const s = content("Thiết kế", "Phần mềm và dữ liệu: chỉ một cửa ra ngoài");
+  fit(s, EXP + "V-APP-1.png", 0.5, 1.2, 9.0, 3.6, "Sơ đồ các phần mềm làm việc với nhau");
+  const pts = [["11", "phần mềm mới; 2 phần mềm cũ chỉ còn làm thu tiền và bảo hiểm"], ["1", "cổng duy nhất gửi đơn ra nhà thuốc và lên hệ thống quốc gia"], ["1", "nơi gốc cho mỗi loại dữ liệu; trao đổi theo chuẩn y tế quốc tế"]];
   pts.forEach(([b, t], i) => {
     const x = 0.5 + i * 3.05;
     card(s, x, 5.0, 2.85, 1.35, TINT, "Ý chính " + (i + 1));
-    s.addText([{ text: b + " ", options: { fontSize: 22, bold: true, color: RED } }, { text: t, options: { fontSize: 13, color: TXT } }], { isTextBox: true, x: x + 0.15, y: 5.08, w: 2.6, h: 1.2, valign: "middle", margin: 0 });
+    s.addText([{ text: b + " ", options: { fontSize: 24, bold: true, color: RED } }, { text: t, options: { fontSize: 13, color: TXT } }], { isTextBox: true, x: x + 0.15, y: 5.08, w: 2.6, h: 1.2, valign: "middle", margin: 0 });
   });
-  caption(s, "V-APP-1 hợp tác ứng dụng · V-APP-2 sử dụng ứng dụng · V-DATA-1/2 dữ liệu", 6.5);
-  s.addNotes("TV2 (~50 giây). Giải thích Flow (đơn chảy theo sự kiện từ AC-ePrescription sang gateway) và Serving (gọi dịch vụ). Nhà thuốc không đọc CSDL chung, chỉ đi qua gateway. Dữ liệu một nguồn chuẩn, FHIR R4.");
+  caption(s, "Mỗi hộp xanh là một phần mềm, mũi tên là dữ liệu đi từ đâu tới đâu", 6.5);
+  s.addNotes("Slide này cho thấy các phần mềm nói chuyện với nhau thế nào. Có 11 phần mềm mới. Hai phần mềm cũ không bỏ hẳn, chỉ giữ lại để thu tiền và làm bảo hiểm. Điểm chính là: mọi đơn thuốc đi ra ngoài, tới nhà thuốc hay lên hệ thống quốc gia, đều phải qua một cổng duy nhất. Như vậy dễ kiểm soát, và thêm nhà thuốc mới thì chỉ cần nối vào cổng, không phải sửa phần mềm bên trong. Mỗi loại dữ liệu chỉ có một nơi gốc, để không có hai bản khác nhau.");
 }
 
-// ---------- 7. Tech ----------
+// 7. Infra
 {
-  const s = content("Ứng dụng, Dữ liệu, Công nghệ", "Công nghệ: đám mây riêng trong nước, chia vùng");
-  fit(s, EXP + "V-TECH-1.png", 0.5, 1.2, 5.6, 3.6, "V-TECH-1 hạ tầng mục tiêu", "left");
+  const s = content("Thiết kế", "Máy chủ: thuê đám mây riêng trong nước");
+  fit(s, EXP + "V-TECH-1.png", 0.5, 1.2, 5.6, 3.6, "Sơ đồ máy chủ", "left");
   s.addText(bullets([
-    [{ text: "DMZ: ", options: { bold: true } }, { text: "WAF, API Gateway thực thi chính sách" }],
-    [{ text: "App: ", options: { bold: true } }, { text: "cụm 3 VM container, scale ngang" }],
-    [{ text: "Data: ", options: { bold: true } }, { text: "CSDL bản sao, hàng đợi bền, kho WORM" }],
-    [{ text: "Security: ", options: { bold: true } }, { text: "IdP + MFA, PDP, KMS ký số" }],
-    [{ text: "DR: ", options: { bold: true } }, { text: "vùng 2, RPO ≤ 15′, RTO ≤ 4h" }],
+    [{ text: "Vùng ngoài: ", options: { bold: true } }, { text: "tường lửa, cổng kiểm soát mọi yêu cầu" }],
+    [{ text: "Vùng ứng dụng: ", options: { bold: true } }, { text: "3 máy ảo, đông thì thêm máy" }],
+    [{ text: "Vùng dữ liệu: ", options: { bold: true } }, { text: "có bản sao, kho không xóa được" }],
+    [{ text: "Vùng bảo mật: ", options: { bold: true } }, { text: "đăng nhập 2 lớp, kiểm tra quyền, chữ ký số" }],
+    [{ text: "Dự phòng: ", options: { bold: true } }, { text: "trung tâm thứ hai, sập thì chạy lại trong 4 giờ" }],
   ], { fontSize: 14, color: TXT }), { isTextBox: true, x: 6.3, y: 1.25, w: 3.2, h: 3.5, valign: "top", margin: 0 });
-  const hdr = { bold: true, color: "FFFFFF", fill: { color: RED }, fontSize: 13 };
-  const c = (t, o = {}) => ({ text: t, options: { fontSize: 13, color: TXT, valign: "middle", ...o } });
   s.addTable([
-    [{ text: "Nơi đặt hạ tầng", options: hdr }, { text: "Điểm", options: hdr }, { text: "Lý do chính", options: hdr }],
-    [c("Đám mây riêng thuê tại VN, 2 vùng", { bold: true, color: DARK }), c("4,30 ✔", { bold: true, color: DARK }), c("Dữ liệu trong nước, có DR")],
-    [c("Đám mây công cộng nước ngoài"), c("3,35"), c("Vướng lưu trữ trong nước")],
-    [c("On-prem tại CS1"), c("3,20"), c("Một địa điểm, CNTT nhỏ")],
-  ], { x: 0.5, y: 4.95, w: 9.0, colW: [3.9, 1.1, 4.0], rowH: 0.36, border: { type: "solid", pt: 0.5, color: "D9D9D9" }, objectName: "Bảng nơi đặt hạ tầng" });
-  caption(s, "V-TECH-0..3 · hai cơ sở chỉ giữ máy trạm, kiosk, đầu đọc CCCD, VPN · nhà thuốc vào qua mTLS");
-  s.addNotes("TV3 (~50 giây). Năm vùng hạ tầng. Lựa chọn nơi đặt hạ tầng chấm điểm có trọng số: đám mây riêng trong nước thắng vì yêu cầu lưu trữ dữ liệu trong nước và cần DR.");
+    [{ text: "Đặt máy chủ ở đâu", options: HDR }, { text: "Điểm", options: HDR }, { text: "Lý do", options: HDR }],
+    [cl("Thuê đám mây riêng tại Việt Nam", { bold: true, color: DARK }), cl("4,30 ✔", { bold: true, color: DARK }), cl("Dữ liệu ở trong nước, có dự phòng")],
+    [cl("Thuê đám mây nước ngoài"), cl("3,35"), cl("Luật yêu cầu dữ liệu ở trong nước")],
+    [cl("Tự đặt máy tại cơ sở 1"), cl("3,20"), cl("Một chỗ hỏng là dừng; ít người kỹ thuật")],
+  ], { x: 0.5, y: 4.95, w: 9.0, colW: [3.9, 1.1, 4.0], rowH: 0.36, border: BORDER, objectName: "Bảng nơi đặt máy chủ" });
+  caption(s, "Hai cơ sở chỉ cần máy tính, máy đặt lịch tự động, đầu đọc căn cước · nhà thuốc kết nối qua đường mã hóa");
+  s.addNotes("Toàn bộ phần mềm chạy trên đám mây riêng thuê tại Việt Nam. Bên trong chia thành các vùng, giống chia phòng trong một tòa nhà: vùng ngoài để chặn kẻ xấu, vùng ứng dụng chạy phần mềm, vùng dữ liệu, vùng bảo mật. Có thêm một trung tâm dự phòng ở nơi khác. Bảng dưới là ba lựa chọn nơi đặt máy chủ; nhóm chấm điểm và chọn đám mây trong nước vì luật yêu cầu dữ liệu sức khỏe ở trong nước và có dự phòng.");
 }
 
-// ---------- 8. ADRs ----------
-pres.addSection({ title: "Quyết định & Lộ trình" });
+// 8. Decisions
 {
-  const s = content("Quyết định & Lộ trình", "Bốn quyết định kiến trúc, chấm điểm có trọng số");
-  const hdr = { bold: true, color: "FFFFFF", fill: { color: RED }, fontSize: 13 };
-  const c = (t, o = {}) => ({ text: t, options: { fontSize: 12, color: TXT, valign: "middle", ...o } });
+  const s = content("Thiết kế", "Bốn quyết định quan trọng nhất");
   s.addTable([
-    [{ text: "ADR", options: hdr }, { text: "Chọn (điểm)", options: hdr }, { text: "Phương án loại", options: hdr }, { text: "Đánh đổi", options: hdr }],
-    [c("001 Tích hợp đơn", { bold: true }), c("Gateway + hàng đợi bền + outbox + idempotency (4,35)"), c("Điểm–điểm 2,55 · CSDL chung 2,90"), c("Nhất quán sau vài giây")],
-    [c("002 Truy cập", { bold: true }), c("RBAC nền + ABAC qua PDP tập trung (4,50)"), c("RBAC thuần 2,70 · ABAC thuần 3,80"), c("Chính sách phức tạp hơn")],
-    [c("003 Lưu vết", { bold: true }), c("Audit append-only, chuỗi băm, WORM (4,30)"), c("Trigger 2,75 · SIEM 3,50 · Blockchain 3,10"), c("Thêm một dịch vụ vận hành")],
-    [c("004 Dữ liệu đơn", { bold: true }), c("Đơn bất biến theo phiên bản + sổ cái cấp thuốc (4,30)"), c("CRUD ghi đè 3,20 · Event sourcing 3,75"), c("Truy vấn phức tạp hơn CRUD")],
-  ], { x: 0.5, y: 1.25, w: 9.0, colW: [1.5, 3.2, 2.4, 1.9], rowH: 0.7, border: { type: "solid", pt: 0.5, color: "D9D9D9" }, objectName: "Bảng ADR" });
-  card(s, 0.5, 5.0, 9.0, 1.35, TINT, "Khối liên kết ADR");
+    [{ text: "Câu hỏi", options: HDR }, { text: "Nhóm chọn (điểm)", options: HDR }, { text: "Phương án bị loại", options: HDR }],
+    [cl("Gửi đơn tới nhà thuốc thế nào?", { bold: true }), cl("Qua một cổng chung có hàng chờ: nhà thuốc mất mạng thì đơn chờ, có mạng gửi lại, không bao giờ cấp trùng (4,35)"), cl("Gọi thẳng từng nhà thuốc 2,55 · Cho nhà thuốc đọc chung kho dữ liệu 2,90")],
+    [cl("Ai được xem gì?", { bold: true }), cl("Theo chức vụ và theo hoàn cảnh: đúng bệnh nhân của mình, đúng cơ sở, đúng ca trực (4,50)"), cl("Chỉ theo chức vụ 2,70 · Chỉ theo hoàn cảnh 3,80")],
+    [cl("Ghi nhật ký thế nào?", { bold: true }), cl("Chỉ được thêm, không được sửa; các dòng móc xích nhau; bản lưu không xóa được (4,30)"), cl("Ghi thẳng trong kho dữ liệu 2,75 · Phần mềm giám sát 3,50 · Blockchain 3,10")],
+    [cl("Sửa đơn thuốc thế nào?", { bold: true }), cl("Không sửa đè: mỗi lần sửa tạo bản mới, có sổ ghi từng lần cấp thuốc (4,30)"), cl("Sửa đè lên đơn cũ 3,20 · Lưu từng thao tác rồi tính lại 3,75")],
+  ], { x: 0.5, y: 1.2, w: 9.0, colW: [2.0, 4.3, 2.7], rowH: 0.78, border: BORDER, objectName: "Bảng bốn quyết định" });
+  card(s, 0.5, 5.25, 9.0, 1.1, TINT, "Khối khẩn cấp");
   s.addText([
-    { text: "Bốn quyết định khóa vào nhau: ", options: { bold: true, color: DARK } },
-    { text: "outbox của 001 là đường vào audit 003; chính sách POL-05 của 002 đọc trạng thái đơn của 004. Break-glass (POL-07) mở 4 giờ, có lý do, DPO rà soát trong 24 giờ." },
-  ], { isTextBox: true, x: 0.75, y: 5.1, w: 8.5, h: 1.15, fontSize: 14, color: TXT, valign: "middle", margin: 0 });
-  caption(s, "Tiêu chí gắn mã NFR / CON / PR · đầy đủ ở Phụ lục A và thư mục 05-adr");
-  s.addNotes("TV2 trình bày ADR-001 và 004, TV3 trình bày ADR-002 và 003 (~70 giây). Mỗi ADR: yêu cầu nào dẫn tới, phương án thắng, vì sao loại phương án còn lại, đánh đổi chấp nhận.");
+    { text: "Trường hợp khẩn cấp: ", options: { bold: true, color: DARK } },
+    { text: "bác sĩ được mở hồ sơ ngoài quyền trong 4 giờ nếu ghi rõ lý do; người phụ trách bảo vệ dữ liệu kiểm tra lại trong 24 giờ." },
+  ], { isTextBox: true, x: 0.75, y: 5.3, w: 8.5, h: 1.0, fontSize: 14, color: TXT, valign: "middle", margin: 0 });
+  caption(s, "Điểm: chấm mỗi phương án từ 1 đến 5 theo 5–6 tiêu chí, nhân với mức quan trọng của tiêu chí rồi cộng lại");
+  s.addNotes("Đây là bốn câu hỏi khó nhất. Với mỗi câu, nhóm đưa ra vài cách làm, chấm từng cách từ 1 đến 5 theo nhiều tiêu chí, nhân với mức quan trọng rồi cộng lại; cách nào điểm cao nhất thì chọn. Câu một: gửi đơn qua một cổng có hàng chờ, nên nhà thuốc mất mạng thì đơn chỉ chờ chứ không mất, và gửi lại cũng không bị cấp thuốc hai lần. Câu hai: phân quyền vừa theo chức vụ vừa theo hoàn cảnh, ví dụ bác sĩ chỉ xem được bệnh nhân mình đang khám. Câu ba: nhật ký chỉ được thêm, không sửa được, các dòng móc xích nên sửa một dòng là lộ. Câu bốn: không sửa đè đơn thuốc, mỗi lần sửa tạo bản mới. Cái giá phải trả là hệ thống phức tạp hơn và nhà thuốc nhận đơn chậm vài giây. Riêng lúc cấp cứu, bác sĩ có nút khẩn cấp, nhưng phải ghi lý do và sẽ bị kiểm tra lại.");
 }
 
-// ---------- 9. Roadmap ----------
+// 9. Roadmap
+pres.addSection({ title: "Triển khai và kiểm chứng" });
 {
-  const s = content("Quyết định & Lộ trình", "Lộ trình 12 tháng: tuân thủ trước, tối ưu sau");
+  const s = content("Triển khai và kiểm chứng", "Kế hoạch 12 tháng: đúng luật trước, tiện lợi sau");
   const pl = [
-    ["PLT-1 · cuối T4", "Nền tảng an toàn & kê đơn điện tử", "IAM/MFA, ABAC, audit bất biến; bác sĩ 2 cơ sở kê đơn ký số, liên thông quốc gia"],
-    ["PLT-2 · cuối T8", "Đặt lịch, tiếp đón số & hồ sơ thống nhất", "Đặt lịch online/tổng đài, check-in QR/CCCD, gộp dữ liệu bệnh nhân, đo được OC-01"],
-    ["PLT-3 · cuối T12", "Liên thông nhà thuốc & biến thể", "8 nhà thuốc nhận đơn điện tử, năng lực theo biến thể, thu hồi hệ thống cũ"],
+    ["Giai đoạn 1 · tháng 1–4", "Bảo mật và kê đơn điện tử", "Đăng nhập 2 lớp, phân quyền, nhật ký không sửa được; bác sĩ 2 cơ sở kê đơn điện tử có chữ ký số"],
+    ["Giai đoạn 2 · tháng 5–8", "Đặt lịch, tiếp đón, gộp hồ sơ", "Đặt lịch qua mạng và tổng đài, quét mã QR hoặc căn cước khi đến, gộp hồ sơ bệnh nhân 2 cơ sở"],
+    ["Giai đoạn 3 · tháng 9–12", "Kết nối nhà thuốc", "8 nhà thuốc nhận đơn điện tử, làm phần riêng của biến thể, tắt phần mềm cũ"],
   ];
   pl.forEach(([when, head, body], i) => {
     const x = 0.5 + i * 3.05;
-    card(s, x, 1.3, 2.85, 3.7, i === 0 ? RED : TINT, "Bình cảnh " + (i + 1));
+    card(s, x, 1.3, 2.85, 3.7, i === 0 ? RED : TINT, "Giai đoạn " + (i + 1));
     const fg = i === 0 ? "FFFFFF" : TXT, hc = i === 0 ? "FFFFFF" : RED;
     s.addText(when, { isTextBox: true, x: x + 0.2, y: 1.45, w: 2.45, h: 0.35, fontSize: 13, bold: true, color: i === 0 ? "F3C9CD" : GREY, margin: 0 });
-    s.addText(head, { isTextBox: true, x: x + 0.2, y: 1.85, w: 2.45, h: 0.95, fontSize: 16, bold: true, color: hc, valign: "top", margin: 0 });
+    s.addText(head, { isTextBox: true, x: x + 0.2, y: 1.85, w: 2.45, h: 0.95, fontSize: 17, bold: true, color: hc, valign: "top", margin: 0 });
     s.addText(body, { isTextBox: true, x: x + 0.2, y: 2.85, w: 2.45, h: 2.0, fontSize: 14, color: fg, valign: "top", margin: 0 });
   });
-  s.addText("Kê đơn điện tử là nghĩa vụ pháp lý và CS2 đang vi phạm, nên đi đầu. Đặt lịch là điểm đau dễ thấy nhất nhưng cần dữ liệu bệnh nhân sạch, nên đứng sau.", { isTextBox: true, x: 0.5, y: 5.25, w: 9, h: 1.0, fontSize: 15, color: TXT, valign: "top", margin: 0 });
-  caption(s, "8 gói công việc WP-01..08 · V-MIG-1..3 · hạn chế PLT-1: dữ liệu bệnh nhân chưa khử trùng (RSK-05, đóng ở PLT-2)");
-  s.addNotes("TV3 (~50 giây). Ba bình cảnh, mỗi bình cảnh có kết quả dùng được. Giải thích vì sao kê đơn điện tử và bảo mật đi trước đặt lịch.");
+  s.addText("Kê đơn điện tử là luật bắt buộc nên làm đầu tiên. Đặt lịch là việc bệnh nhân thấy rõ nhất, nhưng cần hồ sơ bệnh nhân sạch trước, nên làm sau.", { isTextBox: true, x: 0.5, y: 5.25, w: 9, h: 1.0, fontSize: 15, color: TXT, valign: "top", margin: 0 });
+  caption(s, "Chia thành 8 gói công việc · cuối mỗi giai đoạn phòng khám đã dùng được phần vừa làm");
+  s.addNotes("Kế hoạch kéo dài 12 tháng, chia ba giai đoạn, cuối mỗi giai đoạn phòng khám đã dùng được ngay. Giai đoạn 1 làm bảo mật và kê đơn điện tử, vì đó là luật. Giai đoạn 2 làm đặt lịch, tiếp đón và gộp hồ sơ của hai cơ sở. Giai đoạn 3 nối với các nhà thuốc và tắt phần mềm cũ. Nếu thầy cô hỏi vì sao không làm đặt lịch trước: vì phải gộp hồ sơ bệnh nhân cho sạch thì đặt lịch mới không bị trùng người.");
 }
 
-// ---------- 10. Verification ----------
-pres.addSection({ title: "Kiểm chứng" });
+// 10. Verification
 {
-  const s = content("Kiểm chứng", "Kiểm chứng: truy vết và thử tình huống bất thường");
-  fit(s, EXP + "V-LAY-1.png", 0.5, 1.2, 5.6, 3.4, "V-LAY-1 view phân tầng", "left");
+  const s = content("Triển khai và kiểm chứng", "Kiểm chứng: lần theo yêu cầu và thử sự cố");
+  fit(s, EXP + "V-LAY-1.png", 0.5, 1.2, 5.6, 3.4, "Sơ đồ phân tầng", "left");
   card(s, 6.3, 1.25, 3.2, 1.6, RED, "Khối kết quả 7 trên 7");
-  s.addText([{ text: "7 / 7", options: { fontSize: 40, bold: true, color: "FFFFFF", breakLine: true } }, { text: "bước đạt khi hệ thống đơn quốc gia ngừng 2 giờ", options: { fontSize: 13, color: "FFFFFF" } }], { isTextBox: true, x: 6.5, y: 1.3, w: 2.85, h: 1.5, valign: "middle", margin: 0 });
-  s.addText("Đơn vẫn phát hành, nằm trong outbox; khi hệ thống trở lại, gửi bù đúng một lần, audit hợp lệ.", { isTextBox: true, x: 6.3, y: 3.0, w: 3.2, h: 1.6, fontSize: 14, color: TXT, valign: "top", margin: 0 });
-  card(s, 0.5, 4.8, 9.0, 1.55, TINT, "Khối truy vết");
+  s.addText([{ text: "7 / 7", options: { fontSize: 40, bold: true, color: "FFFFFF", breakLine: true } }, { text: "bước đạt khi tắt hệ thống đơn thuốc quốc gia 2 giờ", options: { fontSize: 13, color: "FFFFFF" } }], { isTextBox: true, x: 6.5, y: 1.3, w: 2.85, h: 1.5, valign: "middle", margin: 0 });
+  s.addText("Bác sĩ vẫn kê đơn bình thường, đơn nằm chờ; khi hệ thống bật lại, mỗi đơn được gửi bù đúng một lần.", { isTextBox: true, x: 6.3, y: 3.0, w: 3.2, h: 1.6, fontSize: 14, color: TXT, valign: "top", margin: 0 });
+  card(s, 0.5, 4.8, 9.0, 1.55, TINT, "Khối lần theo yêu cầu");
   s.addText([
-    { text: "Ví dụ truy vết G-02: ", options: { bold: true, color: DARK } },
-    { text: "FR-05 → CAP-04 → BP-04.2 → AS-CheckDrugSafety → AC-ePrescription → ART-erx-svc → ND-AppCluster; ký số TS-Signing → CON-03.", options: { breakLine: true } },
-    { text: "Thay đổi giả định ", options: { bold: true, color: DARK } },
-    { text: "(thêm CS3 + 10 nhà thuốc): không mở lại ADR, chỉ thêm WP-09." },
+    { text: "Lần theo một yêu cầu: ", options: { bold: true, color: DARK } },
+    { text: "mục tiêu “kê đơn an toàn” → chức năng kiểm tra dị ứng → bước kê đơn → phần mềm kê đơn → máy chủ chạy nó.", options: { breakLine: true } },
+    { text: "Nếu thêm cơ sở 3 và 10 nhà thuốc: ", options: { bold: true, color: DARK } },
+    { text: "không phải đổi quyết định nào, chỉ thêm một gói công việc." },
   ], { isTextBox: true, x: 0.75, y: 4.9, w: 8.5, h: 1.35, fontSize: 14, color: TXT, valign: "middle", margin: 0 });
-  caption(s, "V-LAY-1/2 · rtm.md (≥ 3 yêu cầu) · scenario-outage.sh trên mock server · change-scenario.md");
-  s.addNotes("TV2 (~50 giây). Đọc một chuỗi truy vết từ Goal tới hạ tầng trên view phân tầng. Kết quả thử tình huống hệ thống quốc gia ngừng: 7/7 bước đạt. Thay đổi giả định chỉ cần thêm một gói công việc.");
+  caption(s, "Sơ đồ nối từ mục tiêu ở trên cùng xuống máy chủ ở dưới cùng");
+  s.addNotes("Làm sao biết thiết kế đúng? Nhóm làm hai việc. Một là lần theo yêu cầu: lấy mục tiêu kê đơn an toàn, đi xuống chức năng kiểm tra dị ứng, xuống bước kê đơn, xuống phần mềm và máy chủ chạy nó; sơ đồ này nối liền từ trên xuống dưới. Hai là thử sự cố: tắt hệ thống đơn thuốc quốc gia hai tiếng. Kết quả bảy trên bảy bước đạt: bác sĩ vẫn kê đơn, đơn nằm chờ, khi hệ thống bật lại thì gửi bù, không đơn nào bị gửi hai lần. Nhóm cũng thử đổi giả định, thêm cơ sở 3 và 10 nhà thuốc, thì không phải đổi quyết định nào.");
 }
 
-// ---------- 11. Prototype ----------
+// 11. Demo
 {
-  const s = content("Kiểm chứng", "Prototype: một luồng trọn vẹn và hai ngoại lệ");
-  const a = fit(s, SHOT + "S3-canh-bao-di-ung.png", 0.5, 1.2, 3.0, 2.95, "Màn hình cảnh báo dị ứng");
-  const b = fit(s, SHOT + "S4-gui-lai-idempotent.png", 0.5, 4.3, 3.0, 2.0, "Màn hình gửi lại không cấp trùng");
+  const s = content("Triển khai và kiểm chứng", "Bản chạy thử: một lượt khám trọn vẹn");
+  fit(s, SHOT + "S3-canh-bao-di-ung.png", 0.5, 1.2, 3.0, 2.95, "Màn hình cảnh báo dị ứng");
+  fit(s, SHOT + "S4-gui-lai-idempotent.png", 0.5, 4.3, 3.0, 2.0, "Màn hình bấm cấp thuốc lần hai");
   s.addText(bullets([
     "Bệnh nhân đặt lịch, nhận mã QR",
-    "Lễ tân quét QR + CCCD, mở lượt khám",
-    "Bác sĩ kê Amoxicillin bị chặn vì dị ứng penicillin; đổi Cefuroxim, ký số, liên thông quốc gia",
-    "Dược sĩ cấp thuốc; bấm lần hai không cấp trùng",
-    "DPO xem đủ chuỗi truy cập",
+    "Lễ tân quét mã QR và căn cước, mở lượt khám",
+    "Bác sĩ kê Amoxicillin, máy chặn vì bệnh nhân dị ứng penicillin; đổi thuốc khác, ký số, gửi đi",
+    "Dược sĩ cấp thuốc; bấm lần hai cũng không cấp thêm",
+    "Người phụ trách bảo vệ dữ liệu xem được ai đã mở hồ sơ",
   ], { fontSize: 14, color: TXT }), { isTextBox: true, x: 3.8, y: 1.25, w: 5.7, h: 3.1, valign: "top", margin: 0 });
-  card(s, 3.8, 4.5, 5.7, 1.8, TINT, "Khối ngoại lệ");
+  card(s, 3.8, 4.5, 5.7, 1.8, TINT, "Khối tình huống bất thường");
   s.addText([
-    { text: "Ngoại lệ: ", options: { bold: true, color: DARK } },
-    { text: "bác sĩ không phụ trách bị 403, dùng break-glass được xem nhưng không kê đơn; sửa một bản ghi audit bị phát hiện ngay." },
+    { text: "Tình huống bất thường: ", options: { bold: true, color: DARK } },
+    { text: "bác sĩ không phụ trách bệnh nhân bị từ chối; bấm khẩn cấp thì xem được nhưng không kê đơn được. Thử sửa lén một dòng nhật ký, hệ thống phát hiện ngay." },
   ], { isTextBox: true, x: 4.0, y: 4.6, w: 5.3, h: 1.6, fontSize: 14, color: TXT, valign: "middle", margin: 0 });
-  caption(s, "Mock server Node.js + OpenAPI · demo.sh, scenario-outage.sh · dữ liệu giả, không ký số thật");
-  s.addNotes("TV3 (~60 giây, có thể chuyển sang demo trực tiếp). Đi 5 bước của luồng chính; nhấn hai ngoại lệ: từ chối truy cập/break-glass và phát hiện sửa nhật ký.");
+  caption(s, "Bản chạy thử dùng dữ liệu giả và hệ thống bên ngoài giả lập");
+  s.addNotes("Nhóm làm một bản chạy thử để thấy thiết kế chạy được. [Có thể mở demo.] Bệnh nhân đặt lịch, nhận mã QR. Lễ tân quét mã. Bác sĩ kê Amoxicillin thì máy chặn lại vì bệnh nhân dị ứng penicillin, bác sĩ đổi thuốc rồi ký. Dược sĩ cấp thuốc, bấm lần hai cũng không cấp thêm. Cuối cùng người phụ trách bảo vệ dữ liệu xem được ai đã mở hồ sơ. Hai tình huống bất thường: bác sĩ không phụ trách thì bị từ chối, và ai sửa lén nhật ký thì bị phát hiện ngay.");
 }
 
-// ---------- 12. Risks & conclusion ----------
+// 12. Risks & conclusion
 pres.addSection({ title: "Kết luận" });
 {
   const s = content("Kết luận", "Rủi ro lớn nhất và kết luận");
   const rs = [
-    ["RSK-01 · 15", "Lạm quyền, lộ hồ sơ sức khỏe", "MFA, ABAC, giám sát break-glass"],
-    ["RSK-03 · 12", "Mất kết nối đối tác", "Hàng đợi bền giữ ≥ 72 giờ, gửi bù"],
-    ["RSK-07 · 12", "Hệ thống cũ khó tích hợp", "Adapter, chạy song song có hạn"],
-    ["RSK-08 · 12", "Bác sĩ phản đối vì bị chặn nhầm", "2 tuần chế độ quan sát, pilot"],
+    ["Rủi ro cao nhất", "Lộ hồ sơ sức khỏe do lạm quyền", "Đăng nhập 2 lớp, phân quyền theo hoàn cảnh, theo dõi nút khẩn cấp"],
+    ["Rủi ro trung bình", "Mất kết nối với nhà thuốc", "Đơn chờ tới 72 giờ rồi gửi bù"],
+    ["Rủi ro trung bình", "Phần mềm cũ khó kết nối", "Chỉ nối phần tối thiểu, chạy song song có hạn"],
+    ["Rủi ro trung bình", "Bác sĩ khó chịu vì bị chặn nhầm", "2 tuần chỉ cảnh báo, chưa chặn thật"],
   ];
-  rs.forEach(([id, risk, fix], i) => {
+  rs.forEach(([lvl, risk, fix], i) => {
     const x = 0.5 + (i % 2) * 4.6, y = 1.25 + Math.floor(i / 2) * 1.45;
-    card(s, x, y, 4.4, 1.3, TINT, "Rủi ro " + id);
-    s.addText([{ text: id, options: { bold: true, color: RED, breakLine: true } }, { text: risk, options: { bold: true, color: TXT, breakLine: true } }, { text: fix, options: { color: TXT } }], { isTextBox: true, x: x + 0.2, y: y + 0.1, w: 4.0, h: 1.1, fontSize: 14, valign: "middle", margin: 0 });
+    card(s, x, y, 4.4, 1.3, TINT, "Rủi ro " + (i + 1));
+    s.addText([{ text: lvl, options: { bold: true, color: RED, breakLine: true } }, { text: risk, options: { bold: true, color: TXT, breakLine: true } }, { text: fix, options: { color: TXT } }], { isTextBox: true, x: x + 0.2, y: y + 0.1, w: 4.0, h: 1.1, fontSize: 14, valign: "middle", margin: 0 });
   });
   card(s, 0.5, 4.3, 9.0, 1.4, RED, "Khối kết luận");
-  s.addText("Sau 12 tháng: mỗi bệnh nhân một hồ sơ, mỗi đơn được kiểm tra và liên thông, mỗi lần truy cập đều để lại vết không sửa được.", { isTextBox: true, x: 0.75, y: 4.4, w: 8.5, h: 1.2, fontSize: 17, bold: true, color: "FFFFFF", valign: "middle", margin: 0 });
+  s.addText("Sau 12 tháng: mỗi bệnh nhân một hồ sơ, mỗi đơn thuốc được kiểm tra và gửi đi, mỗi lần xem hồ sơ đều để lại dấu vết không sửa được.", { isTextBox: true, x: 0.75, y: 4.4, w: 8.5, h: 1.2, fontSize: 17, bold: true, color: "FFFFFF", valign: "middle", margin: 0 });
   s.addText("Cảm ơn thầy cô đã lắng nghe. Mời thầy cô đặt câu hỏi.", { isTextBox: true, x: 0.5, y: 5.85, w: 9, h: 0.5, fontSize: 16, bold: true, color: DARK, align: "center", margin: 0 });
-  caption(s, "8 rủi ro đầy đủ ở risk-register.md · Hạn chế: số liệu giả định, hệ thống ngoài ở mức mock, chưa tính chi phí chi tiết");
-  s.addNotes("TV3 (~40 giây). Bốn rủi ro điểm cao và đối sách. Kết luận ba lựa chọn then chốt: tuân thủ trước, kết nối lỏng qua gateway, không ghi đè. Mời hỏi đáp.");
+  caption(s, "Báo cáo có đủ 8 rủi ro · Hạn chế: số liệu là giả định, hệ thống bên ngoài chỉ giả lập, chưa tính chi phí chi tiết");
+  s.addNotes("Bốn rủi ro lớn nhất. Nặng nhất là lộ hồ sơ sức khỏe, nên bảo mật được làm ngay giai đoạn 1. Mất kết nối thì có hàng chờ giữ đơn. Phần mềm cũ khó nối thì chỉ nối phần tối thiểu. Bác sĩ khó chịu vì bị chặn nhầm thì cho chạy thử hai tuần chỉ cảnh báo. Tóm lại, sau 12 tháng mỗi bệnh nhân có một hồ sơ, mỗi đơn được kiểm tra, mỗi lần xem hồ sơ đều có dấu vết. Em cảm ơn thầy cô, mời thầy cô đặt câu hỏi.");
 }
 
 (async () => {
