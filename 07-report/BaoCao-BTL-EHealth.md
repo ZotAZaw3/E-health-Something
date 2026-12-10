@@ -49,8 +49,34 @@ Giả định 2 cơ sở với 2 phần mềm khác nhau được giữ có ch�
 
 - **Phương pháp:** TOGAF ADM rút gọn: Pha A (Vision), B (Nghiệp vụ), C (Ứng dụng & Dữ liệu), D (Công nghệ), E–F (Cơ hội, giải pháp, dịch chuyển), G–H nêu ngắn. Không điền đủ mọi biểu mẫu ADM, đúng như đề cho phép.
 - **Ký pháp:** ArchiMate 3.1 cho Motivation, Strategy, Business, Application, Technology, Implementation & Migration; BPMN 2.0 cho quy trình; ADR theo mẫu Nygard mở rộng (phương án, tiêu chí có trọng số, quyết định, đánh đổi, điều kiện xem xét lại).
-- **Công cụ:** Archi (file `02-models/archimate/ehealth-full-model.xml`, nhập bằng *File › Import › Open Exchange XML Model*), Camunda Modeler/bpmn.io cho `.bpmn`, Node.js cho prototype mock.
+- **Công cụ:** Archi (file `02-models/archimate/ehealth-full-model.xml`, nhập bằng *File › Import › Open Exchange XML Model*), Camunda Modeler/bpmn.io cho `.bpmn`, Node.js cho prototype mock; Claude (công cụ AI, chi tiết ở mục 1.6).
 - **Quy ước mã (một khái niệm, một mã, dùng xuyên mọi mô hình):** tên phần tử trong Archi = "‹mã› ‹tên tiếng Việt›". TV1 giữ mã Motivation/Business (SH, DRV, ASM, G, OC, PR, FR, NFR, CON, BA, BR, BS, BP, BO); TV2 giữ AC, AS, AI, DO; TV3 giữ ND, TS, ART, WP, PLT, GAP, RSK. Danh mục đầy đủ ở Phụ lục B.
+
+## Phân công công việc
+
+Mỗi thành viên giữ một nhóm mã và một nhóm file nguồn; ai giữ mã nào thì sửa mã đó và trình bày, trả lời câu hỏi phần đó khi bảo vệ.
+
+| Thành viên | Phụ trách chính | Sản phẩm (file, view) | Chương trong báo cáo | Kiểm thử prototype |
+|---|---|---|---|---|
+| TV1 …… (MSSV ……) | Bối cảnh, giả định, stakeholder, Motivation (Pha A), Chiến lược, Nghiệp vụ (Pha B), BPMN luồng chính và ngoại lệ | `01-vision/catalog.md`, tài liệu TV1, `bpmn/*.bpmn`; view V-MOT, V-STR, V-BUS | 1, 2, 3, 4, 5 | 19 ca: đặt lịch, tiếp đón, biến thể A |
+| TV2 …… (MSSV ……) | Ứng dụng và Dữ liệu (Pha C), ADR-001 Kiểu tích hợp, ADR-004 Mô hình dữ liệu đơn thuốc, ma trận truy vết | `02-models/app-catalog.md`, tài liệu TV2, ADR-001, ADR-004, `rtm.md`; view V-APP, V-DATA, V-VAR | 6, 8 (ADR-001, 004), 10.1 | 26 ca: kê đơn, cấp thuốc, biến thể B, C |
+| TV3 …… (MSSV ……) | Công nghệ (Pha D), ADR-002 Phân quyền, ADR-003 Kho lưu vết, khoảng trống và lộ trình (Pha E–F), rủi ro, prototype | `tech-catalog.md`, `technology.md`, `gap-roadmap.md`, `risk-register.md`, `04-prototype/`; view V-TECH, V-MIG | 7, 8 (ADR-002, 003), 9, 10.2, 11 | 18 ca: phân quyền, break-glass, audit, sự cố hệ thống đơn thuốc quốc gia |
+| Cả nhóm | Ghép mô hình Archi tổng hợp, view phân tầng V-LAY, tình huống thay đổi (10.3), ghép báo cáo, slide, chuẩn bị bảo vệ | `ehealth-full-model.archimate`, `change-scenario.md`, báo cáo, slide | 10.3, 12 | Chạy chéo toàn bộ 63 ca |
+
+## Công cụ AI đã sử dụng
+
+**Công cụ:** Claude (Anthropic), dùng qua Claude Code và dự án trên claude.ai. Nhóm không dùng công cụ AI nào khác.
+
+| Vị trí trong BTL | AI đã làm gì (mục đích) | Phần nhóm làm và kiểm tra |
+|---|---|---|
+| Đọc đề, bài giảng, file hướng dẫn | Tóm tắt yêu cầu đề; đối chiếu file hướng dẫn với slide bài giảng, liệt kê điểm lệch (Phụ lục D) | Chọn chủ đề, chốt giả định (2 cơ sở, 12 tháng), duyệt từng điểm sửa |
+| Catalog mã, Motivation, yêu cầu, Nghiệp vụ, Ứng dụng, Dữ liệu, Công nghệ (ch. 2–7) | Soạn bản nháp catalog mã, bảng stakeholder, FR/NFR, mô tả từng tầng | Rà ký pháp theo slide chương 3–8, sửa nội dung, thống nhất mã giữa 3 phần |
+| Sơ đồ ArchiMate và BPMN | Viết script Python sinh file Open Exchange XML (`build_full_model.py`, `gen_tv3_exchange.py`) và file `.bpmn` | Nhập mô hình vào Archi, kiểm tra phần tử và quan hệ, xuất ảnh view từ Archi |
+| ADR, khoảng trống, lộ trình, rủi ro (ch. 8, 9, 11) | Soạn nháp phương án, bảng tiêu chí, đánh đổi, sổ rủi ro | Chọn trọng số, chốt quyết định và thứ tự lộ trình; đối chiếu căn cứ pháp lý |
+| Prototype, kiểm thử (ch. 10) | Sinh OpenAPI, mock server Node.js, giao diện, `demo.sh`, kịch bản sự cố, bộ 63 ca kiểm thử và script chạy tự động | Chạy demo và kịch bản sự cố, mỗi thành viên chạy ca kiểm thử phần mình, đối chiếu kết quả |
+| Báo cáo, slide, chuẩn bị bảo vệ | Ghép báo cáo từ file nguồn, dựng file Word (pandoc), soạn nháp slide và câu hỏi bảo vệ | Biên tập, điền thông tin nhóm, chịu trách nhiệm toàn bộ nội dung nộp |
+
+**Nguyên tắc nhóm áp dụng.** AI dùng để soạn nháp và sinh mã; các quyết định kiến trúc (giả định, phương án trong ADR, thứ tự gói công việc) do nhóm thảo luận và chốt. Mọi thông tin AI đưa ra mà có thể sai (số hiệu văn bản pháp luật, tên viewpoint, quan hệ ArchiMate hợp lệ) đều được đối chiếu lại với bài giảng hoặc nguồn chính thức. Mỗi thành viên phải giải thích được phần mình phụ trách ở bảng phân công trên.
 
 # Tầm nhìn kiến trúc (Pha A)
 
@@ -476,7 +502,7 @@ Kiến trúc đề xuất đưa Phòng khám An Tâm từ chuỗi giấy và ph�
 
 **Hạn chế.** Số liệu hiện trạng là giả định; tích hợp với hệ thống ngoài chỉ ở mức mock; chưa đánh giá chi phí chi tiết; căn cứ pháp lý cần đối chiếu bản hiện hành; bố cục sơ đồ sinh tự động nên cần chỉnh tay trong Archi trước khi in.
 
-**Phân công.** TV1: bối cảnh, Motivation, Chiến lược, Nghiệp vụ, BPMN. TV2: Ứng dụng, Dữ liệu, ADR-001, ADR-004, RTM. TV3: Công nghệ, ADR-002, ADR-003, Gap, lộ trình, rủi ro, prototype. Cả nhóm: kiểm chứng tình huống, ghép báo cáo, slide.
+**Phân công và công cụ AI:** xem mục 1.5 và 1.6.
 
 # Phụ lục {-}
 

@@ -6,7 +6,7 @@ Thư mục này gom **mọi sản phẩm nộp** theo đề `De_BTL_Kien_truc_HT
 
 | Thư mục | Nội dung |
 |---|---|
-| `01-bao-cao/` | Báo cáo `BaoCao-BTL-EHealth.docx` (bản chính), `.pdf` (xuất lại từ .docx ngày 11/11/2026, 34 trang), `.md` (nguồn) |
+| `01-bao-cao/` | Báo cáo `BaoCao-BTL-EHealth.docx` (bản chính), `.pdf` (xuất lại từ .docx ngày 10/12/2026, 32 trang chưa kể mục lục; có mục 1.5 Phân công, 1.6 Công cụ AI), `.md` (nguồn) |
 | `02-phan-tich-togaf/` | Bối cảnh, stakeholder, FR/NFR, ràng buộc, Vision (`catalog.md`, `TV1-motivation-business.md`), ứng dụng/dữ liệu (`app-catalog.md`, `TV2-application-data-adr.md`), công nghệ (`tech-catalog.md`, `technology.md`), Baseline/Target, Gap, Roadmap (`gap-roadmap.md`) |
 | `03-so-do-nguon/` | File nguồn sơ đồ: ArchiMate `archimate/ehealth-full-model.archimate` (mở thẳng bằng Archi) + `.xml` (Open Exchange); BPMN `bpmn/*.bpmn` (luồng chính 01 + ngoại lệ 02A/02B/02C) |
 | `04-anh-so-do/` | Ảnh xuất: 25 view ArchiMate (`archimate-views/V-*.png`, xuất từ Archi) và 4 sơ đồ BPMN (`bpmn/`) |
@@ -30,7 +30,7 @@ Thư mục này gom **mọi sản phẩm nộp** theo đề `De_BTL_Kien_truc_HT
 | Thử 01 tình huống bất thường/thay đổi | ✅ | `06-kiem-chung/change-scenario.md` + script và kết quả chạy |
 | 06–08 rủi ro có đối sách | ✅ | `06-kiem-chung/risk-register.md` (8 rủi ro) |
 | Prototype 01 kịch bản E2E + 01 ngoại lệ | ✅ | `07-prototype/` |
-| Báo cáo 25–35 trang | ✅ | `01-bao-cao/` (34 trang) |
+| Báo cáo 25–35 trang | ✅ | `01-bao-cao/` (32 trang + mục lục) |
 | Slide 10–12 trang | ✅ | `08-slide/` (12 trang) |
 
 ## Việc còn phải làm trước khi nộp

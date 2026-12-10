@@ -13,7 +13,7 @@ for t in d.tables:
     old = tblPr.find(qn('w:tblBorders'))
     if old is not None: tblPr.remove(old)
     tblPr.append(b)
-    if len(t.columns) >= 7:
+    if len(t.columns) >= 3:
         from docx.shared import Pt
         for row in t.rows:
             for c in row.cells:
