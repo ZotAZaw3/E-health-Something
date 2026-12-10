@@ -14,7 +14,7 @@ Thư mục này gom **mọi sản phẩm nộp** theo đề `De_BTL_Kien_truc_HT
 | `06-kiem-chung/` | Ma trận truy vết `rtm.md`; tình huống bất thường/thay đổi `change-scenario.md` + `scenario-outage.sh` và kết quả chạy `scenario-outage-trace.txt`; sổ rủi ro `risk-register.md` |
 | `07-prototype/` | Prototype mock: `openapi.yaml`, mock server Node (`node mock-server/server.js`), `demo.sh`, `api-trace.txt`, ảnh màn hình |
 | `08-slide/` | `Slides-BTL-EHealth.pdf` (12 trang), bản chụp từ bộ slide trực tuyến |
-| `09-bao-ve/` | Câu hỏi chuẩn bị bảo vệ `defense-qa.md` |
+| `09-bao-ve/` | Câu hỏi chuẩn bị bảo vệ `defense-qa.md`; bộ 100 câu trắc nghiệm ôn tập có đáp án và giải thích `100-cau-trac-nghiem-on-tap.md` |
 
 ## Đối chiếu với đề
 
