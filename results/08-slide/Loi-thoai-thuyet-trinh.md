@@ -1,51 +1,51 @@
 # Lời thoại thuyết trình
 
-Đọc kèm slide, mỗi slide chừng 50 giây, cả bài khoảng 10 phút. Chỗ trong ngoặc vuông là phần bạn tự điền.
+Đọc kèm slide, mỗi slide khoảng 50 giây, cả bài khoảng 10 phút. Phần trong ngoặc vuông cần tự điền.
 
 ## Slide 1. 
 
-Em chào thầy cô. Nhóm em có ba bạn, em là [tên]. Đề tài của tụi em là thiết kế hệ thống y tế điện tử cho một phòng khám ngoại trú, tức là khám xong cho về, không nằm viện. Nhóm được giao biến thể [A/B/C].
+Kính chào thầy cô. Nhóm gồm ba thành viên [đọc tên]. Đề tài: thiết kế hệ thống y tế điện tử cho phòng khám ngoại trú. Biến thể được giao: [A/B/C].
 
 ## Slide 2. 
 
-Tụi em chia làm ba phần, ai làm phần nào thì trình bày phần đó và trả lời câu hỏi phần đó. Về AI thì nhóm có dùng Claude, chủ yếu để viết nháp và viết code cho bản chạy thử. Còn chọn cách làm nào thì nhóm ngồi bàn với nhau rồi chốt, những chỗ như số hiệu thông tư thì tụi em tự tra lại.
+Mỗi thành viên phụ trách một phần và trình bày phần đó. Thành viên 1: hiện trạng, mục tiêu, quy trình nghiệp vụ. Thành viên 2: ứng dụng, dữ liệu, liên thông nhà thuốc. Thành viên 3: hạ tầng, bảo mật, lộ trình và bản mô phỏng. Nhóm sử dụng Claude để soạn nháp tài liệu và viết mã mô phỏng; các quyết định kiến trúc do nhóm thảo luận và thống nhất, căn cứ pháp lý được đối chiếu lại với văn bản gốc.
 
 ## Slide 3. 
 
-Phòng khám An Tâm là phòng khám tụi em giả định, có hai cơ sở, khoảng 500 lượt khám mỗi ngày. Mỗi cơ sở dùng một phần mềm riêng, lịch hẹn ghi trên Google Sheet, bệnh án vẫn là giấy. Ba con số này là chuyện hằng ngày ở đó: giờ cao điểm chờ hơn một tiếng, cứ 100 đơn thì 3 đơn phải sửa, và không ai biết ai đã mở hồ sơ bệnh nhân vì nhân viên dùng chung tài khoản. Nhưng lý do phải làm ngay là luật: từ đầu năm nay kê đơn điện tử là bắt buộc, mà cơ sở 2 chưa làm.
+Phòng khám An Tâm là tình huống giả định: hai cơ sở, khoảng 500 lượt khám mỗi ngày, mỗi cơ sở dùng một phần mềm riêng, lịch hẹn quản lý bằng bảng tính, bệnh án giấy. Ba vấn đề chính: thời gian chờ giờ cao điểm khoảng 70 phút, 3% đơn thuốc phải điều chỉnh, và không có nhật ký truy cập do dùng chung tài khoản. Vấn đề cấp bách nhất là pháp lý: kê đơn điện tử bắt buộc từ 01/01/2026 theo Thông tư 26/2025 của Bộ Y tế, trong khi cơ sở 2 chưa đáp ứng.
 
 ## Slide 4. 
 
-Tụi em không muốn ghi mục tiêu kiểu chung chung như nâng cao chất lượng, nên mục tiêu nào cũng gắn với một con số. Chờ không quá 45 phút. Đơn phải sửa dưới 0,5 phần trăm. Ai mở hồ sơ cũng bị ghi lại. Đơn tới nhà thuốc trong 5 phút. Và mỗi bệnh nhân chỉ có một hồ sơ, dù khám ở cơ sở nào.
+Nhóm đặt năm mục tiêu, mỗi mục tiêu gắn một chỉ số đo được: thời gian chờ không quá 45 phút, tỷ lệ đơn phải điều chỉnh dưới 0,5%, toàn bộ truy cập hồ sơ được ghi nhật ký, đơn đến nhà thuốc trong 5 phút, và mỗi bệnh nhân có một hồ sơ duy nhất dùng chung cho hai cơ sở.
 
 ## Slide 5. 
 
-Đây là quy trình một lượt khám, vẽ bằng BPMN. Đi từ trái sang phải: đặt lịch, tiếp đón, khám, kê đơn, nhận thuốc. Chỗ tụi em muốn thầy cô để ý là bước kê đơn. Bác sĩ kê xong thì máy kiểm tra xem bệnh nhân có dị ứng không, thuốc có kỵ nhau không. Có vấn đề thì quay lại sửa, chưa cho phát hành. Ngoài sơ đồ này nhóm còn vẽ một sơ đồ riêng cho tình huống của biến thể, có trong báo cáo.
+Quy trình khám ngoại trú được mô hình hóa bằng BPMN, gồm năm bước: đặt lịch, tiếp đón, khám, kê đơn, nhận thuốc. Điểm then chốt nằm ở bước kê đơn: hệ thống kiểm tra dị ứng và tương tác thuốc; nếu có cảnh báo, bác sĩ điều chỉnh đơn trước khi phát hành. Quy trình ngoại lệ cho biến thể được trình bày trong báo cáo.
 
 ## Slide 6. 
 
-Bên trong phòng khám có 11 phần mềm mới, ví dụ đặt lịch, bệnh án, kê đơn. Hai phần mềm cũ không bỏ mà chỉ giữ lại để thu tiền và làm bảo hiểm. Điều quan trọng nhất ở phần này là: đơn thuốc muốn ra ngoài, dù tới nhà thuốc hay lên hệ thống quốc gia, đều phải đi qua một cổng. Nhờ vậy kiểm soát được ai nhận gì, và sau này thêm nhà thuốc thì chỉ việc nối vào cổng. Sơ đồ ArchiMate đầy đủ có trong báo cáo.
+Hệ thống mục tiêu gồm 11 ứng dụng mới; hai phần mềm cũ chỉ giữ lại chức năng thu ngân và bảo hiểm y tế. Nguyên tắc quan trọng nhất: mọi đơn thuốc ra bên ngoài, đến nhà thuốc hay hệ thống đơn thuốc quốc gia, đều đi qua một cổng liên thông. Cách làm này giúp kiểm soát tập trung và cho phép bổ sung nhà thuốc mà không thay đổi hệ thống lõi. Sơ đồ ArchiMate chi tiết có trong báo cáo.
 
 ## Slide 7. 
 
-Tụi em cân nhắc ba chỗ đặt máy chủ và chấm điểm theo vài tiêu chí như dữ liệu có nằm trong nước không, có dự phòng không, chi phí bao nhiêu. Đám mây riêng thuê ở Việt Nam được 4,3 điểm, cao nhất. Đám mây nước ngoài vướng luật vì dữ liệu sức khỏe phải ở trong nước. Tự đặt máy ở cơ sở 1 thì rẻ, nhưng máy hỏng là cả phòng khám dừng, mà phòng khám lại ít người kỹ thuật. Bên trong đám mây chia vùng, có trung tâm dự phòng; nếu sập thì trong 4 tiếng chạy lại được.
+Ba phương án đặt hạ tầng được đánh giá theo các tiêu chí có trọng số: lưu trữ dữ liệu trong nước, khả năng dự phòng, chi phí và năng lực vận hành. Đám mây riêng đặt tại Việt Nam đạt 4,30 điểm. Đám mây nước ngoài không đáp ứng yêu cầu lưu trữ dữ liệu y tế trong nước. Máy chủ tại cơ sở 1 có chi phí thấp nhưng là điểm lỗi duy nhất. Hạ tầng chia vùng bảo mật và có trung tâm dự phòng, thời gian khôi phục tối đa 4 giờ.
 
 ## Slide 8. 
 
-Phần này tụi em ghi thành bốn quyết định kiến trúc, gọi là ADR. Với mỗi câu hỏi, nhóm đưa ra hai ba cách làm, chấm theo năm sáu tiêu chí có trọng số rồi lấy cách điểm cao nhất. Câu thứ nhất: nhà thuốc mất mạng thì đơn nằm chờ, có mạng gửi lại, và nhờ mỗi đơn có một mã riêng nên gửi hai lần cũng không cấp thuốc hai lần. Câu thứ hai: phân quyền vừa theo chức vụ vừa theo hoàn cảnh. Cấp cứu thì có nút khẩn cấp, mở được 4 tiếng nhưng phải ghi lý do và sẽ bị kiểm tra lại. Câu thứ ba: nhật ký chỉ ghi thêm, mỗi dòng giữ mã của dòng trước, nên ai sửa một dòng là đứt chuỗi. Câu thứ tư: đơn không bao giờ bị sửa đè. Cái giá là hệ thống phức tạp hơn, nhà thuốc nhận đơn chậm vài giây.
+Bốn quyết định kiến trúc được ghi lại dưới dạng ADR. Mỗi quyết định so sánh hai đến bốn phương án theo năm đến sáu tiêu chí có trọng số. Liên thông đơn thuốc: dùng cổng và hàng đợi bền, mỗi đơn mang mã định danh riêng nên gửi lại không gây cấp trùng. Phân quyền: kết hợp vai trò và ngữ cảnh; trường hợp cấp cứu có cơ chế truy cập khẩn cấp trong 4 giờ, bắt buộc ghi lý do và được rà soát sau. Nhật ký: chỉ ghi thêm, các bản ghi liên kết thành chuỗi nên mọi chỉnh sửa đều bị phát hiện. Đơn thuốc: không ghi đè, mỗi lần điều chỉnh tạo phiên bản mới. Đánh đổi chung là hệ thống phức tạp hơn và đơn đến nhà thuốc chậm vài giây.
 
 ## Slide 9. 
 
-Kế hoạch là 12 tháng, chia ba đợt, xong đợt nào phòng khám dùng được đợt đó. Đợt một làm bảo mật và kê đơn điện tử, vì đó là luật và cơ sở 2 đang vi phạm. Đợt hai mới làm đặt lịch và gộp hồ sơ. Có thể thầy cô hỏi: đặt lịch là cái bệnh nhân thấy rõ nhất sao không làm trước? Lý do là phải gộp hồ sơ hai cơ sở cho sạch trước, không thì một người có hai mã bệnh nhân, đặt lịch sẽ bị trùng. Đợt ba nối với tám nhà thuốc và tắt phần mềm cũ.
+Lộ trình 12 tháng gồm ba giai đoạn, mỗi giai đoạn kết thúc với một kết quả sử dụng được. Giai đoạn 1 ưu tiên bảo mật và kê đơn điện tử vì đây là yêu cầu pháp lý. Giai đoạn 2 triển khai đặt lịch và hợp nhất hồ sơ; đặt lịch đứng sau vì cần dữ liệu bệnh nhân đã hợp nhất, tránh trùng hồ sơ. Giai đoạn 3 liên thông tám nhà thuốc và ngừng hệ thống cũ.
 
 ## Slide 10. 
 
-Để kiểm tra thiết kế, tụi em giả lập một sự cố: hệ thống đơn thuốc quốc gia ngừng hai tiếng. Trong lúc đó bác sĩ vẫn kê đơn bình thường, đơn nằm chờ trong hàng đợi. Khi hệ thống chạy lại, đơn được gửi bù, mỗi đơn đúng một lần. Kịch bản có bảy bước kiểm tra và cả bảy đều đạt. Nhóm cũng thử đổi giả định, thêm cơ sở thứ ba và mười nhà thuốc, thì thiết kế vẫn giữ nguyên, chỉ thêm việc triển khai. Ngoài ra trong báo cáo có bảng lần theo yêu cầu từ mục tiêu xuống tới máy chủ.
+Kịch bản kiểm chứng: hệ thống đơn thuốc quốc gia gián đoạn hai giờ. Trong thời gian này đơn vẫn được phát hành và nằm trong hàng đợi; khi kết nối phục hồi, mỗi đơn được gửi bù đúng một lần. Cả bảy bước kiểm tra đều đạt. Với tình huống thay đổi giả định, thêm cơ sở 3 và 10 nhà thuốc, các quyết định kiến trúc giữ nguyên, chỉ bổ sung một gói công việc. Ma trận truy vết từ mục tiêu đến hạ tầng có trong báo cáo.
 
 ## Slide 11. 
 
-Tụi em làm một bản chạy thử để thấy thiết kế chạy được thật. [Nếu được thì mở demo.] Bên trái: bác sĩ kê Amoxicillin cho bệnh nhân dị ứng penicillin, máy chặn lại, bác sĩ đổi thuốc khác rồi mới ký được. Bên phải: dược sĩ bấm cấp thuốc lần thứ hai cho cùng một đơn, hệ thống nhận ra và không cấp thêm. Bản chạy thử còn có cảnh bác sĩ không phụ trách bị từ chối, và cảnh ai đó sửa lén một dòng nhật ký thì bị phát hiện ngay. Dữ liệu trong bản chạy thử là dữ liệu giả.
+Bản mô phỏng minh họa luồng chính và các ngoại lệ. [Có thể chạy demo.] Bên trái: kê Amoxicillin cho bệnh nhân dị ứng penicillin, hệ thống chặn và yêu cầu đổi thuốc. Bên phải: yêu cầu cấp thuốc lần hai cho cùng một đơn bị từ chối. Bản mô phỏng còn có các tình huống từ chối truy cập, truy cập khẩn cấp và phát hiện chỉnh sửa nhật ký. Dữ liệu trong mô phỏng là dữ liệu giả.
 
 ## Slide 12. 
 
-Tóm lại, sau 12 tháng mỗi bệnh nhân chỉ có một hồ sơ, đơn nào cũng được máy kiểm tra, và ai mở hồ sơ cũng bị ghi lại. Trong tám rủi ro tụi em liệt kê, nặng nhất là lộ hồ sơ do có người lạm quyền, nên phần bảo mật nằm ngay đợt đầu. Bài còn hạn chế: số liệu là giả định, các hệ thống bên ngoài mới chỉ giả lập, và tụi em chưa tính chi phí chi tiết. Em cảm ơn thầy cô, nhóm em xin nghe câu hỏi.
+Kết quả sau 12 tháng: mỗi bệnh nhân có một hồ sơ dùng chung, mọi đơn thuốc được kiểm tra trước khi phát hành, mọi truy cập hồ sơ được ghi nhật ký. Rủi ro lớn nhất là lộ hồ sơ do lạm quyền, vì vậy bảo mật được triển khai ngay giai đoạn 1. Hạn chế: số liệu hiện trạng là giả định, hệ thống bên ngoài mới ở mức mô phỏng, chưa ước tính chi phí chi tiết. Xin cảm ơn thầy cô, nhóm sẵn sàng trả lời câu hỏi.

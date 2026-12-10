@@ -5,7 +5,7 @@ const sizeOf = (p) => { const b = require("fs").readFileSync(p); return { w: b.r
 const ROOT = "/mnt/project-files/ehealth-ea/";
 const EXP = ROOT + "02-models/exports/";
 const SHOT = ROOT + "04-prototype/screenshots/";
-const OUT = process.argv[2] || "/tmp/build/v3/Slides-BTL-EHealth-HUST-4x3.pptx";
+const OUT = process.argv[2] || "/tmp/build/v4/Slides-BTL-EHealth-HUST-4x3.pptx";
 
 const THEME = {
   name: "HUST Red",
@@ -95,59 +95,59 @@ pres.addSection({ title: "Mở đầu" });
   const s = pres.addSlide({ masterName: "HUST Title", sectionTitle: "Mở đầu" });
   s.addText("Y tế điện tử cho phòng khám ngoại trú", { placeholder: "title", fontSize: 34 });
   s.addText([
-    { text: "Bài tập lớn Kiến trúc hệ thống thông tin và ứng dụng, 2026", options: { breakLine: true, paraSpaceAfter: 18 } },
+    { text: "Bài tập lớn học phần Kiến trúc hệ thống thông tin và ứng dụng", options: { breakLine: true, paraSpaceAfter: 18 } },
     { text: "Nhóm [__], biến thể [A/B/C]", options: { fontSize: 14, color: "F3C9CD", breakLine: true } },
     { text: "[Họ tên 1]   [Họ tên 2]   [Họ tên 3]", options: { fontSize: 14, color: "F3C9CD", breakLine: true } },
     { text: "Giảng viên hướng dẫn: [__]", options: { fontSize: 14, color: "F3C9CD" } },
   ], { placeholder: "body" });
-  s.addNotes("Em chào thầy cô. Nhóm em có ba bạn, em là [tên]. Đề tài của tụi em là thiết kế hệ thống y tế điện tử cho một phòng khám ngoại trú, tức là khám xong cho về, không nằm viện. Nhóm được giao biến thể [A/B/C].");
+  s.addNotes("Kính chào thầy cô. Nhóm gồm ba thành viên [đọc tên]. Đề tài: thiết kế hệ thống y tế điện tử cho phòng khám ngoại trú. Biến thể được giao: [A/B/C].");
 }
 
 // 2
 {
-  const s = content("Mở đầu", "Mỗi bạn trình bày phần mình làm");
-  const ppl = [["1", "[Họ tên 1]", "Phòng khám đang gặp vấn đề gì, muốn đạt được gì, quy trình khám"], ["2", "[Họ tên 2]", "Phần mềm, dữ liệu, gửi đơn sang nhà thuốc"], ["3", "[Họ tên 3]", "Máy chủ, bảo mật, kế hoạch triển khai, bản chạy thử"]];
+  const s = content("Mở đầu", "Phân công thực hiện");
+  const ppl = [["1", "[Họ tên 1]", "Hiện trạng, mục tiêu, quy trình nghiệp vụ"], ["2", "[Họ tên 2]", "Ứng dụng, dữ liệu, liên thông nhà thuốc"], ["3", "[Họ tên 3]", "Hạ tầng, bảo mật, lộ trình, bản mô phỏng"]];
   ppl.forEach(([k, name, what], i) => {
     const x = 0.5 + i * 3.05;
     dot(s, x, 1.7, 0.7, RED, k);
     say(s, name, x, 2.6, 2.8, 0.45, { fontSize: 18, bold: true, color: DARK });
     say(s, what, x, 3.1, 2.75, 1.4, { fontSize: 15 });
   });
-  say(s, "Nhóm có dùng Claude để viết nháp tài liệu và viết code cho bản chạy thử. Chọn phương án nào là nhóm tự bàn và quyết.", 0.5, 4.7, 9.0, 1.0, { fontSize: 15, color: GREY });
-  s.addNotes("Tụi em chia làm ba phần, ai làm phần nào thì trình bày phần đó và trả lời câu hỏi phần đó. Về AI thì nhóm có dùng Claude, chủ yếu để viết nháp và viết code cho bản chạy thử. Còn chọn cách làm nào thì nhóm ngồi bàn với nhau rồi chốt, những chỗ như số hiệu thông tư thì tụi em tự tra lại.");
+  say(s, "Công cụ AI: Claude (Anthropic), hỗ trợ soạn nháp tài liệu và viết mã cho bản mô phỏng. Các quyết định kiến trúc do nhóm thống nhất.", 0.5, 4.7, 9.0, 1.0, { fontSize: 15, color: GREY });
+  s.addNotes("Mỗi thành viên phụ trách một phần và trình bày phần đó. Thành viên 1: hiện trạng, mục tiêu, quy trình nghiệp vụ. Thành viên 2: ứng dụng, dữ liệu, liên thông nhà thuốc. Thành viên 3: hạ tầng, bảo mật, lộ trình và bản mô phỏng. Nhóm sử dụng Claude để soạn nháp tài liệu và viết mã mô phỏng; các quyết định kiến trúc do nhóm thảo luận và thống nhất, căn cứ pháp lý được đối chiếu lại với văn bản gốc.");
 }
 
 // 3
 pres.addSection({ title: "Vấn đề" });
 {
-  const s = content("Vấn đề", "Phòng khám vẫn chạy bằng giấy, và cơ sở 2 đang vi phạm luật kê đơn điện tử");
-  const st = [["70′", "chờ khám giờ cao điểm"], ["3%", "đơn thuốc phải sửa lại"], ["0", "dòng ghi lại ai đã xem hồ sơ"]];
+  const s = content("Vấn đề", "Hiện trạng và vấn đề");
+  const st = [["70′", "thời gian chờ giờ cao điểm"], ["3%", "đơn thuốc phải điều chỉnh"], ["0", "nhật ký truy cập hồ sơ"]];
   st.forEach(([b, l], i) => {
     const x = 0.5 + i * 3.05;
     say(s, b, x, 1.9, 2.85, 1.2, { fontSize: 60, bold: true, color: RED, valign: "bottom" });
     say(s, l, x, 3.2, 2.7, 0.8, { fontSize: 16 });
   });
-  say(s, "Từ 01/01/2026 Bộ Y tế bắt buộc kê đơn điện tử. Cơ sở 2 vẫn viết đơn bằng tay.", 0.5, 4.9, 9.0, 1.0, { fontSize: 18, bold: true, color: DARK });
-  s.addNotes("Phòng khám An Tâm là phòng khám tụi em giả định, có hai cơ sở, khoảng 500 lượt khám mỗi ngày. Mỗi cơ sở dùng một phần mềm riêng, lịch hẹn ghi trên Google Sheet, bệnh án vẫn là giấy. Ba con số này là chuyện hằng ngày ở đó: giờ cao điểm chờ hơn một tiếng, cứ 100 đơn thì 3 đơn phải sửa, và không ai biết ai đã mở hồ sơ bệnh nhân vì nhân viên dùng chung tài khoản. Nhưng lý do phải làm ngay là luật: từ đầu năm nay kê đơn điện tử là bắt buộc, mà cơ sở 2 chưa làm.");
+  say(s, "Kê đơn điện tử bắt buộc từ 01/01/2026, cơ sở 2 chưa đáp ứng.", 0.5, 4.9, 9.0, 1.0, { fontSize: 18, bold: true, color: DARK });
+  s.addNotes("Phòng khám An Tâm là tình huống giả định: hai cơ sở, khoảng 500 lượt khám mỗi ngày, mỗi cơ sở dùng một phần mềm riêng, lịch hẹn quản lý bằng bảng tính, bệnh án giấy. Ba vấn đề chính: thời gian chờ giờ cao điểm khoảng 70 phút, 3% đơn thuốc phải điều chỉnh, và không có nhật ký truy cập do dùng chung tài khoản. Vấn đề cấp bách nhất là pháp lý: kê đơn điện tử bắt buộc từ 01/01/2026 theo Thông tư 26/2025 của Bộ Y tế, trong khi cơ sở 2 chưa đáp ứng.");
 }
 
 // 4
 {
-  const s = content("Vấn đề", "Nhóm đặt năm mục tiêu, mục tiêu nào cũng có con số để kiểm tra");
-  const g = [["45′", "chờ tối đa"], ["0,5%", "đơn phải sửa"], ["100%", "lượt xem hồ sơ được ghi lại"], ["5′", "để đơn tới nhà thuốc"], ["1", "hồ sơ cho mỗi bệnh nhân"]];
+  const s = content("Vấn đề", "Mục tiêu và chỉ số đánh giá");
+  const g = [["≤45′", "thời gian chờ"], ["≤0,5%", "đơn phải điều chỉnh"], ["100%", "truy cập được ghi nhật ký"], ["≤5′", "đơn đến nhà thuốc"], ["1", "hồ sơ cho mỗi bệnh nhân"]];
   g.forEach(([b, l], i) => {
     const x = 0.5 + i * 1.83;
     say(s, b, x, 2.2, 1.75, 1.0, { fontSize: 36, bold: true, color: RED, valign: "bottom" });
     say(s, l, x, 3.3, 1.65, 1.0, { fontSize: 14 });
   });
   s.addShape(pres.shapes.LINE, { x: 0.5, y: 4.6, w: 9.0, h: 0, line: { color: "D9D9D9", width: 1 }, objectName: "Đường kẻ" });
-  say(s, "Nếu sau khi làm xong mà không đạt mấy con số này thì coi như thiết kế chưa ổn.", 0.5, 4.9, 9.0, 0.9, { fontSize: 16, color: GREY });
-  s.addNotes("Tụi em không muốn ghi mục tiêu kiểu chung chung như nâng cao chất lượng, nên mục tiêu nào cũng gắn với một con số. Chờ không quá 45 phút. Đơn phải sửa dưới 0,5 phần trăm. Ai mở hồ sơ cũng bị ghi lại. Đơn tới nhà thuốc trong 5 phút. Và mỗi bệnh nhân chỉ có một hồ sơ, dù khám ở cơ sở nào.");
+  say(s, "Mỗi mục tiêu gắn với một chỉ số để đánh giá sau triển khai.", 0.5, 4.9, 9.0, 0.9, { fontSize: 16, color: GREY });
+  s.addNotes("Nhóm đặt năm mục tiêu, mỗi mục tiêu gắn một chỉ số đo được: thời gian chờ không quá 45 phút, tỷ lệ đơn phải điều chỉnh dưới 0,5%, toàn bộ truy cập hồ sơ được ghi nhật ký, đơn đến nhà thuốc trong 5 phút, và mỗi bệnh nhân có một hồ sơ duy nhất dùng chung cho hai cơ sở.");
 }
 
 // 5
 {
-  const s = content("Vấn đề", "Lúc bác sĩ kê đơn, máy kiểm tra dị ứng và thuốc kỵ nhau trước khi cho phát hành");
+  const s = content("Vấn đề", "Quy trình khám ngoại trú");
   fit(s, EXP + "BPMN-01-kham-ngoai-tru.png", 0.5, 1.45, 9.0, 3.5, "Sơ đồ quy trình khám");
   const steps = ["Đặt lịch", "Tiếp đón", "Khám", "Kê đơn", "Nhận thuốc"];
   steps.forEach((t, i) => {
@@ -155,44 +155,44 @@ pres.addSection({ title: "Vấn đề" });
     s.addShape(pres.shapes.CHEVRON, { x, y: 5.3, w: 1.78, h: 0.6, fill: { color: i === 3 ? RED : TINT }, line: { color: i === 3 ? RED : TINT }, objectName: "Bước " + t });
     s.addText(t, { isTextBox: true, x: x + 0.2, y: 5.3, w: 1.45, h: 0.6, fontSize: 14, bold: true, color: i === 3 ? "FFFFFF" : DARK, align: "center", valign: "middle", margin: 0 });
   });
-  s.addNotes("Đây là quy trình một lượt khám, vẽ bằng BPMN. Đi từ trái sang phải: đặt lịch, tiếp đón, khám, kê đơn, nhận thuốc. Chỗ tụi em muốn thầy cô để ý là bước kê đơn. Bác sĩ kê xong thì máy kiểm tra xem bệnh nhân có dị ứng không, thuốc có kỵ nhau không. Có vấn đề thì quay lại sửa, chưa cho phát hành. Ngoài sơ đồ này nhóm còn vẽ một sơ đồ riêng cho tình huống của biến thể, có trong báo cáo.");
+  s.addNotes("Quy trình khám ngoại trú được mô hình hóa bằng BPMN, gồm năm bước: đặt lịch, tiếp đón, khám, kê đơn, nhận thuốc. Điểm then chốt nằm ở bước kê đơn: hệ thống kiểm tra dị ứng và tương tác thuốc; nếu có cảnh báo, bác sĩ điều chỉnh đơn trước khi phát hành. Quy trình ngoại lệ cho biến thể được trình bày trong báo cáo.");
 }
 
 // 6
 pres.addSection({ title: "Thiết kế" });
 {
-  const s = content("Thiết kế", "Đơn thuốc đi ra ngoài chỉ qua một cổng duy nhất");
-  box(s, 0.5, 2.6, 2.5, 1.4, "Phòng khám\n11 phần mềm mới", TINT, DARK, "Khối phòng khám");
-  box(s, 3.8, 2.6, 2.0, 1.4, "Cổng gửi đơn", RED, "FFFFFF", "Khối cổng", 17);
+  const s = content("Thiết kế", "Kiến trúc ứng dụng: một cổng liên thông duy nhất");
+  box(s, 0.5, 2.6, 2.5, 1.4, "Hệ thống phòng khám\n11 ứng dụng mới", TINT, DARK, "Khối phòng khám");
+  box(s, 3.8, 2.6, 2.0, 1.4, "Cổng liên thông", RED, "FFFFFF", "Khối cổng", 17);
   const outs = ["Nhà thuốc nội bộ", "Nhà thuốc đối tác", "Hệ thống đơn thuốc quốc gia"];
   outs.forEach((t, i) => box(s, 6.6, 1.6 + i * 1.25, 2.9, 0.95, t, "FFFFFF", TXT, "Khối " + t, 14));
   arrow(s, 3.0, 3.3, 3.8, 3.3, GREY);
   [2.075, 3.325, 4.575].forEach((y) => arrow(s, 5.8, 3.3, 6.6, y, GREY));
-  say(s, "Thêm nhà thuốc mới thì chỉ nối vào cổng, không phải sửa phần mềm bên trong.", 0.5, 5.4, 9.0, 0.8, { fontSize: 16, color: GREY });
-  s.addNotes("Bên trong phòng khám có 11 phần mềm mới, ví dụ đặt lịch, bệnh án, kê đơn. Hai phần mềm cũ không bỏ mà chỉ giữ lại để thu tiền và làm bảo hiểm. Điều quan trọng nhất ở phần này là: đơn thuốc muốn ra ngoài, dù tới nhà thuốc hay lên hệ thống quốc gia, đều phải đi qua một cổng. Nhờ vậy kiểm soát được ai nhận gì, và sau này thêm nhà thuốc thì chỉ việc nối vào cổng. Sơ đồ ArchiMate đầy đủ có trong báo cáo.");
+  say(s, "Bổ sung nhà thuốc chỉ cần kết nối vào cổng, không thay đổi hệ thống lõi.", 0.5, 5.4, 9.0, 0.8, { fontSize: 16, color: GREY });
+  s.addNotes("Hệ thống mục tiêu gồm 11 ứng dụng mới; hai phần mềm cũ chỉ giữ lại chức năng thu ngân và bảo hiểm y tế. Nguyên tắc quan trọng nhất: mọi đơn thuốc ra bên ngoài, đến nhà thuốc hay hệ thống đơn thuốc quốc gia, đều đi qua một cổng liên thông. Cách làm này giúp kiểm soát tập trung và cho phép bổ sung nhà thuốc mà không thay đổi hệ thống lõi. Sơ đồ ArchiMate chi tiết có trong báo cáo.");
 }
 
 // 7
 {
-  const s = content("Thiết kế", "Máy chủ đặt trên đám mây riêng thuê ở Việt Nam, có thêm một trung tâm dự phòng");
-  s.addChart(pres.charts.BAR, [{ name: "Điểm", labels: ["Tự đặt máy ở cơ sở 1", "Đám mây nước ngoài", "Đám mây riêng ở Việt Nam"], values: [3.20, 3.35, 4.30] }], {
+  const s = content("Thiết kế", "Hạ tầng: đám mây riêng đặt tại Việt Nam");
+  s.addChart(pres.charts.BAR, [{ name: "Điểm", labels: ["Máy chủ tại cơ sở 1", "Đám mây nước ngoài", "Đám mây riêng ở Việt Nam"], values: [3.20, 3.35, 4.30] }], {
     x: 0.5, y: 1.5, w: 9.0, h: 3.2, barDir: "bar", chartColors: ["BFBFBF", "BFBFBF", RED], invertedColors: ["BFBFBF"],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 14, dataLabelFontFace: "+mn-lt", dataLabelColor: TXT, dataLabelFormatCode: "0.00",
     catAxisLabelFontSize: 14, catAxisLabelFontFace: "+mn-lt", catAxisLabelColor: TXT, valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 5,
     valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false, barGapWidthPct: 60, objectName: "Biểu đồ nơi đặt máy chủ",
   });
-  say(s, "Điểm chấm từ 1 đến 5. Hai lựa chọn kia thua vì luật muốn dữ liệu sức khỏe nằm trong nước, và đặt máy ở một chỗ thì hỏng là dừng hết.", 0.5, 5.0, 9.0, 1.2, { fontSize: 16, color: GREY });
-  s.addNotes("Tụi em cân nhắc ba chỗ đặt máy chủ và chấm điểm theo vài tiêu chí như dữ liệu có nằm trong nước không, có dự phòng không, chi phí bao nhiêu. Đám mây riêng thuê ở Việt Nam được 4,3 điểm, cao nhất. Đám mây nước ngoài vướng luật vì dữ liệu sức khỏe phải ở trong nước. Tự đặt máy ở cơ sở 1 thì rẻ, nhưng máy hỏng là cả phòng khám dừng, mà phòng khám lại ít người kỹ thuật. Bên trong đám mây chia vùng, có trung tâm dự phòng; nếu sập thì trong 4 tiếng chạy lại được.");
+  say(s, "Điểm đánh giá theo thang 1–5. Tiêu chí quyết định: dữ liệu y tế lưu trong nước và có trung tâm dự phòng.", 0.5, 5.0, 9.0, 1.2, { fontSize: 16, color: GREY });
+  s.addNotes("Ba phương án đặt hạ tầng được đánh giá theo các tiêu chí có trọng số: lưu trữ dữ liệu trong nước, khả năng dự phòng, chi phí và năng lực vận hành. Đám mây riêng đặt tại Việt Nam đạt 4,30 điểm. Đám mây nước ngoài không đáp ứng yêu cầu lưu trữ dữ liệu y tế trong nước. Máy chủ tại cơ sở 1 có chi phí thấp nhưng là điểm lỗi duy nhất. Hạ tầng chia vùng bảo mật và có trung tâm dự phòng, thời gian khôi phục tối đa 4 giờ.");
 }
 
 // 8
 {
-  const s = content("Thiết kế", "Bốn câu hỏi khó nhất, mỗi câu nhóm chấm điểm vài cách rồi chọn cách cao nhất");
+  const s = content("Thiết kế", "Bốn quyết định kiến trúc");
   const q = [
-    ["Nhà thuốc mất mạng thì đơn đi đâu?", "Đơn nằm chờ trong hàng đợi, có mạng thì gửi lại, gửi hai lần cũng không cấp trùng", "4,35"],
-    ["Ai được xem hồ sơ nào?", "Bác sĩ chỉ xem bệnh nhân mình đang khám, ở cơ sở mình, trong ca trực của mình", "4,50"],
-    ["Làm sao biết nhật ký không bị sửa?", "Nhật ký chỉ được ghi thêm, các dòng móc vào nhau, bản lưu không xóa được", "4,30"],
-    ["Sửa đơn đã phát hành thì sao?", "Không sửa đè, mỗi lần sửa ra một bản mới, bản cũ vẫn còn", "4,30"],
+    ["Liên thông đơn thuốc", "Cổng liên thông và hàng đợi bền. Mất kết nối thì đơn chờ và gửi lại, không cấp trùng", "4,35"],
+    ["Phân quyền truy cập", "Theo vai trò và theo ngữ cảnh: đúng bệnh nhân, đúng cơ sở, đúng ca trực", "4,50"],
+    ["Nhật ký truy cập", "Chỉ ghi thêm, các bản ghi liên kết thành chuỗi, lưu trữ không thể xóa", "4,30"],
+    ["Lưu trữ đơn thuốc", "Không ghi đè. Mỗi lần điều chỉnh tạo một phiên bản mới", "4,30"],
   ];
   q.forEach(([h, a, sc], i) => {
     const x = 0.5 + (i % 2) * 4.6, y = 1.55 + Math.floor(i / 2) * 2.45;
@@ -200,15 +200,15 @@ pres.addSection({ title: "Thiết kế" });
     say(s, h, x + 1.1, y + 0.05, 3.25, 0.65, { fontSize: 16, bold: true, color: DARK });
     say(s, a, x + 1.1, y + 0.75, 3.25, 1.4, { fontSize: 15 });
   });
-  s.addNotes("Phần này tụi em ghi thành bốn quyết định kiến trúc, gọi là ADR. Với mỗi câu hỏi, nhóm đưa ra hai ba cách làm, chấm theo năm sáu tiêu chí có trọng số rồi lấy cách điểm cao nhất. Câu thứ nhất: nhà thuốc mất mạng thì đơn nằm chờ, có mạng gửi lại, và nhờ mỗi đơn có một mã riêng nên gửi hai lần cũng không cấp thuốc hai lần. Câu thứ hai: phân quyền vừa theo chức vụ vừa theo hoàn cảnh. Cấp cứu thì có nút khẩn cấp, mở được 4 tiếng nhưng phải ghi lý do và sẽ bị kiểm tra lại. Câu thứ ba: nhật ký chỉ ghi thêm, mỗi dòng giữ mã của dòng trước, nên ai sửa một dòng là đứt chuỗi. Câu thứ tư: đơn không bao giờ bị sửa đè. Cái giá là hệ thống phức tạp hơn, nhà thuốc nhận đơn chậm vài giây.");
+  s.addNotes("Bốn quyết định kiến trúc được ghi lại dưới dạng ADR. Mỗi quyết định so sánh hai đến bốn phương án theo năm đến sáu tiêu chí có trọng số. Liên thông đơn thuốc: dùng cổng và hàng đợi bền, mỗi đơn mang mã định danh riêng nên gửi lại không gây cấp trùng. Phân quyền: kết hợp vai trò và ngữ cảnh; trường hợp cấp cứu có cơ chế truy cập khẩn cấp trong 4 giờ, bắt buộc ghi lý do và được rà soát sau. Nhật ký: chỉ ghi thêm, các bản ghi liên kết thành chuỗi nên mọi chỉnh sửa đều bị phát hiện. Đơn thuốc: không ghi đè, mỗi lần điều chỉnh tạo phiên bản mới. Đánh đổi chung là hệ thống phức tạp hơn và đơn đến nhà thuốc chậm vài giây.");
 }
 
 // 9
 pres.addSection({ title: "Triển khai" });
 {
-  const s = content("Triển khai", "Làm trong 12 tháng, phần luật bắt buộc làm trước, phần tiện lợi làm sau");
+  const s = content("Triển khai", "Lộ trình triển khai 12 tháng");
   s.addShape(pres.shapes.LINE, { x: 0.85, y: 2.35, w: 8.3, h: 0, line: { color: "D9D9D9", width: 3 }, objectName: "Trục thời gian" });
-  const ph = [["Tháng 1–4", "Bảo mật và kê đơn điện tử", "Đăng nhập hai lớp, ghi nhật ký, bác sĩ cả hai cơ sở kê đơn có chữ ký số"], ["Tháng 5–8", "Đặt lịch và gộp hồ sơ", "Đặt lịch qua mạng, quét mã QR khi đến, gộp hồ sơ hai cơ sở làm một"], ["Tháng 9–12", "Nối với nhà thuốc", "8 nhà thuốc nhận đơn điện tử, tắt phần mềm cũ"]];
+  const ph = [["Tháng 1–4", "Bảo mật và kê đơn điện tử", "Xác thực hai lớp, nhật ký truy cập, kê đơn điện tử có chữ ký số tại hai cơ sở"], ["Tháng 5–8", "Đặt lịch và hợp nhất hồ sơ", "Đặt lịch trực tuyến, tiếp đón bằng mã QR, hợp nhất hồ sơ hai cơ sở"], ["Tháng 9–12", "Liên thông nhà thuốc", "8 nhà thuốc nhận đơn điện tử, ngừng hệ thống cũ"]];
   ph.forEach(([when, head, body], i) => {
     const x = 0.5 + i * 3.05;
     dot(s, x + 0.1, 2.0, 0.7, i === 0 ? RED : "FFFFFF", String(i + 1), i === 0 ? "FFFFFF" : RED);
@@ -217,42 +217,42 @@ pres.addSection({ title: "Triển khai" });
     say(s, head, x, 3.35, 2.85, 0.8, { fontSize: 17, bold: true, color: i === 0 ? RED : DARK });
     say(s, body, x, 4.15, 2.75, 1.4, { fontSize: 14 });
   });
-  s.addNotes("Kế hoạch là 12 tháng, chia ba đợt, xong đợt nào phòng khám dùng được đợt đó. Đợt một làm bảo mật và kê đơn điện tử, vì đó là luật và cơ sở 2 đang vi phạm. Đợt hai mới làm đặt lịch và gộp hồ sơ. Có thể thầy cô hỏi: đặt lịch là cái bệnh nhân thấy rõ nhất sao không làm trước? Lý do là phải gộp hồ sơ hai cơ sở cho sạch trước, không thì một người có hai mã bệnh nhân, đặt lịch sẽ bị trùng. Đợt ba nối với tám nhà thuốc và tắt phần mềm cũ.");
+  s.addNotes("Lộ trình 12 tháng gồm ba giai đoạn, mỗi giai đoạn kết thúc với một kết quả sử dụng được. Giai đoạn 1 ưu tiên bảo mật và kê đơn điện tử vì đây là yêu cầu pháp lý. Giai đoạn 2 triển khai đặt lịch và hợp nhất hồ sơ; đặt lịch đứng sau vì cần dữ liệu bệnh nhân đã hợp nhất, tránh trùng hồ sơ. Giai đoạn 3 liên thông tám nhà thuốc và ngừng hệ thống cũ.");
 }
 
 // 10
 {
-  const s = content("Triển khai", "Tụi em thử tắt hệ thống đơn thuốc quốc gia 2 giờ, không đơn nào bị mất hay gửi trùng");
-  const st = [["Hệ thống quốc gia ngừng", TINT, DARK], ["Bác sĩ vẫn kê đơn, đơn nằm chờ", TINT, DARK], ["Hệ thống chạy lại, đơn được gửi bù đúng một lần", RED, "FFFFFF"]];
+  const s = content("Triển khai", "Kiểm chứng: gián đoạn hệ thống đơn thuốc quốc gia");
+  const st = [["Hệ thống quốc gia gián đoạn 2 giờ", TINT, DARK], ["Đơn vẫn được phát hành và xếp hàng chờ", TINT, DARK], ["Kết nối phục hồi, mỗi đơn được gửi bù đúng một lần", RED, "FFFFFF"]];
   st.forEach(([t, f, c], i) => {
     box(s, 0.5 + i * 3.1, 1.9, 2.8, 1.4, t, f, c, "Bước thử " + (i + 1), 15);
     if (i < 2) arrow(s, 3.3 + i * 3.1, 2.6, 3.6 + i * 3.1, 2.6, GREY);
   });
   say(s, "7/7", 0.5, 3.8, 2.6, 1.2, { fontSize: 54, bold: true, color: RED, valign: "middle" });
-  say(s, "bước kiểm tra đều đạt khi chạy kịch bản trên bản chạy thử", 2.3, 3.8, 7.2, 1.2, { fontSize: 16, valign: "middle" });
-  say(s, "Thử thêm cơ sở 3 và 10 nhà thuốc thì không phải đổi quyết định nào, chỉ thêm một gói việc.", 0.5, 5.35, 9.0, 0.8, { fontSize: 15, color: GREY });
-  s.addNotes("Để kiểm tra thiết kế, tụi em giả lập một sự cố: hệ thống đơn thuốc quốc gia ngừng hai tiếng. Trong lúc đó bác sĩ vẫn kê đơn bình thường, đơn nằm chờ trong hàng đợi. Khi hệ thống chạy lại, đơn được gửi bù, mỗi đơn đúng một lần. Kịch bản có bảy bước kiểm tra và cả bảy đều đạt. Nhóm cũng thử đổi giả định, thêm cơ sở thứ ba và mười nhà thuốc, thì thiết kế vẫn giữ nguyên, chỉ thêm việc triển khai. Ngoài ra trong báo cáo có bảng lần theo yêu cầu từ mục tiêu xuống tới máy chủ.");
+  say(s, "bước kiểm tra đạt trên bản mô phỏng", 2.3, 3.8, 7.2, 1.2, { fontSize: 16, valign: "middle" });
+  say(s, "Khi thêm cơ sở 3 và 10 nhà thuốc, các quyết định kiến trúc giữ nguyên, chỉ bổ sung một gói công việc.", 0.5, 5.35, 9.0, 0.8, { fontSize: 15, color: GREY });
+  s.addNotes("Kịch bản kiểm chứng: hệ thống đơn thuốc quốc gia gián đoạn hai giờ. Trong thời gian này đơn vẫn được phát hành và nằm trong hàng đợi; khi kết nối phục hồi, mỗi đơn được gửi bù đúng một lần. Cả bảy bước kiểm tra đều đạt. Với tình huống thay đổi giả định, thêm cơ sở 3 và 10 nhà thuốc, các quyết định kiến trúc giữ nguyên, chỉ bổ sung một gói công việc. Ma trận truy vết từ mục tiêu đến hạ tầng có trong báo cáo.");
 }
 
 // 11
 {
-  const s = content("Triển khai", "Trong bản chạy thử, kê thuốc bệnh nhân bị dị ứng thì máy chặn lại ngay");
+  const s = content("Triển khai", "Bản mô phỏng");
   const a = fit(s, SHOT + "S3-canh-bao-di-ung.png", 0.5, 1.45, 4.4, 4.3, "Màn hình chặn thuốc dị ứng");
   const b = fit(s, SHOT + "S4-gui-lai-idempotent.png", 5.1, 1.45, 4.4, 4.3, "Màn hình bấm cấp thuốc lần hai");
-  say(s, "Kê Amoxicillin cho người dị ứng penicillin", 0.5, a.y + a.h + 0.15, 4.4, 0.6, { fontSize: 14, color: GREY, align: "center" });
-  say(s, "Dược sĩ bấm cấp lần hai, không cấp thêm", 5.1, b.y + b.h + 0.15, 4.4, 0.6, { fontSize: 14, color: GREY, align: "center" });
-  s.addNotes("Tụi em làm một bản chạy thử để thấy thiết kế chạy được thật. [Nếu được thì mở demo.] Bên trái: bác sĩ kê Amoxicillin cho bệnh nhân dị ứng penicillin, máy chặn lại, bác sĩ đổi thuốc khác rồi mới ký được. Bên phải: dược sĩ bấm cấp thuốc lần thứ hai cho cùng một đơn, hệ thống nhận ra và không cấp thêm. Bản chạy thử còn có cảnh bác sĩ không phụ trách bị từ chối, và cảnh ai đó sửa lén một dòng nhật ký thì bị phát hiện ngay. Dữ liệu trong bản chạy thử là dữ liệu giả.");
+  say(s, "Cảnh báo dị ứng penicillin khi kê Amoxicillin", 0.5, a.y + a.h + 0.15, 4.4, 0.6, { fontSize: 14, color: GREY, align: "center" });
+  say(s, "Yêu cầu cấp thuốc lần hai bị từ chối", 5.1, b.y + b.h + 0.15, 4.4, 0.6, { fontSize: 14, color: GREY, align: "center" });
+  s.addNotes("Bản mô phỏng minh họa luồng chính và các ngoại lệ. [Có thể chạy demo.] Bên trái: kê Amoxicillin cho bệnh nhân dị ứng penicillin, hệ thống chặn và yêu cầu đổi thuốc. Bên phải: yêu cầu cấp thuốc lần hai cho cùng một đơn bị từ chối. Bản mô phỏng còn có các tình huống từ chối truy cập, truy cập khẩn cấp và phát hiện chỉnh sửa nhật ký. Dữ liệu trong mô phỏng là dữ liệu giả.");
 }
 
 // 12
 pres.addSection({ title: "Kết luận" });
 {
-  const s = content("Kết luận", "Sau 12 tháng, ai mở hồ sơ bệnh nhân cũng để lại dấu vết không xóa được");
-  const out = ["Mỗi bệnh nhân có một hồ sơ", "Đơn nào cũng được máy kiểm tra", "Ai mở hồ sơ cũng bị ghi lại"];
+  const s = content("Kết luận", "Kết luận");
+  const out = ["Mỗi bệnh nhân một hồ sơ dùng chung hai cơ sở", "Mọi đơn thuốc được kiểm tra trước khi phát hành", "Mọi truy cập hồ sơ được ghi nhật ký không thể sửa"];
   out.forEach((t, i) => { dot(s, 0.5, 1.75 + i * 0.95, 0.55, RED, "✓"); say(s, t, 1.3, 1.75 + i * 0.95, 8.2, 0.55, { fontSize: 20, bold: true, color: DARK, valign: "middle" }); });
-  say(s, "Rủi ro lớn nhất là lộ hồ sơ do có người lạm quyền, nên phần bảo mật được làm ngay trong đợt đầu.", 0.5, 4.75, 9.0, 0.9, { fontSize: 16, color: GREY });
-  say(s, "Em cảm ơn thầy cô đã lắng nghe.", 0.5, 5.8, 9.0, 0.5, { fontSize: 18, bold: true, color: RED });
-  s.addNotes("Tóm lại, sau 12 tháng mỗi bệnh nhân chỉ có một hồ sơ, đơn nào cũng được máy kiểm tra, và ai mở hồ sơ cũng bị ghi lại. Trong tám rủi ro tụi em liệt kê, nặng nhất là lộ hồ sơ do có người lạm quyền, nên phần bảo mật nằm ngay đợt đầu. Bài còn hạn chế: số liệu là giả định, các hệ thống bên ngoài mới chỉ giả lập, và tụi em chưa tính chi phí chi tiết. Em cảm ơn thầy cô, nhóm em xin nghe câu hỏi.");
+  say(s, "Rủi ro lớn nhất là lộ hồ sơ do lạm quyền, được xử lý ngay ở giai đoạn 1.", 0.5, 4.75, 9.0, 0.9, { fontSize: 16, color: GREY });
+  say(s, "Xin cảm ơn thầy cô đã lắng nghe.", 0.5, 5.8, 9.0, 0.5, { fontSize: 18, bold: true, color: RED });
+  s.addNotes("Kết quả sau 12 tháng: mỗi bệnh nhân có một hồ sơ dùng chung, mọi đơn thuốc được kiểm tra trước khi phát hành, mọi truy cập hồ sơ được ghi nhật ký. Rủi ro lớn nhất là lộ hồ sơ do lạm quyền, vì vậy bảo mật được triển khai ngay giai đoạn 1. Hạn chế: số liệu hiện trạng là giả định, hệ thống bên ngoài mới ở mức mô phỏng, chưa ước tính chi phí chi tiết. Xin cảm ơn thầy cô, nhóm sẵn sàng trả lời câu hỏi.");
 }
 
 (async () => {
