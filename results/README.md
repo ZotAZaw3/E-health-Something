@@ -11,7 +11,7 @@ Thư mục này gom **mọi sản phẩm nộp** theo đề `De_BTL_Kien_truc_HT
 | `03-so-do-nguon/` | File nguồn sơ đồ: ArchiMate `archimate/ehealth-full-model.archimate` (mở thẳng bằng Archi) + `.xml` (Open Exchange); BPMN `bpmn/*.bpmn` (luồng chính 01 + ngoại lệ 02A/02B/02C) |
 | `04-anh-so-do/` | Ảnh xuất: 25 view ArchiMate (`archimate-views/V-*.png`, xuất từ Archi) và 4 sơ đồ BPMN (`bpmn/`) |
 | `05-adr/` | Bộ ADR-001…004, mỗi ADR so sánh ≥ 2 phương án, có tiêu chí, lý do, đánh đổi |
-| `06-kiem-chung/` | Ma trận truy vết `rtm.md`; tình huống bất thường/thay đổi `change-scenario.md` + `scenario-outage.sh` và kết quả chạy `scenario-outage-trace.txt`; sổ rủi ro `risk-register.md` |
+| `06-kiem-chung/` | Ma trận truy vết `rtm.md`; tình huống bất thường/thay đổi `change-scenario.md` + `scenario-outage.sh` và kết quả chạy `scenario-outage-trace.txt`; sổ rủi ro `risk-register.md`; **bảng phân công kiểm thử và xác thực theo thành viên `PhanCong-KiemThu-XacThuc.xlsx`** (63 ca, 30 việc, tự tổng hợp) |
 | `07-prototype/` | Prototype mock: `openapi.yaml`, mock server Node (`node mock-server/server.js`), `demo.sh`, `api-trace.txt`, ảnh màn hình |
 | `08-slide/` | `Slides-BTL-EHealth.pdf` (12 trang), bản chụp từ bộ slide trực tuyến |
 | `09-bao-ve/` | Câu hỏi chuẩn bị bảo vệ `defense-qa.md` |
