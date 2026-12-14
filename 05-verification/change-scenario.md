@@ -1,6 +1,6 @@
 # Kiểm chứng tình huống bất thường và thay đổi giả định — v1.0 (2026-11-04)
 
-> Đề yêu cầu "thử nghiệm 01 tình huống bất thường/thay đổi". Nhóm làm **1 tình huống bất thường có chạy thử thật trên prototype** (mục 1) và **1 thay đổi giả định phân tích theo quy trình 4 bước** (mục 2). Cả hai không phụ thuộc biến thể, nên dùng được dù giảng viên giao A, B hay C.
+> Đề yêu cầu "thử nghiệm 01 tình huống bất thường/thay đổi". Nhóm làm **1 tình huống bất thường có chạy thử thật trên prototype** (mục 1) và **1 thay đổi giả định phân tích theo quy trình 4 bước** (mục 2). Cả hai bổ sung cho ngoại lệ biến thể C (BPMN-02C).
 > Mã phần tử theo 3 catalog (`01-vision/catalog.md`, `02-models/app-catalog.md`, `02-models/tech-catalog.md`).
 
 ## Quy trình 4 bước dùng chung (khớp `gap-roadmap.md` mục 4)
@@ -66,7 +66,7 @@ Chạy: `node mock-server/server.js` rồi `bash scenario-outage.sh` (kết qu�
 |---|---|
 | 1. Yêu cầu bị chạm | NFR-INT-02 (thêm cơ sở/nhà thuốc không sửa lõi), NFR-PRF-01 (300 → ~500 người dùng đồng thời giờ cao điểm), CON-06 (không buộc đổi phần mềm), CON-07 (ngân sách), G-05 |
 | 2. Dò RTM | Application: AC-PharmacyGateway (adapter đối tác), AC-Reception, AC-EMR, DO-Patient, DO-Pharmacy, AC-MasterData. Technology: ND-AppCluster, ND-DataCluster, NW-SiteVPN (thêm 1 đường VPN), NW-PartnerChannel (thêm 10 chứng thư mTLS). Business: BA-PhongKham thêm BA-CS3; CT-02 thêm 10 hợp đồng |
-| 3. ADR | **ADR-001 giữ nguyên**: thêm nhà thuốc = thêm cấu hình + chứng thư + (nếu cần) adapter trong Gateway, đúng mục đích NFR-INT-02; ngưỡng xem lại của ADR-001 là ~50 đối tác, còn xa. **ADR-002 giữ nguyên**: POL-02 (cơ sở) dùng thuộc tính `facility`, chỉ cần thêm giá trị CS3. **ADR-003 giữ nguyên**: audit tăng ~60% (~18 GB/năm), vẫn trong khả năng phân vùng theo tháng. **ADR-004 giữ nguyên**. Nếu nhóm nhận **biến thể A**: hub-and-spoke cho thêm 1 AC-FhirAdapter-CS3, số kết nối tăng tuyến tính (3 thay vì 3 cặp điểm–điểm), MPI không đổi thiết kế |
+| 3. ADR | **ADR-001 giữ nguyên**: thêm nhà thuốc = thêm cấu hình + chứng thư + (nếu cần) adapter trong Gateway, đúng mục đích NFR-INT-02; ngưỡng xem lại của ADR-001 là ~50 đối tác, còn xa. **ADR-002 giữ nguyên**: POL-02 (cơ sở) dùng thuộc tính `facility`, chỉ cần thêm giá trị CS3. **ADR-003 giữ nguyên**: audit tăng ~60% (~18 GB/năm), vẫn trong khả năng phân vùng theo tháng. **ADR-004 giữ nguyên**. |
 | 4. Lộ trình & rủi ro | Thêm **WP-09 Mở rộng CS3 & đối tác đợt 2** sau PLT-3 (không chen vào lộ trình 12 tháng): mạng/VPN CS3, kết nối thu ngân CS3 qua adapter, nạp dữ liệu BN CS3 (lặp lại cách WP-07a/b), onboard 10 nhà thuốc theo lô 3–4 nhà/tháng. Scale ngang ND-AppCluster 3 → 4 VM, bật read replica cho báo cáo. RSK-06 (quá tải) X 2 → 3; RSK-07 (hệ thống cũ khó tích hợp) X giữ 4 vì thêm 1 nhà cung cấp; RSK-05 (ghép sai định danh) X 3 → 4 do thêm nguồn dữ liệu |
 
 **Kết luận:** kiến trúc chịu được thay đổi mà **không phải mở lại ADR nào**, chỉ thêm cấu hình, adapter và một WP. Đây là bằng chứng cho lựa chọn PR-08 (kết nối lỏng qua giao diện) và ADR-001: nếu đã chọn tích hợp điểm–điểm hoặc CSDL dùng chung, thay đổi này sẽ phải sửa lõi.

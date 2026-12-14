@@ -19,7 +19,7 @@ Mỗi màn hình gắn với BPMN task (mã BP của TV1), Application Service (
 ## S2 · Tiếp đón (check-in)
 - **Mục đích:** check-in ≤ 60 giây (NFR-USB-01): quét QR, đặt CCCD lên đầu đọc chip, hệ thống xác minh BHYT (mock EXT-InsurancePortal), mở lượt khám, cấp số thứ tự.
 - **Thành phần:** ô mã QR, ô CCCD (tự điền từ đầu đọc), bảng hàng chờ hôm nay (số thứ tự, BN, bác sĩ, BHYT, trạng thái).
-- **Ngoại lệ:** CCCD không khớp lịch hẹn → 422 "chuyển xác minh thủ công" (biến thể A mở rộng thành ghép định danh liên cơ sở).
+- **Ngoại lệ:** CCCD không khớp lịch hẹn → 422 "chuyển xác minh thủ công".
 
 ## S3 · Khám & kê đơn điện tử
 - **S3a Hàng chờ của tôi:** bác sĩ chỉ thấy BN được phân cho mình (POL-01).
@@ -42,9 +42,7 @@ Mỗi màn hình gắn với BPMN task (mã BP của TV1), Application Service (
 - **Thành phần:** hộp đỏ nêu chính sách bị vi phạm (POL-01) và "lần truy cập này đã được ghi nhật ký"; hộp tím break-glass: ô lý do bắt buộc ≥ 10 ký tự, nút đỏ "Xác nhận truy cập khẩn cấp", ghi chú "4 giờ, không kê đơn, DPO rà soát 24 giờ".
 - **Sau xác nhận:** hồ sơ hiện với nhãn BREAK-GLASS; nếu thử kê đơn → 403.
 
-## Màn hình theo biến thể (vẽ thêm khi biết biến thể; API đã có trong mock)
+## Màn hình biến thể C
 | Biến thể | Màn hình | Nội dung |
 |---|---|---|
-| A | S2-A Ghép định danh | Bảng ứng viên trùng giữa CS1/CS2 với điểm khớp; AUTO_LINK khi CCCD khớp, MANUAL_REVIEW khi chỉ khớp tên/năm sinh; nút "Liên kết"/"Tạo mới"; hỏi consent trước khi xem hồ sơ cơ sở kia |
-| B | S4-B Nhà thuốc offline | Băng vàng "Đang mất kết nối — cấp theo đơn đã lưu, giới hạn" ; thuốc kiểm soát bị khóa; sau khi có mạng: bảng kết quả đồng bộ ACCEPTED / DUPLICATE / CONFLICT + nút mở hồ sơ đối soát |
 | C | S3-C Điều chỉnh/thu hồi đơn | Hộp thoại chọn "Thu hồi" hoặc "Điều chỉnh", lý do bắt buộc; nếu đơn đã cấp: chỉ cho điều chỉnh, hiển thị số đã cấp và cảnh báo BN nhận thừa; S4 hiển thị "Đơn đã được thay bằng phiên bản mới" |

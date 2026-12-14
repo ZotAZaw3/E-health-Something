@@ -93,10 +93,10 @@
     <element identifier="id-PLT-0" xsi:type="Plateau"><name xml:lang="vi">PLT-0 Hiện trạng</name></element>
     <element identifier="id-PLT-1" xsi:type="Plateau"><name xml:lang="vi">PLT-1 Nền tảng an toàn &amp; Kê đơn điện tử liên thông</name></element>
     <element identifier="id-PLT-2" xsi:type="Plateau"><name xml:lang="vi">PLT-2 Đặt lịch, tiếp đón số &amp; hồ sơ thống nhất</name></element>
-    <element identifier="id-PLT-3" xsi:type="Plateau"><name xml:lang="vi">PLT-3 Liên thông nhà thuốc &amp; biến thể (Target)</name></element>
+    <element identifier="id-PLT-3" xsi:type="Plateau"><name xml:lang="vi">PLT-3 Liên thông nhà thuốc &amp; sửa/thu hồi đơn (Target)</name></element>
     <element identifier="id-GAP-01" xsi:type="Gap"><name xml:lang="vi">GAP-01 Thiếu hạ tầng tập trung, IAM, audit, ký số, kê đơn điện tử</name></element>
     <element identifier="id-GAP-02" xsi:type="Gap"><name xml:lang="vi">GAP-02 Thiếu đặt lịch/tiếp đón số, dữ liệu BN phân tán</name></element>
-    <element identifier="id-GAP-03" xsi:type="Gap"><name xml:lang="vi">GAP-03 Thiếu kênh điện tử với nhà thuốc, năng lực biến thể, hệ thống cũ chưa thu hồi</name></element>
+    <element identifier="id-GAP-03" xsi:type="Gap"><name xml:lang="vi">GAP-03 Thiếu kênh điện tử với nhà thuốc, sửa/thu hồi đơn điện tử, hệ thống cũ chưa thu hồi</name></element>
     <element identifier="id-WP-01" xsi:type="WorkPackage"><name xml:lang="vi">WP-01 Hạ tầng nền &amp; mạng</name></element>
     <element identifier="id-DLV-01" xsi:type="Deliverable"><name xml:lang="vi">DLV-01 Hạ tầng DC vận hành</name></element>
     <element identifier="id-DLV-02" xsi:type="Deliverable"><name xml:lang="vi">DLV-02 Mạng cơ sở phân vùng</name></element>
@@ -115,8 +115,8 @@
     <element identifier="id-WP-05" xsi:type="WorkPackage"><name xml:lang="vi">WP-05 Kết nối nhà thuốc</name></element>
     <element identifier="id-DLV-12" xsi:type="Deliverable"><name xml:lang="vi">DLV-12 API nhà thuốc + webhook</name></element>
     <element identifier="id-DLV-13" xsi:type="Deliverable"><name xml:lang="vi">DLV-13 6 nhà thuốc đối tác kết nối</name></element>
-    <element identifier="id-WP-06" xsi:type="WorkPackage"><name xml:lang="vi">WP-06 Năng lực theo biến thể</name></element>
-    <element identifier="id-DLV-14" xsi:type="Deliverable"><name xml:lang="vi">DLV-14 Năng lực biến thể + BPMN ngoại lệ</name></element>
+    <element identifier="id-WP-06" xsi:type="WorkPackage"><name xml:lang="vi">WP-06 Sửa/thu hồi đơn (biến thể C)</name></element>
+    <element identifier="id-DLV-14" xsi:type="Deliverable"><name xml:lang="vi">DLV-14 Phiên bản đơn, sửa/thu hồi, xác nhận của nhà thuốc + BPMN-02C</name></element>
     <element identifier="id-WP-07" xsi:type="WorkPackage"><name xml:lang="vi">WP-07 Chuyển đổi dữ liệu &amp; ngừng hệ thống cũ</name></element>
     <element identifier="id-DLV-15" xsi:type="Deliverable"><name xml:lang="vi">DLV-15 Dữ liệu BN đã gộp</name></element>
     <element identifier="id-DLV-16" xsi:type="Deliverable"><name xml:lang="vi">DLV-16 Biên bản ngừng hệ thống cũ</name></element>

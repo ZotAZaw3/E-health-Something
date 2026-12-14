@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Kịch bản demo API (cần: node mock-server/server.js đang chạy, curl, python3 để in đẹp)
-# Chạy: bash demo.sh [lõi|A|B|C|all]   (mặc định: all)
+# Chạy: bash demo.sh [lõi|C|all]   (mặc định: all)
 B=${BASE:-http://localhost:4010}; MODE=${1:-all}
 j() { python3 -c 'import sys,json; d=sys.stdin.read(); print(json.dumps(json.loads(d),ensure_ascii=False,indent=2) if d.strip() else "")'; }
 call() { local tok=$1 m=$2 path=$3 data=$4 extra=$5; echo; echo "\$ $m $path  [token: $tok]${data:+  body: $data}"
@@ -73,20 +73,5 @@ call tok-bs-an POST /prescriptions/$RX2/revoke '{"reason":"BN báo đang dùng t
 call tok-ds-nt01 POST /pharmacy/dispenses "{\"rxCode\":\"$CODE2\",\"items\":[{\"itemId\":\"L1\",\"quantity\":7}]}" "Idempotency-Key: NT01-20261105-000002"
 fi
 
-if [[ $MODE == all || $MODE == B ]]; then
-h "BIẾN THỂ B — nhà thuốc mất kết nối, đồng bộ lại (ASSUMP-10: đơn chỉ giao 1 nhà thuốc)"
-call tok-bs-an POST /prescriptions "{\"encounterId\":\"$ENC\",\"items\":[{\"drugCode\":\"PARA500\",\"dosage\":\"khi sốt\",\"quantity\":10}]}"; RX3=$(last "['prescriptionId']")
-call tok-bs-an POST /prescriptions/$RX3/issue; CODE3=$(last "['rxCode']")
-h "B1. NT-01 tra đơn khi còn mạng → đơn được giao NT-01 và lưu vào bộ nhớ đệm của agent"
-call tok-ds-nt01 GET "/pharmacy/prescriptions/$CODE3?verifier=5678"
-h "B2. NT-01 mất mạng: quầy 1 cấp 10 viên (dispenseId NT01-OFF-001); quầy 2 không biết, cấp lại 10 viên (NT01-OFF-002)"
-h "B3. Có mạng lại, agent đồng bộ lô: bản ghi đã gửi trước đó + 2 bản ghi offline"
-call tok-ds-nt01 POST /pharmacy/sync "{\"dispenses\":[{\"idempotencyKey\":\"NT01-20261105-000001\",\"rxCode\":\"$CODE\",\"items\":[{\"itemId\":\"L1\",\"quantity\":14}]},{\"idempotencyKey\":\"NT01-OFF-001\",\"rxCode\":\"$CODE3\",\"dispensedAt\":\"2026-11-05T10:12:00+07:00\",\"items\":[{\"itemId\":\"L1\",\"quantity\":10}]},{\"idempotencyKey\":\"NT01-OFF-002\",\"rxCode\":\"$CODE3\",\"dispensedAt\":\"2026-11-05T10:20:00+07:00\",\"items\":[{\"itemId\":\"L1\",\"quantity\":10}]}]}"
-fi
 
-if [[ $MODE == all || $MODE == A ]]; then
-h "BIẾN THỂ A — ghép định danh liên cơ sở"
-call tok-letan-cs1 GET "/patients/match?idNumber=001190067890"
-call tok-letan-cs1 GET "/patients/match?fullName=Tr%E1%BA%A7n%20Th%E1%BB%8B%20Lan&birthYear=1990"
-fi
 rm -f /tmp/ehr.$$

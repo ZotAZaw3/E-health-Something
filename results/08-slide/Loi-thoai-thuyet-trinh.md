@@ -1,26 +1,26 @@
 # Lời thoại thuyết trình
 
-Đọc kèm slide, mỗi slide khoảng 50 giây, cả bài khoảng 10 phút. Phần trong ngoặc vuông cần tự điền.
+Đọc kèm slide, mỗi slide khoảng 50 giây, cả bài khoảng 10 phút.
 
 ## Slide 1. Trang bìa
 
-Kính chào thầy cô. Nhóm gồm ba thành viên [đọc tên]. Đề tài: thiết kế hệ thống y tế điện tử cho phòng khám ngoại trú. Biến thể được giao: [A/B/C].
+Kính chào thầy cô. Nhóm gồm ba thành viên: Bùi Minh Long, Trần Minh Quân, Nguyễn Khánh Lâm. Đề tài: thiết kế hệ thống y tế điện tử cho phòng khám ngoại trú. Phần riêng của nhóm là sửa và thu hồi đơn thuốc sau khi đã gửi.
 
 ## Slide 2. Phân công thực hiện
 
-Mỗi thành viên phụ trách một phần và trình bày phần đó. Thành viên 1: hiện trạng, mục tiêu, quy trình nghiệp vụ. Thành viên 2: ứng dụng, dữ liệu, liên thông nhà thuốc. Thành viên 3: hạ tầng, bảo mật, lộ trình và bản mô phỏng. Nhóm sử dụng Claude để soạn nháp tài liệu và viết mã mô phỏng; các quyết định kiến trúc do nhóm thảo luận và thống nhất, căn cứ pháp lý được đối chiếu lại với văn bản gốc.
+Mỗi thành viên phụ trách một phần và trình bày phần đó. Long: hiện trạng, mục tiêu, quy trình nghiệp vụ. Quân: ứng dụng, dữ liệu, liên thông nhà thuốc, sửa và thu hồi đơn. Lâm: hạ tầng, bảo mật, lộ trình và bản mô phỏng. Nhóm sử dụng Claude để soạn nháp tài liệu và viết mã mô phỏng; các quyết định kiến trúc do nhóm thảo luận và thống nhất, căn cứ pháp lý được đối chiếu lại với văn bản gốc.
 
-## Slide 3. Hiện trạng và vấn đề
+## Slide 3. Hiện trạng và mục tiêu
 
-Phòng khám An Tâm là tình huống giả định: hai cơ sở, khoảng 500 lượt khám mỗi ngày, mỗi cơ sở dùng một phần mềm riêng, lịch hẹn quản lý bằng bảng tính, bệnh án giấy. Ba vấn đề chính: thời gian chờ giờ cao điểm khoảng 70 phút, 3% đơn thuốc phải điều chỉnh, và không có nhật ký truy cập do dùng chung tài khoản. Vấn đề cấp bách nhất là pháp lý: kê đơn điện tử bắt buộc từ 01/01/2026 theo Thông tư 26/2025 của Bộ Y tế, trong khi cơ sở 2 chưa đáp ứng.
+Phòng khám An Tâm là tình huống giả định: hai cơ sở, khoảng 500 lượt khám mỗi ngày, mỗi cơ sở dùng một phần mềm riêng, bệnh án giấy. Hiện nay giờ cao điểm chờ khoảng 70 phút, mục tiêu không quá 45 phút. 3% đơn thuốc phải điều chỉnh, mục tiêu dưới 0,5%. Chưa có nhật ký truy cập hồ sơ, mục tiêu mọi lần mở hồ sơ đều được ghi lại. Việc gấp nhất là pháp lý: kê đơn điện tử bắt buộc từ 01/01/2026 theo Thông tư 26/2025 của Bộ Y tế, trong khi cơ sở 2 chưa đáp ứng.
 
-## Slide 4. Mục tiêu và chỉ số đánh giá
+## Slide 4. Quy trình khám ngoại trú
 
-Nhóm đặt năm mục tiêu, mỗi mục tiêu gắn một chỉ số đo được: thời gian chờ không quá 45 phút, tỷ lệ đơn phải điều chỉnh dưới 0,5%, toàn bộ truy cập hồ sơ được ghi nhật ký, đơn đến nhà thuốc trong 5 phút, và mỗi bệnh nhân có một hồ sơ duy nhất dùng chung cho hai cơ sở.
+Quy trình khám ngoại trú được mô hình hóa bằng BPMN, gồm năm bước: đặt lịch, tiếp đón, khám, kê đơn, nhận thuốc. Điểm then chốt nằm ở bước kê đơn: hệ thống kiểm tra dị ứng và tương tác thuốc; nếu có cảnh báo, bác sĩ điều chỉnh đơn trước khi phát hành. Trường hợp đơn đã gửi mà cần sửa hoặc thu hồi được trình bày ở trang sau.
 
-## Slide 5. Quy trình khám ngoại trú
+## Slide 5. Sửa và thu hồi đơn thuốc
 
-Quy trình khám ngoại trú được mô hình hóa bằng BPMN, gồm năm bước: đặt lịch, tiếp đón, khám, kê đơn, nhận thuốc. Điểm then chốt nằm ở bước kê đơn: hệ thống kiểm tra dị ứng và tương tác thuốc; nếu có cảnh báo, bác sĩ điều chỉnh đơn trước khi phát hành. Quy trình ngoại lệ cho biến thể được trình bày trong báo cáo.
+Đây là phần riêng của nhóm. Khi đơn đã gửi mà bác sĩ cần sửa hoặc thu hồi, hệ thống xem đơn đã được cấp đến đâu. Chưa cấp: thu hồi, hoặc tạo bản mới thay bản cũ. Đã cấp một phần: dừng phần còn lại, bản mới chỉ gồm phần chưa cấp. Đã cấp hết: không thu hồi được, bác sĩ kê đơn mới nếu cần. Đơn cũ không bị xóa; mỗi lần sửa phải ghi lý do và ký số. Nhà thuốc phải xác nhận đã nhận thay đổi; quá 30 phút chưa xác nhận thì phòng khám gọi điện trực tiếp. Bản mô phỏng có chạy thử cả ba trường hợp.
 
 ## Slide 6. Kiến trúc ứng dụng: một cổng liên thông
 
@@ -36,7 +36,7 @@ Bốn quyết định kiến trúc được ghi lại dưới dạng ADR. Mỗi 
 
 ## Slide 9. Lộ trình triển khai 12 tháng
 
-Lộ trình 12 tháng gồm ba giai đoạn, mỗi giai đoạn kết thúc với một kết quả sử dụng được. Giai đoạn 1 ưu tiên bảo mật và kê đơn điện tử vì đây là yêu cầu pháp lý. Giai đoạn 2 triển khai đặt lịch và hợp nhất hồ sơ; đặt lịch đứng sau vì cần dữ liệu bệnh nhân đã hợp nhất, tránh trùng hồ sơ. Giai đoạn 3 liên thông tám nhà thuốc và ngừng hệ thống cũ.
+Lộ trình 12 tháng gồm ba giai đoạn, mỗi giai đoạn kết thúc với một kết quả sử dụng được. Giai đoạn 1 ưu tiên bảo mật và kê đơn điện tử vì đây là yêu cầu pháp lý. Giai đoạn 2 triển khai đặt lịch và hợp nhất hồ sơ; đặt lịch đứng sau vì cần dữ liệu bệnh nhân đã hợp nhất, tránh trùng hồ sơ. Giai đoạn 3 liên thông tám nhà thuốc, đưa vào chức năng sửa và thu hồi đơn có nhà thuốc xác nhận, rồi ngừng hệ thống cũ.
 
 ## Slide 10. Kiểm chứng: gián đoạn hệ thống quốc gia
 
@@ -44,7 +44,7 @@ Kịch bản kiểm chứng: hệ thống đơn thuốc quốc gia gián đoạn
 
 ## Slide 11. Bản mô phỏng
 
-Bản mô phỏng minh họa luồng chính và các ngoại lệ. [Có thể chạy demo.] Bên trái: kê Amoxicillin cho bệnh nhân dị ứng penicillin, hệ thống chặn và yêu cầu đổi thuốc. Bên phải: yêu cầu cấp thuốc lần hai cho cùng một đơn bị từ chối. Bản mô phỏng còn có các tình huống từ chối truy cập, truy cập khẩn cấp và phát hiện chỉnh sửa nhật ký. Dữ liệu trong mô phỏng là dữ liệu giả.
+Bản mô phỏng minh họa luồng chính và các ngoại lệ. [Có thể chạy demo.] Bên trái: kê Amoxicillin cho bệnh nhân dị ứng penicillin, hệ thống chặn và yêu cầu đổi thuốc. Bên phải: yêu cầu cấp thuốc lần hai cho cùng một đơn bị từ chối. Bản mô phỏng còn chạy thử sửa và thu hồi đơn, các tình huống từ chối truy cập, truy cập khẩn cấp và phát hiện chỉnh sửa nhật ký. Dữ liệu trong mô phỏng là dữ liệu giả.
 
 ## Slide 12. Kết luận
 

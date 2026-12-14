@@ -47,10 +47,8 @@ Chọn **B**. Hàng đợi bền + outbox bảo đảm "ghi đơn thành công t
 ## 7. Phần tử ArchiMate bị ảnh hưởng
 AC-ePrescription, AC-PharmacyGateway, AI-PharmacyAPI, AI-PharmacyWebUI, AI-EventChannel, DO-OutboxEvent, DO-DispenseRecord, EXT-PharmacySystem, EXT-NationalRxSystem; tầng công nghệ: TS-Messaging (ND-MessageBroker, SW-RabbitMQ), TS-ApiGateway, NW-PartnerChannel.
 
-## 8. Điều chỉnh theo biến thể
-- **A (liên thông 2 cơ sở):** mở rộng cùng kiểu B thành mô hình hub-and-spoke: AC-IntegrationHub + một AC-FhirAdapter cho mỗi cơ sở, mô hình chuẩn FHIR. So với nối điểm–điểm, số kết nối tăng tuyến tính theo số cơ sở thay vì n(n−1)/2. Cần ADR riêng cho ghép định danh (MPI: tất định theo CCCD/BHYT so với xác suất).
-- **B (nhà thuốc mất kết nối):** thêm AC-PharmacyAgent tại nhà thuốc giữ outbox cục bộ cho bản ghi cấp; khi có mạng gửi lô `POST /pharmacy/sync`; đối soát theo ADR-004.
-- **C (sửa/thu hồi đơn):** sự kiện `PrescriptionAmended`/`PrescriptionRevoked` đi chung kênh; nhà thuốc phải xác nhận đã nhận (`POST /pharmacy/prescriptions/{rxCode}/ack`); quá hạn chưa xác nhận thì Gateway gọi lại và báo bác sĩ.
+## 8. Biến thể C
+- Sự kiện `PrescriptionAmended`/`PrescriptionRevoked` đi chung kênh; nhà thuốc phải xác nhận đã nhận (`POST /pharmacy/prescriptions/{rxCode}/ack`); quá hạn chưa xác nhận thì Gateway gọi lại và báo bác sĩ.
 
 ## 9. Điều kiện xem xét lại
 - Số đối tác vượt khoảng 50 hoặc có yêu cầu đẩy dưới 1 giây: cân nhắc nền tảng sự kiện chuyên dụng.

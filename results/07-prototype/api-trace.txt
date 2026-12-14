@@ -138,7 +138,7 @@ $ POST /encounters  [token: tok-letan-cs1]  body: {"checkInCode":"QR-APT-0001","
   "facility": "CS1",
   "status": "WAITING",
   "queueNumber": 1,
-  "openedAt": "2026-11-03T10:43:13.852Z",
+  "openedAt": "2026-12-14T13:42:17.401Z",
   "insurance": {
     "cardNumber": "DN4010123456789",
     "verified": true,
@@ -159,7 +159,7 @@ $ GET /encounters  [token: tok-bs-an]
     "facility": "CS1",
     "status": "WAITING",
     "queueNumber": 1,
-    "openedAt": "2026-11-03T10:43:13.852Z",
+    "openedAt": "2026-12-14T13:42:17.401Z",
     "insurance": {
       "cardNumber": "DN4010123456789",
       "verified": true,
@@ -294,23 +294,24 @@ $ POST /prescriptions/RX-0004/issue  [token: tok-bs-an]
     "alerts": [],
     "overrideReason": null
   },
-  "issuedAt": "2026-11-03T10:43:14.053Z",
-  "rxCode": "CS102594053-c",
+  "issuedAt": "2026-12-14T13:42:17.600Z",
+  "rxCode": "CS155737600-c",
   "signature": {
     "alg": "RS256",
     "keyId": "kms://cs1/bs-an/2026",
-    "value": "UFwllXHGREw/dFwMR9K4I4OPCT7Tm2Zd…",
+    "value": "v70jhalIJk+WF+zvSJ87W6SYsw/gkzs7…",
     "signedBy": "bs-an",
     "provider": "CA ký số từ xa (mock)"
   },
   "nationalRx": {
     "system": "EXT-NationalRxSystem (mock)",
     "status": "SUBMITTED",
-    "submittedAt": "2026-11-03T10:43:14.053Z"
+    "submittedAt": "2026-12-14T13:42:17.600Z",
+    "attempts": 1
   },
   "notification": {
     "channel": "SMS",
-    "message": "Đơn thuốc CS102594053-c đã phát hành",
+    "message": "Đơn thuốc CS155737600-c đã phát hành",
     "status": "QUEUED"
   }
 }
@@ -318,9 +319,9 @@ $ POST /prescriptions/RX-0004/issue  [token: tok-bs-an]
 
 ================ 6. Nhà thuốc đối tác NT-01 tra đơn bằng mã + 4 số cuối SĐT (AS-ReceivePrescription, POL-04) ================
 
-$ GET /pharmacy/prescriptions/CS102594053-c?verifier=5678  [token: tok-ds-nt01]
+$ GET /pharmacy/prescriptions/CS155737600-c?verifier=5678  [token: tok-ds-nt01]
 {
-  "rxCode": "CS102594053-c",
+  "rxCode": "CS155737600-c",
   "prescriptionId": "RX-0004",
   "version": 1,
   "status": "ISSUED",
@@ -329,7 +330,7 @@ $ GET /pharmacy/prescriptions/CS102594053-c?verifier=5678  [token: tok-ds-nt01]
     "birthYear": 1985
   },
   "prescriber": "BS Trần An",
-  "issuedAt": "2026-11-03T10:43:14.053Z",
+  "issuedAt": "2026-12-14T13:42:17.600Z",
   "signatureValid": true,
   "items": [
     {
@@ -357,11 +358,11 @@ $ GET /pharmacy/prescriptions/CS102594053-c?verifier=5678  [token: tok-ds-nt01]
 
 ================ 7. NT-01 ghi nhận cấp đủ thuốc, có Idempotency-Key (AS-RecordDispense, NFR-DAT-01) ================
 
-$ POST /pharmacy/dispenses  [token: tok-ds-nt01]  body: {"rxCode":"CS102594053-c","items":[{"itemId":"L1","quantity":14},{"itemId":"L2","quantity":10}]}
+$ POST /pharmacy/dispenses  [token: tok-ds-nt01]  body: {"rxCode":"CS155737600-c","items":[{"itemId":"L1","quantity":14},{"itemId":"L2","quantity":10}]}
 {
   "dispenseId": "DSP-0005",
   "idempotencyKey": "NT01-20261105-000001",
-  "rxCode": "CS102594053-c",
+  "rxCode": "CS155737600-c",
   "prescriptionId": "RX-0004",
   "pharmacyId": "NT-01",
   "pharmacistId": "ds-nt01",
@@ -375,18 +376,18 @@ $ POST /pharmacy/dispenses  [token: tok-ds-nt01]  body: {"rxCode":"CS102594053-c
       "quantity": 10
     }
   ],
-  "dispensedAt": "2026-11-03T10:43:14.135Z",
+  "dispensedAt": "2026-12-14T13:42:17.672Z",
   "prescriptionStatus": "DISPENSED"
 }
 <<HTTP 201>>
 
 ================ 7b. Mạng chập chờn, phần mềm nhà thuốc gửi lại cùng khóa → không tạo bản ghi thứ 2 ================
 
-$ POST /pharmacy/dispenses  [token: tok-ds-nt01]  body: {"rxCode":"CS102594053-c","items":[{"itemId":"L1","quantity":14},{"itemId":"L2","quantity":10}]}
+$ POST /pharmacy/dispenses  [token: tok-ds-nt01]  body: {"rxCode":"CS155737600-c","items":[{"itemId":"L1","quantity":14},{"itemId":"L2","quantity":10}]}
 {
   "dispenseId": "DSP-0005",
   "idempotencyKey": "NT01-20261105-000001",
-  "rxCode": "CS102594053-c",
+  "rxCode": "CS155737600-c",
   "prescriptionId": "RX-0004",
   "pharmacyId": "NT-01",
   "pharmacistId": "ds-nt01",
@@ -400,7 +401,7 @@ $ POST /pharmacy/dispenses  [token: tok-ds-nt01]  body: {"rxCode":"CS102594053-c
       "quantity": 10
     }
   ],
-  "dispensedAt": "2026-11-03T10:43:14.135Z",
+  "dispensedAt": "2026-12-14T13:42:17.672Z",
   "prescriptionStatus": "DISPENSED",
   "idempotentReplay": true
 }
@@ -408,7 +409,7 @@ $ POST /pharmacy/dispenses  [token: tok-ds-nt01]  body: {"rxCode":"CS102594053-c
 
 ================ 7c. Nhà thuốc khác cố cấp đơn đã giao NT-01 → 403 (ASSUMP-10); NT-01 cấp thêm → 409 vượt số lượng ================
 
-$ POST /pharmacy/dispenses  [token: tok-ds-nbcs1]  body: {"rxCode":"CS102594053-c","items":[{"itemId":"L1","quantity":14}]}
+$ POST /pharmacy/dispenses  [token: tok-ds-nbcs1]  body: {"rxCode":"CS155737600-c","items":[{"itemId":"L1","quantity":14}]}
 {
   "type": "https://ehealth.example/errors/403",
   "title": "Đơn đang giao nhà thuốc khác",
@@ -418,7 +419,7 @@ $ POST /pharmacy/dispenses  [token: tok-ds-nbcs1]  body: {"rxCode":"CS102594053-
 }
 <<HTTP 403>>
 
-$ POST /pharmacy/dispenses  [token: tok-ds-nt01]  body: {"rxCode":"CS102594053-c","items":[{"itemId":"L1","quantity":1}]}
+$ POST /pharmacy/dispenses  [token: tok-ds-nt01]  body: {"rxCode":"CS155737600-c","items":[{"itemId":"L1","quantity":1}]}
 {
   "type": "https://ehealth.example/errors/409",
   "title": "Đơn không còn hiệu lực để cấp",
@@ -453,9 +454,9 @@ $ POST /access/break-glass  [token: tok-bs-binh]  body: {"patientId":"P001","rea
   "userId": "bs-binh",
   "patientId": "P001",
   "reason": "BN khó thở tại phòng chờ, BS An đang làm thủ thuật",
-  "grantedAt": "2026-11-03T10:43:14.288Z",
-  "expiresAt": "2026-11-03T14:43:14.288Z",
-  "reviewDueBy": "2026-11-04T10:43:14.288Z",
+  "grantedAt": "2026-12-14T13:42:17.799Z",
+  "expiresAt": "2026-12-14T17:42:17.799Z",
+  "reviewDueBy": "2026-12-15T13:42:17.799Z",
   "reviewer": "BR-QuanTriBaoMat"
 }
 <<HTTP 201>>
@@ -481,9 +482,9 @@ $ GET /patients/P001/records  [token: tok-bs-binh]
   "prescriptions": [
     {
       "prescriptionId": "RX-0004",
-      "rxCode": "CS102594053-c",
+      "rxCode": "CS155737600-c",
       "status": "DISPENSED",
-      "issuedAt": "2026-11-03T10:43:14.053Z"
+      "issuedAt": "2026-12-14T13:42:17.600Z"
     }
   ],
   "access": {
@@ -526,8 +527,8 @@ $ GET /audit-events?patientRef=P001&decision=DENY  [token: tok-dpo]
   "count": 5,
   "items": [
     {
-      "eventId": "2c3135b9-fd6f-4078-b7b3-7d580561503e",
-      "ts": "2026-11-03T10:43:14.197Z",
+      "eventId": "f2c1278d-0916-45de-992e-b24046ee211e",
+      "ts": "2026-12-14T13:42:17.724Z",
       "actor": {
         "userId": "ds-nbcs1",
         "role": "BR-DuocSi",
@@ -548,12 +549,12 @@ $ GET /audit-events?patientRef=P001&decision=DENY  [token: tok-dpo]
       "reason": null,
       "outcome": "FAILURE",
       "correlationId": null,
-      "prevHash": "7005deb51254971594841d2bbaf9780e2bd8eebe29958f8bc6d94b02f73c2f46",
-      "hash": "f224cad4b4eb15723033b368b6696a8787c802c2e9f4aec0895edcea6bae1bfd"
+      "prevHash": "37449bbf3d3ff5c7bd768e0f37d842e3f5c630ea787f57534a09ade092388603",
+      "hash": "5ed5ee013abf72bf6bdde1dac07da665a24c04ddce27489fb3fd5c8c965fc6e4"
     },
     {
-      "eventId": "5c175312-7142-472c-9332-81acd81d9894",
-      "ts": "2026-11-03T10:43:14.227Z",
+      "eventId": "9fa5ca37-ce8a-4559-a15a-ef7fcdda9ca4",
+      "ts": "2026-12-14T13:42:17.749Z",
       "actor": {
         "userId": "ds-nt01",
         "role": "BR-DuocSi",
@@ -574,12 +575,12 @@ $ GET /audit-events?patientRef=P001&decision=DENY  [token: tok-dpo]
       "reason": null,
       "outcome": "FAILURE",
       "correlationId": null,
-      "prevHash": "f224cad4b4eb15723033b368b6696a8787c802c2e9f4aec0895edcea6bae1bfd",
-      "hash": "ee520122ce4e56811a92263141d7586ee532d530aa0aa6fec2ace77a180974c8"
+      "prevHash": "5ed5ee013abf72bf6bdde1dac07da665a24c04ddce27489fb3fd5c8c965fc6e4",
+      "hash": "7c5ed177c0412ed4297cbbb349713f4cba0b77028a52daef95687313569df585"
     },
     {
-      "eventId": "e16ed967-156b-4bb1-a032-3bf9df356816",
-      "ts": "2026-11-03T10:43:14.258Z",
+      "eventId": "ed0da57e-244a-48cf-8ec4-b649f8a00665",
+      "ts": "2026-12-14T13:42:17.774Z",
       "actor": {
         "userId": "bs-binh",
         "role": "BR-BacSi",
@@ -600,12 +601,12 @@ $ GET /audit-events?patientRef=P001&decision=DENY  [token: tok-dpo]
       "reason": "Không có quan hệ điều trị với bệnh nhân này",
       "outcome": "FAILURE",
       "correlationId": null,
-      "prevHash": "ee520122ce4e56811a92263141d7586ee532d530aa0aa6fec2ace77a180974c8",
-      "hash": "a5ab6e475aa88f55821be972d206d5b5ece5d83abd64c1081c2ddc28911c9680"
+      "prevHash": "7c5ed177c0412ed4297cbbb349713f4cba0b77028a52daef95687313569df585",
+      "hash": "b233cae9ea10fd11ba4b23a0019d6a37d40c446d669a35ea4d11eb616b31a77c"
     },
     {
-      "eventId": "de555045-df82-4bff-8ed0-488bf32efa8f",
-      "ts": "2026-11-03T10:43:14.348Z",
+      "eventId": "e50598d1-a529-4ad0-9cf5-9cd68552857c",
+      "ts": "2026-12-14T13:42:17.848Z",
       "actor": {
         "userId": "bs-binh",
         "role": "BR-BacSi",
@@ -625,12 +626,12 @@ $ GET /audit-events?patientRef=P001&decision=DENY  [token: tok-dpo]
       "reason": null,
       "outcome": "FAILURE",
       "correlationId": null,
-      "prevHash": "f968dfbf179059256fe2e4429ab4819e23fe88c2f481e7df32e723a72342fcbe",
-      "hash": "45b215ce36a8deede0eebd1b6103ef774751fca1651957fccc4480f91fc9b764"
+      "prevHash": "9829c9d1a69f4bcf0ef91d88a97760e3c027edc8f7f659499ab89ccc1eff72a5",
+      "hash": "ddd3f7f52e8dacac905c70672d78ca93e1aabd32e249e105c7cf25d03928ba84"
     },
     {
-      "eventId": "773c6976-87ed-4ba5-ac6f-87a728eb342f",
-      "ts": "2026-11-03T10:43:14.379Z",
+      "eventId": "da6b0af1-85f4-427e-b2e8-81d4e0ed3a5e",
+      "ts": "2026-12-14T13:42:17.875Z",
       "actor": {
         "userId": "letan-cs1",
         "role": "BR-LeTan",
@@ -651,8 +652,8 @@ $ GET /audit-events?patientRef=P001&decision=DENY  [token: tok-dpo]
       "reason": "Vai trò không được xem bệnh án",
       "outcome": "FAILURE",
       "correlationId": null,
-      "prevHash": "45b215ce36a8deede0eebd1b6103ef774751fca1651957fccc4480f91fc9b764",
-      "hash": "787b9c5bd34ebe9164a98bf678e01393ce7c8fe94e3cf4912f0ae576ba684dfa"
+      "prevHash": "ddd3f7f52e8dacac905c70672d78ca93e1aabd32e249e105c7cf25d03928ba84",
+      "hash": "6a639873c276a2d07d041aa65b9de9c907b8a85acbe68b6a5fd00d20c8957eee"
     }
   ]
 }
@@ -664,13 +665,13 @@ $ GET /audit-events/verify  [token: tok-dpo]
 {
   "valid": true,
   "checked": 18,
-  "lastHash": "b35aeeb8e3d3e2989baa72f10154559b77313116a3cc9deaddc0f77ec33de67a"
+  "lastHash": "fe9ebe910b2f12cc76d76e7e292224387e88ea23fe2558825766553084efa5e0"
 }
 <<HTTP 200>>
 
 $ POST /_demo/tamper  [token: tok-dpo]  body: {"index":10}
 {
-  "tampered": "2c3135b9-fd6f-4078-b7b3-7d580561503e"
+  "tampered": "f2c1278d-0916-45de-992e-b24046ee211e"
 }
 <<HTTP 200>>
 
@@ -679,7 +680,7 @@ $ GET /audit-events/verify  [token: tok-dpo]
   "valid": false,
   "checked": 11,
   "firstBrokenIndex": 10,
-  "firstBrokenEventId": "2c3135b9-fd6f-4078-b7b3-7d580561503e"
+  "firstBrokenEventId": "f2c1278d-0916-45de-992e-b24046ee211e"
 }
 <<HTTP 200>>
 
@@ -752,8 +753,8 @@ $ POST /prescriptions/RX-0004/amend  [token: tok-bs-an]  body: {"reason":"Giảm
       "alerts": [],
       "overrideReason": null
     },
-    "issuedAt": "2026-11-03T10:43:14.629Z",
-    "rxCode": "CS102594053-v2",
+    "issuedAt": "2026-12-14T13:42:18.053Z",
+    "rxCode": "CS155737600-v2",
     "signature": {
       "alg": "RS256",
       "keyId": "kms://cs1/bs-an/2026",
@@ -764,7 +765,8 @@ $ POST /prescriptions/RX-0004/amend  [token: tok-bs-an]  body: {"reason":"Giảm
     "nationalRx": {
       "system": "EXT-NationalRxSystem (mock)",
       "status": "SUBMITTED",
-      "submittedAt": "2026-11-03T10:43:14.053Z"
+      "submittedAt": "2026-12-14T13:42:17.600Z",
+      "attempts": 1
     },
     "assignedPharmacyId": "NT-01",
     "supersedes": "RX-0004",
@@ -791,9 +793,9 @@ $ POST /prescriptions/RX-0004/amend  [token: tok-bs-an]  body: {"reason":"Giảm
 }
 <<HTTP 201>>
 
-$ GET /pharmacy/prescriptions/CS102594053-c?verifier=5678  [token: tok-ds-nt01]
+$ GET /pharmacy/prescriptions/CS155737600-c?verifier=5678  [token: tok-ds-nt01]
 {
-  "rxCode": "CS102594053-c",
+  "rxCode": "CS155737600-c",
   "prescriptionId": "RX-0004",
   "version": 1,
   "status": "SUPERSEDED",
@@ -802,7 +804,7 @@ $ GET /pharmacy/prescriptions/CS102594053-c?verifier=5678  [token: tok-ds-nt01]
     "birthYear": 1985
   },
   "prescriber": "BS Trần An",
-  "issuedAt": "2026-11-03T10:43:14.053Z",
+  "issuedAt": "2026-12-14T13:42:17.600Z",
   "signatureValid": true,
   "items": [
     {
@@ -825,16 +827,16 @@ $ GET /pharmacy/prescriptions/CS102594053-c?verifier=5678  [token: tok-ds-nt01]
     }
   ],
   "dispensable": false,
-  "note": "Đơn đã được thay bằng phiên bản mới (CS102594053-v2)"
+  "note": "Đơn đã được thay bằng phiên bản mới (CS155737600-v2)"
 }
 <<HTTP 200>>
 
-$ POST /pharmacy/prescriptions/CS102594053-c/ack  [token: tok-ds-nt01]
+$ POST /pharmacy/prescriptions/CS155737600-c/ack  [token: tok-ds-nt01]
 {
   "pharmacyId": "NT-01",
   "pharmacistId": "ds-nt01",
   "event": "PrescriptionAmended",
-  "ackAt": "2026-11-03T10:43:14.803Z"
+  "ackAt": "2026-12-14T13:42:18.106Z"
 }
 <<HTTP 200>>
 
@@ -893,23 +895,24 @@ $ POST /prescriptions/RX-0008/issue  [token: tok-bs-an]
     "alerts": [],
     "overrideReason": null
   },
-  "issuedAt": "2026-11-03T10:43:14.886Z",
-  "rxCode": "CS102594886-c",
+  "issuedAt": "2026-12-14T13:42:18.177Z",
+  "rxCode": "CS155738177-c",
   "signature": {
     "alg": "RS256",
     "keyId": "kms://cs1/bs-an/2026",
-    "value": "6KSLkiPWcahnqSlzlcKaj+W+zM0YCGRL…",
+    "value": "uZBCVQRox2zYIk0czaYM4j7MoF96uZLw…",
     "signedBy": "bs-an",
     "provider": "CA ký số từ xa (mock)"
   },
   "nationalRx": {
     "system": "EXT-NationalRxSystem (mock)",
     "status": "SUBMITTED",
-    "submittedAt": "2026-11-03T10:43:14.886Z"
+    "submittedAt": "2026-12-14T13:42:18.177Z",
+    "attempts": 1
   },
   "notification": {
     "channel": "SMS",
-    "message": "Đơn thuốc CS102594886-c đã phát hành",
+    "message": "Đơn thuốc CS155738177-c đã phát hành",
     "status": "QUEUED"
   }
 }
@@ -940,21 +943,22 @@ $ POST /prescriptions/RX-0008/revoke  [token: tok-bs-an]  body: {"reason":"BN b�
     "alerts": [],
     "overrideReason": null
   },
-  "issuedAt": "2026-11-03T10:43:14.886Z",
-  "rxCode": "CS102594886-c",
+  "issuedAt": "2026-12-14T13:42:18.177Z",
+  "rxCode": "CS155738177-c",
   "signature": {
     "alg": "RS256",
     "keyId": "kms://cs1/bs-an/2026",
-    "value": "6KSLkiPWcahnqSlzlcKaj+W+zM0YCGRL…",
+    "value": "uZBCVQRox2zYIk0czaYM4j7MoF96uZLw…",
     "signedBy": "bs-an",
     "provider": "CA ký số từ xa (mock)"
   },
   "nationalRx": {
     "system": "EXT-NationalRxSystem (mock)",
     "status": "SUBMITTED",
-    "submittedAt": "2026-11-03T10:43:14.886Z"
+    "submittedAt": "2026-12-14T13:42:18.177Z",
+    "attempts": 1
   },
-  "revokedAt": "2026-11-03T10:43:14.935Z",
+  "revokedAt": "2026-12-14T13:42:18.225Z",
   "revokeReason": "BN báo đang dùng thuốc tương tự",
   "events": [
     {
@@ -969,7 +973,7 @@ $ POST /prescriptions/RX-0008/revoke  [token: tok-bs-an]  body: {"reason":"BN b�
 }
 <<HTTP 200>>
 
-$ POST /pharmacy/dispenses  [token: tok-ds-nt01]  body: {"rxCode":"CS102594886-c","items":[{"itemId":"L1","quantity":7}]}
+$ POST /pharmacy/dispenses  [token: tok-ds-nt01]  body: {"rxCode":"CS155738177-c","items":[{"itemId":"L1","quantity":7}]}
 {
   "type": "https://ehealth.example/errors/409",
   "title": "Đơn không còn hiệu lực để cấp",
@@ -979,167 +983,3 @@ $ POST /pharmacy/dispenses  [token: tok-ds-nt01]  body: {"rxCode":"CS102594886-c
   "currentStatus": "REVOKED"
 }
 <<HTTP 409>>
-
-================ BIẾN THỂ B — nhà thuốc mất kết nối, đồng bộ lại (ASSUMP-10: đơn chỉ giao 1 nhà thuốc) ================
-
-$ POST /prescriptions  [token: tok-bs-an]  body: {"encounterId":"ENC-0003","items":[{"drugCode":"PARA500","dosage":"khi sốt","quantity":10}]}
-{
-  "prescriptionId": "RX-0009",
-  "version": 1,
-  "encounterId": "ENC-0003",
-  "patientId": "P001",
-  "practitionerId": "bs-an",
-  "facility": "CS1",
-  "diagnosis": null,
-  "items": [
-    {
-      "itemId": "L1",
-      "drugCode": "PARA500",
-      "drugName": "Paracetamol 500mg",
-      "dosage": "khi sốt",
-      "quantity": 10,
-      "dispensedQty": 0,
-      "controlled": false
-    }
-  ],
-  "status": "DRAFT",
-  "safetyCheck": {
-    "alerts": [],
-    "overrideReason": null
-  }
-}
-<<HTTP 201>>
-
-$ POST /prescriptions/RX-0009/issue  [token: tok-bs-an]
-{
-  "prescriptionId": "RX-0009",
-  "version": 1,
-  "encounterId": "ENC-0003",
-  "patientId": "P001",
-  "practitionerId": "bs-an",
-  "facility": "CS1",
-  "diagnosis": null,
-  "items": [
-    {
-      "itemId": "L1",
-      "drugCode": "PARA500",
-      "drugName": "Paracetamol 500mg",
-      "dosage": "khi sốt",
-      "quantity": 10,
-      "dispensedQty": 0,
-      "controlled": false
-    }
-  ],
-  "status": "ISSUED",
-  "safetyCheck": {
-    "alerts": [],
-    "overrideReason": null
-  },
-  "issuedAt": "2026-11-03T10:43:15.054Z",
-  "rxCode": "CS102595054-c",
-  "signature": {
-    "alg": "RS256",
-    "keyId": "kms://cs1/bs-an/2026",
-    "value": "YDK335SIkl7rBTHI9zoaCStX4fUJ88f/…",
-    "signedBy": "bs-an",
-    "provider": "CA ký số từ xa (mock)"
-  },
-  "nationalRx": {
-    "system": "EXT-NationalRxSystem (mock)",
-    "status": "SUBMITTED",
-    "submittedAt": "2026-11-03T10:43:15.054Z"
-  },
-  "notification": {
-    "channel": "SMS",
-    "message": "Đơn thuốc CS102595054-c đã phát hành",
-    "status": "QUEUED"
-  }
-}
-<<HTTP 200>>
-
-================ B1. NT-01 tra đơn khi còn mạng → đơn được giao NT-01 và lưu vào bộ nhớ đệm của agent ================
-
-$ GET /pharmacy/prescriptions/CS102595054-c?verifier=5678  [token: tok-ds-nt01]
-{
-  "rxCode": "CS102595054-c",
-  "prescriptionId": "RX-0009",
-  "version": 1,
-  "status": "ISSUED",
-  "patient": {
-    "fullName": "Nguyễn Văn Hùng",
-    "birthYear": 1985
-  },
-  "prescriber": "BS Trần An",
-  "issuedAt": "2026-11-03T10:43:15.054Z",
-  "signatureValid": true,
-  "items": [
-    {
-      "itemId": "L1",
-      "drugCode": "PARA500",
-      "drugName": "Paracetamol 500mg",
-      "dosage": "khi sốt",
-      "quantity": 10,
-      "dispensedQty": 0,
-      "controlled": false
-    }
-  ],
-  "dispensable": true
-}
-<<HTTP 200>>
-
-================ B2. NT-01 mất mạng: quầy 1 cấp 10 viên (dispenseId NT01-OFF-001); quầy 2 không biết, cấp lại 10 viên (NT01-OFF-002) ================
-
-================ B3. Có mạng lại, agent đồng bộ lô: bản ghi đã gửi trước đó + 2 bản ghi offline ================
-
-$ POST /pharmacy/sync  [token: tok-ds-nt01]  body: {"dispenses":[{"idempotencyKey":"NT01-20261105-000001","rxCode":"CS102594053-c","items":[{"itemId":"L1","quantity":14}]},{"idempotencyKey":"NT01-OFF-001","rxCode":"CS102595054-c","dispensedAt":"2026-11-05T10:12:00+07:00","items":[{"itemId":"L1","quantity":10}]},{"idempotencyKey":"NT01-OFF-002","rxCode":"CS102595054-c","dispensedAt":"2026-11-05T10:20:00+07:00","items":[{"itemId":"L1","quantity":10}]}]}
-{
-  "batchId": "SYNC-0012",
-  "results": [
-    {
-      "idempotencyKey": "NT01-20261105-000001",
-      "result": "DUPLICATE",
-      "dispenseId": "DSP-0005"
-    },
-    {
-      "idempotencyKey": "NT01-OFF-001",
-      "result": "ACCEPTED",
-      "dispenseId": "DSP-0010"
-    },
-    {
-      "idempotencyKey": "NT01-OFF-002",
-      "result": "CONFLICT",
-      "reconciliationCaseId": "REC-0011",
-      "reason": "Cấp vượt số lượng (có thể đã cấp ở nơi khác)",
-      "action": "Chuyển BR-QuanLy + dược sĩ đối soát thủ công"
-    }
-  ]
-}
-<<HTTP 200>>
-
-================ BIẾN THỂ A — ghép định danh liên cơ sở ================
-
-$ GET /patients/match?idNumber=001190067890  [token: tok-letan-cs1]
-{
-  "decision": "AUTO_LINK",
-  "candidates": [
-    {
-      "patientId": "P002",
-      "facility": "CS2",
-      "score": 0.9
-    }
-  ]
-}
-<<HTTP 200>>
-
-$ GET /patients/match?fullName=Tr%E1%BA%A7n%20Th%E1%BB%8B%20Lan&birthYear=1990  [token: tok-letan-cs1]
-{
-  "decision": "MANUAL_REVIEW",
-  "candidates": [
-    {
-      "patientId": "P002",
-      "facility": "CS2",
-      "score": 0.1
-    }
-  ]
-}
-<<HTTP 200>>

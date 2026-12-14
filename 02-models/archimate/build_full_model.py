@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Gộp 2 file Exchange XML (TV1 Motivation/Business + TV3 Technology/Migration) thành MỘT mô hình
 và bổ sung các phần còn thiếu: tầng Chiến lược (Ch.7), tầng Ứng dụng & Dữ liệu (TV2, app-catalog.md v0.2),
-phần tử ngoại lệ biến thể A/B/C, view phân tầng xuyên suốt dùng cho truy vết.
+phần tử ngoại lệ biến thể C (biến thể được giao), view phân tầng xuyên suốt dùng cho truy vết.
 
 Chạy:  python3 build_full_model.py      → ehealth-full-model.xml (cùng thư mục)
 Nhập vào Archi: File > Import > Open Exchange XML Model.
@@ -71,29 +71,17 @@ def rel(typ, s, d, **extra):
 
 # ======================= 1. Bổ sung phần tử TV1 còn thiếu trong file Archi =======================
 el('BA-CoQuanQuanLyDuoc', 'BusinessActor', 'Bộ/Sở Y tế (quản lý dược)')
-el('BO-DongYChiaSe', 'BusinessObject', 'Đồng ý chia sẻ hồ sơ', 'Chỉ dùng với biến thể A')
-for c, n in [('BP-06A', 'Xử lý định danh/hồ sơ liên cơ sở (ngoại lệ biến thể A)'),
-             ('BP-06B', 'Cấp thuốc khi mất kết nối & đối soát (ngoại lệ biến thể B)'),
-             ('BP-06C', 'Điều chỉnh/thu hồi đơn (ngoại lệ biến thể C)')]:
-    el(c, 'BusinessProcess', n, 'Ngoại lệ theo biến thể — chỉ giữ biến thể được giao trong báo cáo; xem BPMN-02' + c[-1])
+el('BP-06C', 'BusinessProcess', 'Điều chỉnh/thu hồi đơn (ngoại lệ biến thể C)', 'Ngoại lệ biến thể C; xem BPMN-02C')
 TASKS = {
- 'BP-06A.1': 'Tìm & ghép định danh liên cơ sở (MPI)', 'BP-06A.2': 'Xác minh thủ công', 'BP-06A.3': 'Liên kết định danh',
- 'BP-06A.5': 'Yêu cầu xem hồ sơ cơ sở kia', 'BP-06A.6': 'Xin đồng ý của BN', 'BP-06A.7': 'Truy vấn & chuyển đổi về FHIR',
- 'BP-06B.1': 'Tra đơn trong bộ nhớ đệm', 'BP-06B.3': 'Cấp có giới hạn, ghi phiếu offline', 'BP-06B.5': 'Đồng bộ bản ghi cấp (idempotent)',
- 'BP-06B.6': 'Đối chiếu với trạng thái đơn', 'BP-06B.8': 'Đối soát thủ công',
  'BP-06C.1': 'Chọn sửa/thu hồi, nhập lý do', 'BP-06C.2': 'Kiểm tra trạng thái cấp', 'BP-06C.3': 'Chuyển đơn sang REVOKED',
  'BP-06C.4': 'Lập phiên bản v+1, kiểm tra, ký số', 'BP-06C.6': 'Phát sự kiện thay đổi & ghi audit', 'BP-06C.7': 'Chặn đơn cũ / áp dụng bản mới'}
 for c, n in TASKS.items():
     el(c, 'BusinessProcess', n); rel('Composition', c[:6], c)
-for a, b in [('BP-06A', 'BP-02'), ('BP-06A', 'BP-03'), ('BP-06B', 'BP-05'), ('BP-06C', 'BP-04')]:
+for a, b in [('BP-06C', 'BP-04')]:
     rel('Association', a, b)
-for c, n, g, bp in [('FR-A1', 'Ghép định danh BN giữa CS1/CS2', 'G-05', 'BP-06A'), ('FR-A2', 'Xem hồ sơ liên cơ sở qua mô hình chuẩn', 'G-05', 'BP-06A'),
-                    ('FR-A3', 'Đồng ý (consent) khi xem hồ sơ cơ sở kia', 'G-03', 'BP-06A'),
-                    ('FR-B1', 'Cấp thuốc khi mất kết nối theo đơn đã cache, có giới hạn', 'G-04', 'BP-06B'),
-                    ('FR-B2', 'Đồng bộ lại và đối chiếu bản ghi cấp', 'G-04', 'BP-06B'), ('FR-B3', 'Phát hiện, chặn, xử lý cấp trùng', 'G-02', 'BP-06B'),
-                    ('FR-C1', 'Sửa đơn tạo phiên bản mới, không ghi đè', 'G-02', 'BP-06C'), ('FR-C2', 'Thu hồi đơn theo trạng thái cấp', 'G-02', 'BP-06C'),
+for c, n, g, bp in [('FR-C1', 'Sửa đơn tạo phiên bản mới, không ghi đè', 'G-02', 'BP-06C'), ('FR-C2', 'Thu hồi đơn theo trạng thái cấp', 'G-02', 'BP-06C'),
                     ('FR-C3', 'Thông báo thay đổi đơn tới nhà thuốc và BN', 'G-04', 'BP-06C')]:
-    el(c, 'Requirement', n, 'Yêu cầu theo biến thể ' + c[3]); rel('Realization', c, g); rel('Realization', bp, c)
+    el(c, 'Requirement', n, 'Yêu cầu biến thể C'); rel('Realization', c, g); rel('Realization', bp, c)
 
 # ======================= 2. Tầng Chiến lược (Ch.7) =======================
 CAPS = [('CAP-00', 'Khám chữa bệnh ngoại trú (năng lực tổng)', ''),
@@ -103,13 +91,13 @@ CAPS = [('CAP-00', 'Khám chữa bệnh ngoại trú (năng lực tổng)', ''),
         ('CAP-04', 'Kê đơn an toàn', 'Khoảng trống: MỚI (chưa có kiểm tra an toàn; CS2 chưa kê đơn điện tử)'),
         ('CAP-05', 'Liên thông đơn thuốc & cấp thuốc', 'Khoảng trống: MỚI'),
         ('CAP-06', 'Kiểm soát truy cập & lưu vết', 'Khoảng trống: MỚI (tài khoản chung, không có log)'),
-        ('CAP-07', 'Quản trị dữ liệu người bệnh liên cơ sở', 'Khoảng trống: MỚI — trọng tâm biến thể A'),
+        ('CAP-07', 'Quản trị dữ liệu người bệnh liên cơ sở', 'Khoảng trống: MỚI (mỗi BN một hồ sơ dùng chung, WP-07)'),
         ('CAP-08', 'Đo lường & cải tiến vận hành', 'Khoảng trống: NÂNG CẤP'),
         ('CAP-09', 'Thanh toán & giám định BHYT', 'Khoảng trống: GIỮ (Retain, ASSUMP-06)')]
 for c, n, d in CAPS: el(c, 'Capability', n, d)
 for c, _, _ in CAPS[1:]: rel('Composition', 'CAP-00', c)
 for bp, cap in [('BP-01', 'CAP-01'), ('BP-02', 'CAP-02'), ('BP-03', 'CAP-03'), ('BP-04', 'CAP-04'), ('BP-05', 'CAP-05'),
-                ('BF-01', 'CAP-06'), ('BP-06A', 'CAP-07'), ('BF-02', 'CAP-08'), ('BP0-05', 'CAP-09')]:
+                ('BF-01', 'CAP-06'), ('BP-02', 'CAP-07'), ('BP-03', 'CAP-07'), ('BF-02', 'CAP-08'), ('BP0-05', 'CAP-09')]:
     rel('Realization', bp, cap)
 RES = [('RS-01', 'Đội ngũ y tế (bác sĩ, điều dưỡng, dược sĩ)', ['BR-BacSi', 'BR-DieuDuong', 'BR-DuocSi'], ['CAP-03', 'CAP-04', 'CAP-05']),
        ('RS-02', 'Dữ liệu người bệnh & đơn thuốc', [], ['CAP-03', 'CAP-04', 'CAP-07']),
@@ -225,16 +213,8 @@ ACCESS = {'AC-Booking': [('DO-Appointment', 'ReadWrite')], 'AC-PatientPortal': [
 for ac, lst in ACCESS.items():
     for d, a in lst: rel('Access', ac, d, accessType=a)
 
-# ======================= 5. Biến thể A/B/C (chỉ giữ biến thể được giao khi viết báo cáo) =======================
+# ======================= 5. Biến thể C: điều chỉnh/thu hồi đơn =======================
 VAR = {
- 'A': dict(ac=[('AC-IntegrationHub', 'Trục tích hợp liên cơ sở'), ('AC-FhirAdapter-CS1', 'Bộ chuyển đổi FHIR CS1'), ('AC-FhirAdapter-CS2', 'Bộ chuyển đổi FHIR CS2'),
-               ('AC-MPI', 'Chỉ mục bệnh nhân chủ (MPI)'), ('AC-Consent', 'Quản lý đồng ý chia sẻ hồ sơ')],
-           as_=[('AS-MatchPatient', 'Ghép định danh', 'AC-MPI', ['BP-06A.1', 'BP-06A.3']), ('AS-ExchangeRecord', 'Trao đổi hồ sơ liên cơ sở', 'AC-IntegrationHub', ['BP-06A.5', 'BP-06A.7']),
-                ('AS-RecordConsent', 'Ghi nhận đồng ý', 'AC-Consent', ['BP-06A.6'])],
-           do=[('DO-PatientLink', 'Liên kết định danh', None), ('DO-CodeMapping', 'Bảng ánh xạ mã', None), ('DO-Consent', 'Đồng ý chia sẻ', 'BO-DongYChiaSe')]),
- 'B': dict(ac=[('AC-PharmacyAgent', 'Tác tử nhà thuốc (offline-first, cache đơn)'), ('AC-Reconciliation', 'Đối soát cấp thuốc')],
-           as_=[('AS-SyncDispense', 'Đồng bộ cấp thuốc', 'AC-PharmacyAgent', ['BP-06B.5']), ('AS-ReconcileDispense', 'Đối soát', 'AC-Reconciliation', ['BP-06B.6', 'BP-06B.8'])],
-           do=[('DO-DispenseLedger', 'Sổ cái cấp thuốc', None), ('DO-SyncBatch', 'Lô đồng bộ', None)]),
  'C': dict(ac=[], as_=[('AS-AmendPrescription', 'Điều chỉnh đơn (phiên bản v+1)', 'AF-PrescriptionVersioning', ['BP-06C.1', 'BP-06C.4']),
                        ('AS-RevokePrescription', 'Thu hồi đơn', 'AF-PrescriptionVersioning', ['BP-06C.2', 'BP-06C.3'])],
            do=[('DO-PrescriptionVersion', 'Phiên bản đơn', None), ('DO-AmendmentReason', 'Lý do điều chỉnh', None)])}
@@ -248,19 +228,6 @@ for v, d in VAR.items():
     for c, n, bo in d['do']:
         el(c, 'DataObject', n, f'Biến thể {v}')
         if bo: rel('Realization', c, bo)
-# A
-for a in ['AC-FhirAdapter-CS1', 'AC-FhirAdapter-CS2', 'AC-MPI', 'AC-Consent']: rel('Serving', a, 'AC-IntegrationHub')
-rel('Serving', 'AC-HisLite-CS1', 'AC-FhirAdapter-CS1'); rel('Serving', 'AC-ClinicSoft-CS2', 'AC-FhirAdapter-CS2')
-rel('Serving', 'AC-IntegrationHub', 'AC-EMR'); rel('Serving', 'AC-MPI', 'AC-Reception')
-rel('Access', 'AC-MPI', 'DO-PatientLink', accessType='ReadWrite'); rel('Access', 'AC-IntegrationHub', 'DO-CodeMapping', accessType='Read')
-rel('Access', 'AC-Consent', 'DO-Consent', accessType='ReadWrite'); rel('Aggregation', 'DO-PatientLink', 'DO-Patient'); rel('Association', 'DO-Consent', 'DO-Patient')
-rel('Realization', 'AS-MatchPatient', 'FR-A1'); rel('Realization', 'AS-ExchangeRecord', 'FR-A2'); rel('Realization', 'AS-RecordConsent', 'FR-A3')
-# B
-rel('Flow', 'AC-PharmacyAgent', 'AC-PharmacyGateway'); rel('Serving', 'AC-PharmacyAgent', 'EXT-PharmacySystem'); rel('Serving', 'AC-Reconciliation', 'AC-PharmacyGateway')
-rel('Access', 'AC-PharmacyAgent', 'DO-SyncBatch', accessType='ReadWrite'); rel('Access', 'AC-PharmacyAgent', 'DO-Prescription', accessType='Read')
-rel('Access', 'AC-Reconciliation', 'DO-DispenseLedger', accessType='ReadWrite')
-rel('Aggregation', 'DO-DispenseLedger', 'DO-DispenseRecord'); rel('Aggregation', 'DO-SyncBatch', 'DO-DispenseRecord')
-rel('Realization', 'AS-ReconcileDispense', 'FR-B3'); rel('Realization', 'AS-SyncDispense', 'FR-B2')
 # C
 rel('Composition', 'DO-Prescription', 'DO-PrescriptionVersion'); rel('Association', 'DO-AmendmentReason', 'DO-PrescriptionVersion')
 rel('Access', 'AF-PrescriptionVersioning', 'DO-PrescriptionVersion', accessType='ReadWrite'); rel('Access', 'AF-PrescriptionVersioning', 'DO-AmendmentReason', accessType='Write')
@@ -322,7 +289,7 @@ NEWVIEWS = [
      ('Lộ trình hành động (Course of Action)', ['COA-01', 'COA-02', 'COA-03', 'COA-04'], 4),
      ('Năng lực', ['CAP-01', 'CAP-02', 'CAP-03', 'CAP-04', 'CAP-05', 'CAP-06', 'CAP-07'], 7),
      ('Tài nguyên', ['RS-01', 'RS-02', 'RS-03', 'RS-04'], 4),
-     ('Hiện thực hóa bởi Business', ['BP-01', 'BP-02', 'BP-03', 'BP-04', 'BP-05', 'BF-01', 'BP-06A'], 7)], ''),
+     ('Hiện thực hóa bởi Business', ['BP-01', 'BP-02', 'BP-03', 'BP-04', 'BP-05', 'BF-01'], 6)], ''),
  ('V-STR-3', 'Chiến lược 3 – Luồng giá trị “Khám ngoại trú đến khi nhận thuốc”', [
      ('Giá trị cho bên liên quan', ['SH-01', 'VAL-01', 'VS-01'], 3),
      ('Công đoạn luồng giá trị', [s[0] for s in STAGES], 5),
@@ -352,16 +319,6 @@ NEWVIEWS = [
      ('Data Object', ['DO-Appointment', 'DO-Patient', 'DO-Insurance', 'DO-Encounter', 'DO-ClinicalRecord', 'DO-Prescription', 'DO-PrescriptionItem', 'DO-OutboxEvent',
                       'DO-DispenseRecord', 'DO-Pharmacy', 'DO-AccessPolicy', 'DO-AuditEvent', 'DO-Drug', 'DO-Practitioner'], 7)],
   'Mỗi Data Object có đúng 1 thành phần ghi (ReadWrite/Write) = nguồn chuẩn; các thành phần khác chỉ đọc.'),
- ('V-VAR-A', 'Biến thể A – Liên thông hồ sơ hai cơ sở (Application + Business)', [
-     ('Quy trình ngoại lệ', ['BP-06A', 'BP-06A.1', 'BP-06A.3', 'BP-06A.5', 'BP-06A.6', 'BP-06A.7'], 6),
-     ('Dịch vụ & yêu cầu', ['AS-MatchPatient', 'AS-ExchangeRecord', 'AS-RecordConsent', 'FR-A1', 'FR-A2', 'FR-A3'], 6),
-     ('Thành phần', ['AC-Reception', 'AC-EMR', 'AC-MPI', 'AC-IntegrationHub', 'AC-Consent', 'AC-FhirAdapter-CS1', 'AC-FhirAdapter-CS2', 'AC-HisLite-CS1', 'AC-ClinicSoft-CS2'], 5),
-     ('Dữ liệu', ['DO-Patient', 'DO-PatientLink', 'DO-CodeMapping', 'DO-Consent'], 4)], ''),
- ('V-VAR-B', 'Biến thể B – Nhà thuốc mất kết nối (Application + Business)', [
-     ('Quy trình ngoại lệ', ['BP-06B', 'BP-06B.1', 'BP-06B.3', 'BP-06B.5', 'BP-06B.6', 'BP-06B.8'], 6),
-     ('Dịch vụ & yêu cầu', ['AS-ReceivePrescription', 'AS-RecordDispense', 'AS-SyncDispense', 'AS-ReconcileDispense', 'FR-B2', 'FR-B3'], 6),
-     ('Thành phần', ['EXT-PharmacySystem', 'AC-PharmacyAgent', 'AC-PharmacyGateway', 'AC-Reconciliation'], 4),
-     ('Dữ liệu', ['DO-Prescription', 'DO-SyncBatch', 'DO-DispenseRecord', 'DO-DispenseLedger'], 4)], ''),
  ('V-VAR-C', 'Biến thể C – Điều chỉnh/thu hồi đơn (Application + Business)', [
      ('Quy trình ngoại lệ', ['BP-06C', 'BP-06C.1', 'BP-06C.2', 'BP-06C.3', 'BP-06C.4', 'BP-06C.6', 'BP-06C.7'], 7),
      ('Dịch vụ & yêu cầu', ['AS-AmendPrescription', 'AS-RevokePrescription', 'AS-CheckDrugSafety', 'FR-C1', 'FR-C2'], 5),

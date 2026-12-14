@@ -10,11 +10,9 @@
 | G-04 | FR-07 + NFR-DAT-01 Cấp thuốc, không mất/không trùng | BP-04.4, BP-05.1, BP-05.3 | BP-05, BS-05, BR-DuocSi, BA-NhaThuocDoiTac, BO-PhieuCapThuoc | AS-SendPrescription, AS-ReceivePrescription, AS-RecordDispense / AC-PharmacyGateway / DO-DispenseRecord, DO-OutboxEvent | TS-Messaging (ND-MessageBroker), TS-ApiGateway, NW-PartnerChannel | ADR-001, ADR-004 | Gửi lại cùng `dispenseId` 2 lần → lần 2 trả 200 kết quả cũ, không tăng số đã cấp; cấp vượt → 409 | |
 | G-03 | NFR-SEC-03 100% truy cập hồ sơ/đơn có log bất biến | BP-03.2, BP-04.x (xuyên suốt, BF-01) | BF-01, BS-07, BR-QuanTriBaoMat, BO-NhatKyTruyCap | AS-Authorize, AS-RecordAudit / AC-IAM, AC-Audit / DO-AuditEvent, DO-AccessPolicy | TS-PolicyDecision, TS-Audit (ND-AuditStore), TS-ObjectStorage WORM | ADR-002, ADR-003 | Bác sĩ không có lượt khám mở hồ sơ → 403 + AuditEvent result=DENIED | |
 
-## Hàng theo biến thể (giữ 1 hàng khi biết biến thể)
+## Hàng biến thể C
 | Goal | Req | BPMN task | Business | Application | Technology | ADR | Kiểm chứng |
 |---|---|---|---|---|---|---|---|
-| G-05 | FR-A1 Ghép định danh 2 cơ sở | BPMN-02A | BP-06A, BR-LeTan | AS-MatchPatient / AC-MPI, AC-IntegrationHub, AC-FhirAdapter-CS1/CS2 / DO-PatientLink | TS-Messaging, NW-SiteVPN | ADR-001 (mục A) | 2 hồ sơ cùng CCCD khác tên viết → hàng xác minh thủ công |
-| G-04 | FR-B3 Phát hiện, chặn cấp trùng khi đồng bộ | BPMN-02B | BP-06B, BR-DuocSi, BR-QuanLy | AS-SyncDispense, AS-ReconcileDispense / AC-PharmacyAgent, AC-Reconciliation / DO-DispenseRecord | TS-Messaging, ND-PartnerPharmacy | ADR-001, ADR-004 (mục B) | Lô offline có 1 bản ghi vượt số còn lại → CONFLICT vào hàng đối soát |
 | G-02 | FR-C2 Thu hồi đơn theo trạng thái cấp | BPMN-02C | BP-06C, BR-BacSi, BR-DuocSi | AS-RevokePrescription / AC-ePrescription (AF-PrescriptionVersioning) / DO-PrescriptionVersion, DO-AmendmentReason | TS-Signing, TS-Messaging | ADR-004 (mục C) | Thu hồi đơn PARTIALLY_DISPENSED → CLOSED_BY_REVOCATION, nhà thuốc nhận sự kiện và ack |
 
 ## Chiều ngược (Technology → Goal), dùng khi bị hỏi "thành phần này tồn tại vì sao?"

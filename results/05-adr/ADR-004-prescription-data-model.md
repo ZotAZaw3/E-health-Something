@@ -1,7 +1,7 @@
 # ADR-004: Mô hình lưu dữ liệu đơn thuốc — đơn bất biến theo phiên bản + sổ cái cấp thuốc append-only
 
 - **Trạng thái:** Đề xuất (chờ nhóm duyệt) | **Ngày:** 2026-11-03 | **Tác giả:** TV2 | **Người duyệt:** TV1, TV3
-- **Liên quan:** G-02, G-03, FR-05, FR-07, FR-11, NFR-DAT-01, NFR-SEC-03, PR-05, CON-03; biến thể: FR-B2, FR-B3, FR-C1, FR-C2; ADR-001, ADR-003; RSK-04
+- **Liên quan:** G-02, G-03, FR-05, FR-07, FR-11, NFR-DAT-01, NFR-SEC-03, PR-05, CON-03; biến thể C: FR-C1, FR-C2, FR-C3; ADR-001, ADR-003; RSK-04
 
 ## 1. Bối cảnh
 - Đơn đã ký số là chứng từ pháp lý (CON-03): nội dung đã ký không được thay đổi; mọi thay đổi phải để lại lịch sử (PR-05).
@@ -49,10 +49,8 @@ Chọn **B**. Quy tắc cứng:
 ## 7. Phần tử ArchiMate bị ảnh hưởng
 DO-Prescription, DO-PrescriptionItem, DO-DispenseRecord, DO-OutboxEvent; AF-ManagePrescriptionState (AC-ePrescription); AS-RecordDispense; ART-erx-db (TV3).
 
-## 8. Điều chỉnh theo biến thể
-- **B:** bản ghi cấp offline mang `source = OFFLINE_SYNC` và giờ cấp tại nhà thuốc; khi đồng bộ, mỗi bản ghi được: ACCEPTED (hợp lệ), DUPLICATE (trùng `dispenseId`, bỏ qua), CONFLICT (vượt số lượng còn lại → đưa vào hàng đối soát cho BR-QuanLy và dược sĩ). Thứ tự xử lý theo thời điểm server nhận, **không** theo đồng hồ nhà thuốc (đồng hồ offline không tin được). Nhờ ASSUMP-10 (một đơn chỉ giao một nhà thuốc), xung đột chỉ xảy ra trong nội bộ một nhà thuốc nên hiếm.
-- **C:** thêm `DO-PrescriptionVersion` (thực chất là dòng prescription có `version`, `supersedes`) và `DO-AmendmentReason` (lý do, người duyệt, chữ ký). Đơn đã cấp một phần không bị thu hồi ngược: phần đã cấp giữ nguyên, phần còn lại đóng (`CLOSED_BY_REVOCATION`) và nếu cần kê đơn mới.
-- **A:** không đổi mô hình đơn; thêm DO-PatientLink và DO-CodeMapping ở AC-MPI.
+## 8. Biến thể C
+- Thêm `DO-PrescriptionVersion` (thực chất là dòng prescription có `version`, `supersedes`) và `DO-AmendmentReason` (lý do, người duyệt, chữ ký). Đơn đã cấp một phần không bị thu hồi ngược: phần đã cấp giữ nguyên, phần còn lại đóng (`CLOSED_BY_REVOCATION`) và nếu cần kê đơn mới.
 
 ## 9. Điều kiện xem xét lại
 - Pháp luật yêu cầu dựng lại toàn bộ lịch sử thao tác ở mức sự kiện cho mọi đối tượng: chuyển dần sang C.

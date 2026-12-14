@@ -1,4 +1,4 @@
-# Chạy tự động toàn bộ 63 test case trên mock: node ../../04-prototype/mock-server/server.js rồi python3 run.py
+# Chạy tự động toàn bộ 59 test case trên mock: node ../../04-prototype/mock-server/server.js rồi python3 run.py
 import json, http.client, sys, re
 sys.path.insert(0,'.'); from cases import ALL
 def sub(x, V):

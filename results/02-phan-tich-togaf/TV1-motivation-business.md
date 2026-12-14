@@ -8,13 +8,13 @@ File hướng dẫn đúng hướng và dùng được làm khung, nhưng có 8 
 
 | \#  | Trong file hướng dẫn                                                           | Vấn đề                                                                                                                                                 | Đã sửa thành                                                                                |
 |-----|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
-| 1   | Giả định "3 cơ sở, ~800 lượt/ngày"                                             | Biến thể A yêu cầu đúng hai cơ sở có dữ liệu khác nhau; giả định 3 cơ sở làm lệch ràng buộc biến thể (đề: giả định không được làm mất ràng buộc chính) | 2 cơ sở, ~500 lượt/ngày, hai phần mềm khác nhau (ASSUMP-02, 05)                             |
+| 1   | Giả định "3 cơ sở, ~800 lượt/ngày"                                             | Đề mô tả hai cơ sở có dữ liệu khác nhau; giả định 3 cơ sở làm lệch bối cảnh (đề: giả định không được làm mất ràng buộc chính) | 2 cơ sở, ~500 lượt/ngày, hai phần mềm khác nhau (ASSUMP-02, 05)                             |
 | 2   | Chuỗi Motivation chỉ có Stakeholder → Driver → Goal → Requirement → Constraint | Slide chương 7 có thêm Assessment, Outcome, Principle, Value; thiếu Assessment thì Driver không có bằng chứng, thiếu Outcome thì Goal không đo được    | Thêm ASM-xx (đánh giá hiện trạng) và OC-xx (kết quả đo được), PR-xx nối vào Motivation view |
 | 3   | "Mục tiêu: giảm thời gian chờ 30%, giảm sai sót 90%" đặt là Goal               | Con số cụ thể là Outcome, không phải Goal trong ArchiMate                                                                                              | G-xx là phát biểu mức cao, OC-xx giữ con số                                                 |
 | 4   | Chỉ nói "Vision statement"                                                     | Slide 3.1 yêu cầu tuyên bố Sứ mạng–Tầm nhìn–Giá trị cốt lõi                                                                                            | Thêm Mission–Vision–Value ở mục 1                                                           |
 | 5   | Business layer chỉ có Role, Process, Service, Object                           | Slide chương 5 có Business Interface (kênh), Event, Collaboration, Contract, Product, Representation; khung "kênh truy cập" và "sản phẩm hóa dịch vụ"  | Thêm BI-xx, BE-xx, BC, CT-xx, PRD-01, RP-01                                                 |
 | 6   | Một mã BP-xx cho cả BPMN task và ArchiMate process                             | Một BPMN process gồm nhiều task; dùng chung mã làm vỡ quy tắc "một khái niệm một mã"                                                                   | BP-0x = process (ArchiMate + BPMN process), BP-0x.y = task/sub-process                      |
-| 7   | Thiếu ràng buộc pháp lý cụ thể, thiếu thuốc kiểm soát đặc biệt                 | Đề chấm "ràng buộc" 10 điểm; biến thể B/C đụng trực tiếp tới thuốc kiểm soát                                                                           | CON-01..07, trong đó CON-04 cấm cấp offline thuốc kiểm soát                                 |
+| 7   | Thiếu ràng buộc pháp lý cụ thể, thiếu thuốc kiểm soát đặc biệt                 | Đề chấm "ràng buộc" 10 điểm; biến thể C đụng trực tiếp tới thuốc kiểm soát                                                                           | CON-01..07, trong đó CON-04 cấm cấp offline thuốc kiểm soát                                 |
 | 8   | "Năm tầng" gộp Motivation & Strategy                                           | ArchiMate 3.1 có Strategy, Business, Application, Technology, Physical, Implementation & Migration; Motivation là khía cạnh riêng                      | Ghi đúng; Strategy (Capability) chỉ dùng ở mức gọn nếu cần                                  |
 
 Ngoài ra hướng dẫn giao TV2 giữ tên phần tử dùng chung; trong dự án này TV1 giữ mã Motivation/Business, TV2 giữ AC/AS/AI/DO, TV3 giữ ND/TS/WP/PLT/RSK. Văn bản pháp luật nêu ở CON-xx viết theo hiểu biết đến 2026, nhóm cần đối chiếu bản hiện hành trước khi nộp.
@@ -105,7 +105,7 @@ Lưu ý phân biệt theo slide chương 5: Stakeholder (SH-xx) nằm ở Motiva
 
 ## 5. Requirements Catalog
 
-Catalog gồm 11 FR lõi, 9 FR theo biến thể (chỉ giữ 3 FR của biến thể được giao), 11 NFR và 7 ràng buộc. Cột BP cho biết yêu cầu được hiện thực ở quy trình nào, để TV2 nối tiếp sang Application Service trong RTM.
+Catalog gồm 11 FR lõi, 3 FR biến thể C, 11 NFR và 7 ràng buộc. Cột BP cho biết yêu cầu được hiện thực ở quy trình nào, để TV2 nối tiếp sang Application Service trong RTM.
 
 ### 5.1 Yêu cầu chức năng (lõi)
 
@@ -123,16 +123,10 @@ Catalog gồm 11 FR lõi, 9 FR theo biến thể (chỉ giữ 3 FR của biến 
 | FR-10 | Thông báo BN: xác nhận/nhắc lịch, đơn đã phát hành, trạng thái cấp thuốc                                   | G-01, G-04 | BP-01, BP-04, BP-05 |
 | FR-11 | Báo cáo vận hành: thời gian chờ, số lượt, tỷ lệ đơn điện tử và đơn phải sửa (đo Outcome)                   | G-01, G-02 | BF-02               |
 
-### 5.2 Yêu cầu chức năng theo biến thể
+### 5.2 Yêu cầu chức năng biến thể C
 
 | Mã    | Yêu cầu                                                                                  | Goal       | BP            |
 |-------|------------------------------------------------------------------------------------------|------------|---------------|
-| FR-A1 | Ghép định danh BN giữa CS1/CS2 (CCCD/BHYT + đối chiếu), xác minh thủ công khi không chắc | G-05       | BP-06A        |
-| FR-A2 | Xem hồ sơ liên cơ sở qua mô hình dữ liệu chuẩn, không buộc 2 cơ sở đổi hệ thống          | G-05       | BP-03, BP-06A |
-| FR-A3 | Ghi nhận và kiểm tra đồng ý của BN khi xem hồ sơ cơ sở kia                               | G-03       | BP-06A        |
-| FR-B1 | Nhà thuốc cấp thuốc khi mất kết nối theo đơn đã nhận trước (cache), có giới hạn          | G-04       | BP-06B        |
-| FR-B2 | Đồng bộ lại và đối chiếu bản ghi cấp thuốc với đơn gốc khi có kết nối                    | G-04       | BP-06B        |
-| FR-B3 | Phát hiện, chặn và xử lý cấp trùng; lưu vết đối soát                                     | G-02, G-03 | BP-06B        |
 | FR-C1 | Sửa đơn sau phát hành tạo phiên bản mới kèm lý do, chữ ký; không ghi đè                  | G-02, G-03 | BP-06C        |
 | FR-C2 | Thu hồi đơn theo trạng thái cấp (chưa cấp / cấp một phần / đã cấp)                       | G-02       | BP-06C        |
 | FR-C3 | Thông báo thay đổi đơn tới nhà thuốc và BN; nhà thuốc xác nhận đã nhận                   | G-04       | BP-06C        |
@@ -216,31 +210,19 @@ View "sản phẩm hóa dịch vụ": Gói khám ngoại trú (PRD-01) gộp BS-
 | –                                                              | BF-01 Kiểm soát truy cập & lưu vết, BR-QuanTriBaoMat                       | New       | ASM-04, FR-08, FR-09         |
 | –                                                              | BF-02 Quản lý vận hành & báo cáo                                           | New       | FR-11 (đo Outcome)           |
 | –                                                              | BS-06 Dịch vụ thông tin người bệnh, BI-01                                  | New       | FR-10                        |
-| –                                                              | BP-06A/B/C xử lý ngoại lệ theo biến thể                                    | New       | FR-A/B/C                     |
+| –                                                              | BP-06C sửa/thu hồi đơn (biến thể C)                                    | New       | FR-C1..C3                     |
 | BO0-01..04 (sổ Google Sheet, phiếu số, bệnh án giấy, đơn giấy) | BO-LichHen, BO-LuotKham, BO-BenhAnNgoaiTru, BO-DonThuoc (+RP-01 mã đơn/QR) | Replace   | PR-07                        |
 | Tài khoản dùng chung theo quầy                                 | Tài khoản cá nhân theo vai trò                                             | Eliminate | PR-03, NFR-SEC-01            |
 
 ## 9. BPMN
 
-Có 1 BPMN luồng chính và 3 BPMN ngoại lệ (mỗi biến thể một file); khi biết biến thể được giao, báo cáo chỉ giữ một file làm BPMN-02, hai file còn lại dùng để trả lời "thay đổi giả định". Mọi task mang mã BP-0x.y trùng với ArchiMate; cả 4 file đã mở được bằng bpmn-js (engine của Camunda Modeler) không cảnh báo.
+Có 1 BPMN luồng chính và 1 BPMN ngoại lệ biến thể C (BPMN-02C). Mọi task mang mã BP-0x.y trùng với ArchiMate; cả 2 file đã mở được bằng bpmn-js (engine của Camunda Modeler) không cảnh báo.
 
 ### BPMN-01 Khám ngoại trú end-to-end
 
 Pool Phòng khám (5 lane theo vai trò + hệ thống), pool Nhà thuốc, và 2 pool đóng cho BHXH và Hệ thống đơn thuốc quốc gia (nối bằng message flow vì là tổ chức khác). Có timer nhắc lịch 24h, gateway "Cần kê đơn?", vòng lặp "Có cảnh báo?" quay lại BP-04.1, và parallel gateway tách BN đi nhà thuốc với hệ thống chờ xác nhận cấp.
 
 ![BPMN-01](../02-models/exports/BPMN-01-kham-ngoai-tru.png)
-
-### BPMN-02A Liên thông hai cơ sở
-
-Ngoại lệ: không tìm thấy hoặc nhiều ứng viên khi ghép định danh → xác minh thủ công; chưa có đồng ý → xin đồng ý; dữ liệu cơ sở kia thiếu trường → gắn cờ cảnh báo.
-
-![BPMN-02A](../02-models/exports/BPMN-02A-lien-thong-hai-co-so.png)
-
-### BPMN-02B Nhà thuốc mất kết nối
-
-Ngoại lệ: mất kết nối → tra cache; chỉ cấp nếu đơn còn hạn và không phải thuốc kiểm soát (CON-04, PR-01); cấp offline ghi dispenseId; khi có mạng đồng bộ idempotent, hệ thống đối chiếu và chuyển Quản lý đối soát nếu cấp trùng/vượt.
-
-![BPMN-02B](../02-models/exports/BPMN-02B-mat-ket-noi-nha-thuoc.png)
 
 ### BPMN-02C Điều chỉnh / thu hồi đơn
 
@@ -250,16 +232,16 @@ Ngoại lệ rẽ 3 nhánh theo trạng thái cấp: chưa cấp + thu hồi →
 
 ## 10. Danh mục mã chung và file nguồn
 
-Danh mục mã (ASSUMP, SH, DRV, ASM, G, OC, PR, FR, NFR, CON, BA, BR, BS, BI, BP, BF, BE, BO, kể cả mã task ngoại lệ BP-06A/B/C.x) nằm ở ehealth-ea/01-vision/catalog.md trong thư mục dự án; TV2 đã khớp AC/AS/DO theo danh mục này.
+Danh mục mã (ASSUMP, SH, DRV, ASM, G, OC, PR, FR, NFR, CON, BA, BR, BS, BI, BP, BF, BE, BO, kể cả mã task ngoại lệ BP-06C.x) nằm ở ehealth-ea/01-vision/catalog.md trong thư mục dự án; TV2 đã khớp AC/AS/DO theo danh mục này.
 
 | File                                          | Mở bằng                                        | Nội dung                                                                              |
 |-----------------------------------------------|------------------------------------------------|---------------------------------------------------------------------------------------|
 | 02-models/ehealth-tv1-motivation-business.xml | Archi: File → Import → Open Exchange XML Model | 148 phần tử, 187 quan hệ, 5 view (Motivation 1–2, Business Baseline, Target, Product) |
 | 02-models/bpmn/BPMN-01-kham-ngoai-tru.bpmn    | Camunda Modeler / draw.io                      | Luồng chính                                                                           |
-| 02-models/bpmn/BPMN-02A/B/C-\*.bpmn           | Camunda Modeler                                | Ngoại lệ theo biến thể                                                                |
+| 02-models/bpmn/BPMN-02C-\*.bpmn           | Camunda Modeler                                | Ngoại lệ theo biến thể                                                                |
 | 02-models/exports/\*.png                      | Ảnh                                            | Ảnh xuất của các view và BPMN                                                         |
 
-Việc còn lại: khi biết biến thể, giữ 3 FR và 1 BPMN-02 tương ứng; nhập file .xml vào model chung ehealth.archimate rồi chỉnh bố cục trong Archi nếu muốn đẹp hơn; đối chiếu số hiệu văn bản pháp luật ở CON-01..03.
+Việc còn lại: nhập file .xml vào model chung ehealth.archimate rồi chỉnh bố cục trong Archi nếu muốn đẹp hơn; đối chiếu số hiệu văn bản pháp luật ở CON-01..03.
 
 
 ---

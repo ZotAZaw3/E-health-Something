@@ -164,7 +164,7 @@ Quan hệ ArchiMate chính (để vẽ trong Archi):
 |---|---|---|
 | ART-booking-svc, ART-reception-svc, ART-emr-svc, ART-erx-svc, ART-pharmacy-gw, ART-notify-svc, ART-masterdata-svc, ART-reporting-svc, ART-portal-web, ART-pharmacy-web (AI-PharmacyWebUI) | AC tương ứng | ND-AppCluster (SW-K8sRuntime), mỗi dịch vụ ≥ 2 bản chạy trên 2 VM khác nhau |
 | ART-emr-db | DO-Patient, DO-Encounter, DO-ClinicalRecord, DO-Appointment | SW-PostgreSQL / ND-DataCluster |
-| ART-erx-db | DO-Prescription, DO-PrescriptionItem, DO-DispenseRecord, DO-Pharmacy, DO-OutboxEvent (+ DO-PrescriptionVersion nếu biến thể C) | SW-PostgreSQL / ND-DataCluster |
+| ART-erx-db | DO-Prescription, DO-PrescriptionItem, DO-DispenseRecord, DO-Pharmacy, DO-OutboxEvent DO-PrescriptionVersion, DO-AmendmentReason | SW-PostgreSQL / ND-DataCluster |
 | ART-audit-log | DO-AuditEvent | SW-PostgreSQL / ND-AuditStore (phân vùng nóng) + ND-ObjectStore (phân đoạn niêm phong) |
 | ART-abac-policy | DO-AccessPolicy | SW-OPA / ND-SecurityPlatform |
 | ART-iam-realm | cấu hình vai trò, người dùng (DO-Practitioner tham chiếu) | SW-Keycloak / ND-SecurityPlatform |
@@ -176,7 +176,7 @@ Ghi chú quy mô (kiểm tra hợp lý, không cần chính xác): ~500 lượt/
 | NFR/CON | Giải pháp hạ tầng | Phần tử | Cách kiểm chứng |
 |---|---|---|---|
 | NFR-SEC-01 MFA/OTP | IdP tập trung (OIDC), MFA TOTP/thẻ cho nhân viên, OTP SMS cho BN; bỏ tài khoản chung | TS-Identity, ND-SecurityPlatform | Đăng nhập thử không MFA → bị chặn |
-| NFR-SEC-02 RBAC+ABAC | PEP tại API Gateway + PDP (policy engine) đánh giá vai trò và thuộc tính (quan hệ điều trị, cơ sở, ca trực, consent); break-glass | TS-ApiGateway, TS-PolicyDecision — **ADR-002** | Prototype: bác sĩ không phụ trách → 403 + log DENY |
+| NFR-SEC-02 RBAC+ABAC | PEP tại API Gateway + PDP (policy engine) đánh giá vai trò và thuộc tính (quan hệ điều trị, cơ sở, ca trực); break-glass | TS-ApiGateway, TS-PolicyDecision — **ADR-002** | Prototype: bác sĩ không phụ trách → 403 + log DENY |
 | NFR-SEC-03 audit bất biến | Dịch vụ audit append-only, chuỗi băm, niêm phong định kỳ có ký số, lưu WORM; sao luồng sang SIEM để phát hiện bất thường | TS-Audit, TS-ObjectStorage, TS-Signing, TS-SIEM — **ADR-003** | Prototype: `GET /audit-events/verify` phát hiện bản ghi bị sửa |
 | NFR-SEC-04 mã hóa | TLS 1.3 ngoài, mTLS giữa dịch vụ và với nhà thuốc, VPN IPsec cơ sở; mã hóa đĩa/CSDL AES-256, khóa do KMS quản lý, xoay khóa hằng năm | TS-SecureChannel, TS-KeyManagement | Quét cấu hình TLS; kiểm tra khóa trong KMS |
 | NFR-SEC-05 lưu ≥ 10 năm | Phân vùng audit theo tháng; sau 90 ngày chuyển sang ND-ObjectStore chế độ khóa tuân thủ (không ai xóa được trước hạn) | TS-ObjectStorage, TS-Backup | Thử xóa object bị khóa → bị từ chối |
@@ -187,12 +187,10 @@ Ghi chú quy mô (kiểm tra hợp lý, không cần chính xác): ~500 lượt/
 | CON-03 ký số | KMS/HSM giữ khóa ký của cơ sở; ký đơn theo bác sĩ qua dịch vụ ký số từ xa của CA (mock) | TS-Signing, ND-KeyVault | Prototype: đơn có trường `signature` |
 | CON-07 trong nước, chi phí | Đám mây riêng thuê tại VN (mục 3.1) | toàn bộ DC | — |
 
-## 5. Phần bổ sung theo biến thể (chỉ giữ biến thể được giao)
+## 5. Phần bổ sung cho biến thể C (sửa/thu hồi đơn)
 
 | Biến thể | Bổ sung tầng công nghệ | Liên quan |
 |---|---|---|
-| A – Liên thông 2 cơ sở | Adapter đặt **tại DC** (không cài vào HIS-Lite/ClinicSoft), kéo dữ liệu qua NW-SiteVPN; FHIR server + MPI chạy trên ND-AppCluster, CSDL riêng `ART-mpi-db`; consent đi qua TS-PolicyDecision (thuộc tính `consent`) | AC-IntegrationHub, AC-FhirAdapter-CS1/CS2, AC-MPI, AC-Consent; FR-A1..A3; CON-06 |
-| B – Nhà thuốc mất kết nối | Thiết bị tại nhà thuốc chạy AC-PharmacyAgent với CSDL cục bộ mã hóa (cache đơn đã nhận + hàng đợi gửi đi); hàng đợi bền trên ND-MessageBroker giữ ≥ 72 giờ; khóa idempotency `dispenseId` sinh tại agent; đồng hồ thiết bị đồng bộ NTP; chặn cấp offline thuốc thuộc CON-04 | AC-PharmacyAgent, AC-Reconciliation; FR-B1..B3; ADR-001/ADR-004 (TV2) |
 | C – Sửa/thu hồi đơn | Mỗi phiên bản đơn ký số riêng (TS-Signing); sự kiện `PrescriptionAmended/Revoked` qua TS-Messaging tới AC-PharmacyGateway rồi đẩy (webhook) tới nhà thuốc, có xác nhận; audit ghi lý do + người duyệt | AC-ePrescription (AF-PrescriptionVersioning); FR-C1..C3; ADR-004 (TV2) |
 
 ## 6. Chế độ suy giảm (degraded mode) — để trả lời câu hỏi "nếu X hỏng thì sao"
@@ -204,7 +202,7 @@ Ghi chú quy mô (kiểm tra hợp lý, không cần chính xác): ~500 lượt/
 | Hỏng CSDL chính | Gián đoạn ngắn | Tự nâng bản sao đồng bộ lên chính (mục tiêu < 5 phút) | NFR-AVL-01 |
 | Mất vùng chính | Gián đoạn ≤ 4 giờ | Khôi phục tại vùng DR từ bản sao + WAL | RTO/RPO |
 | Dịch vụ audit chậm/không ghi được | Có nguy cơ mất vết | Mỗi dịch vụ ghi sự kiện audit vào outbox cùng giao dịch; nếu outbox đầy → **chặn truy cập đọc hồ sơ** (fail-closed) nhưng **cho phép break-glass** có cờ | PR-04 vs PR-01, ADR-003 |
-| Nhà thuốc mất kết nối | Không tra cứu đơn | Lõi: BN xuất trình mã đơn/QR, nhà thuốc tra trên Hệ thống đơn thuốc quốc gia; biến thể B: agent cấp từ cache có giới hạn | CON-04, FR-B1 |
+| Nhà thuốc mất kết nối | Không tra cứu đơn | BN xuất trình mã đơn/QR, nhà thuốc tra trên Hệ thống đơn thuốc quốc gia; không cấp ngoại tuyến | CON-04 |
 
 ## 7. Ràng buộc pháp lý và khung tham chiếu (phần TV3 phụ trách)
 

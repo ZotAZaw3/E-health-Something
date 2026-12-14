@@ -17,7 +17,7 @@
 |---|---|---|
 | Goal và Outcome khác nhau thế nào? | Goal là phát biểu định hướng (G-01 giảm chờ); Outcome là kết quả đo được (OC-01 ≤ 45 phút sau 6 tháng). Con số đặt vào Goal là lỗi ký pháp | catalog §4 |
 | Capability khác Business Function? | Capability là "làm được gì" phục vụ hoạch định (CAP-04 Kê đơn an toàn); Function là công việc thực tế theo tổ chức. BP-04 *realizes* CAP-04 | V-STR-1, V-STR-2 |
-| Vì sao 2 cơ sở chứ không 3 như hướng dẫn? | Giữ đúng ràng buộc biến thể A (hai nguồn dữ liệu khác cấu trúc); đề cấm giả định làm mất ràng buộc chính | TV1 mục 0 |
+| Vì sao 2 cơ sở? | Đúng quy mô đề (CS1 HIS-Lite, CS2 ClinicSoft); đủ để có bài toán hồ sơ phân tán (G-05) mà không phình phạm vi | TV1 mục 0 |
 | BPMN-01 có mấy pool, vì sao BHXH là pool đóng? | Tổ chức khác → pool riêng, nối bằng message flow; không mô hình hóa bên trong | BPMN-01 |
 | *Thay đổi giả định:* thêm dịch vụ khám từ xa | Thêm BS mới + kênh BI video, BP-02 có nhánh check-in online; CAP-01/02 mở rộng; ADR-002 cần POL cho phiên từ xa | — |
 
@@ -42,10 +42,10 @@
 | Gap trong ArchiMate nối với gì? | Association với 2 Plateau; Work Package lấp Gap | V-MIG-1, V-MIG-3 |
 | *Thay đổi giả định:* tải tăng ×5 / thêm cơ sở 3 | Scale ngang 3→4+ VM, read replica, phân vùng audit theo tháng; không mở lại ADR; thêm WP-09 | `change-scenario.md` §2 |
 
-## Câu theo biến thể ⟦giữ đúng biến thể được giao⟧
+## Câu về biến thể C
 
 | Biến thể | Câu dễ bị hỏi | Ý trả lời |
 |---|---|---|
-| A | Ghép định danh sai thì sao? | Tất định theo CCCD/BHYT; dưới ngưỡng tin cậy → xác minh thủ công, không tự gộp (RSK-05) |
-| B | Hai quầy offline cùng cấp một đơn? | Không tin đồng hồ máy offline; xử lý theo thứ tự server nhận, vượt số → CONFLICT → đối soát thủ công; thuốc kiểm soát không cấp offline (CON-04) |
-| C | Thu hồi đơn đã cấp? | 409, không xóa lịch sử; lập đơn điều chỉnh, nhà thuốc phải ack, quá 30 phút liên hệ trực tiếp |
+| C | Thu hồi đơn đã cấp? | 409, không xóa lịch sử; lập bản v2 trừ phần đã cấp, nhà thuốc phải xác nhận, quá 30 phút liên hệ trực tiếp |
+| C | Sửa đơn khác thu hồi thế nào? | Sửa: đơn chưa cấp hoặc cấp một phần → bản v+1, bản cũ SUPERSEDED. Thu hồi: chỉ đơn chưa cấp → REVOKED; cấp một phần → phần còn lại đóng (CLOSED_BY_REVOCATION) |
+| C | Nhà thuốc không nhận được thông báo sửa đơn? | Cổng chặn cấp đơn REVOKED/SUPERSEDED (POL-05) nên tra đơn cũ sẽ bị từ chối; quá 30 phút chưa xác nhận thì cảnh báo bác sĩ liên hệ trực tiếp (BP-06C.8); RSK-04 |
