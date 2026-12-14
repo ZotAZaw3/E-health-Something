@@ -2,7 +2,7 @@
 
 > Nguồn sự thật cho: giả định tổ chức, SH, DRV, ASM, G, OC, PR, FR, NFR, CON, tầng Business (BA/BR/BS/BI/BP/BE/BO/CT).
 > TV2 sở hữu AC/AS/AI/DO (xem `02-models/app-catalog.md`), TV3 sở hữu ND/TS/WP/PLT/RSK.
-> Trong Archi đặt tên phần tử = "<mã> <tên VN>", ví dụ "BP-04 Kê đơn điện tử". Mã có hậu tố A/B/C chỉ dùng khi biết biến thể.
+> Trong Archi đặt tên phần tử = "<mã> <tên VN>", ví dụ "BP-04 Kê đơn điện tử". Biến thể được giao: C (điều chỉnh/thu hồi đơn), mã có hậu tố C.
 
 ## 1. Giả định tổ chức (ASSUMP)
 | Mã | Giả định |
@@ -79,15 +79,9 @@
 | FR-10 | Thông báo cho BN: xác nhận/nhắc lịch, đơn đã phát hành, trạng thái cấp thuốc | G-01, G-04 | BP-01, BP-04, BP-05 |
 | FR-11 | Báo cáo vận hành: thời gian chờ, số lượt, tỷ lệ đơn điện tử/đơn phải sửa (đo Outcome) | G-01, G-02 | BF-02 |
 
-Theo biến thể (chỉ giữ nhánh được giao; nhánh khác dùng cho phần "thay đổi giả định"):
+Biến thể C:
 | Mã | Yêu cầu | Goal | BP |
 |---|---|---|---|
-| FR-A1 | Ghép định danh BN giữa CS1/CS2 (CCCD/BHYT + đối chiếu), xác minh thủ công khi không chắc | G-05 | BP-06A |
-| FR-A2 | Xem hồ sơ liên cơ sở qua mô hình dữ liệu chuẩn mà không buộc 2 cơ sở đổi hệ thống | G-05 | BP-03, BP-06A |
-| FR-A3 | Ghi nhận/kiểm tra đồng ý (consent) của BN khi xem hồ sơ cơ sở kia | G-03 | BP-06A |
-| FR-B1 | Nhà thuốc cấp thuốc khi mất kết nối theo đơn đã nhận trước (cache), có giới hạn | G-04 | BP-06B |
-| FR-B2 | Đồng bộ lại và đối chiếu bản ghi cấp thuốc với đơn gốc khi có kết nối | G-04 | BP-06B |
-| FR-B3 | Phát hiện, chặn và xử lý cấp trùng; lưu vết đối soát | G-02, G-03 | BP-06B |
 | FR-C1 | Sửa đơn sau phát hành tạo phiên bản mới, kèm lý do, chữ ký; không ghi đè | G-02, G-03 | BP-06C |
 | FR-C2 | Thu hồi đơn theo trạng thái cấp (chưa cấp / cấp một phần / đã cấp) | G-02 | BP-06C |
 | FR-C3 | Thông báo thay đổi đơn tới nhà thuốc và BN; nhà thuốc xác nhận đã nhận | G-04 | BP-06C |
@@ -115,7 +109,7 @@ Theo biến thể (chỉ giữ nhánh được giao; nhánh khác dùng cho ph�
 | CON-03 | Đơn thuốc và hồ sơ điện tử phải ký số hợp lệ | Luật Giao dịch điện tử 2023 |
 | CON-04 | Thuốc gây nghiện/hướng thần/tiền chất kê và cấp theo quy định riêng: không cấp offline, không qua nhà thuốc đối tác thông thường | Liên quan PR-01 |
 | CON-05 | Giữ hệ thống thu ngân/BHYT hiện có; kết nối Cổng giám định BHYT theo chuẩn BHXH | ASSUMP-06 |
-| CON-06 | Không bắt buộc nhà thuốc đối tác (và CS2 với biến thể A) thay phần mềm nội bộ | ASSUMP-04/05 |
+| CON-06 | Không bắt buộc nhà thuốc đối tác và CS2 thay phần mềm nội bộ | ASSUMP-04/05 |
 | CON-07 | 12 tháng, ngân sách hạn chế; ưu tiên dịch vụ đám mây trong nước/on-prem đạt yêu cầu lưu trữ dữ liệu | ASSUMP-08 |
 
 ## 9. Business layer (Target)
@@ -163,8 +157,6 @@ Theo biến thể (chỉ giữ nhánh được giao; nhánh khác dùng cho ph�
 | BP-03 | Khám bệnh | BP-03.1 Đo sinh hiệu · BP-03.2 Xem hồ sơ & tiền sử · BP-03.3 Ghi nhận khám & chẩn đoán | BR-DieuDuong, BR-BacSi |
 | BP-04 | Kê đơn điện tử | BP-04.1 Lập đơn · BP-04.2 Kiểm tra an toàn đơn · BP-04.3 Ký số & phát hành đơn · BP-04.4 Gửi đơn liên thông | BR-BacSi |
 | BP-05 | Cấp thuốc | BP-05.1 Tiếp nhận & tra cứu đơn · BP-05.2 Cấp thuốc & tư vấn · BP-05.3 Xác nhận cấp thuốc | BR-DuocSi |
-| BP-06A | Xử lý định danh/hồ sơ liên cơ sở (ngoại lệ biến thể A) | xem BPMN-02A | BR-LeTan, BR-BacSi |
-| BP-06B | Cấp thuốc khi mất kết nối & đối soát (ngoại lệ biến thể B) | xem BPMN-02B | BR-DuocSi, BR-QuanLy |
 | BP-06C | Điều chỉnh/thu hồi đơn (ngoại lệ biến thể C) | xem BPMN-02C | BR-BacSi, BR-DuocSi |
 | BF-01 | Kiểm soát truy cập & lưu vết (Business Function, xuyên suốt) | | BR-QuanTriBaoMat |
 | BF-02 | Quản lý vận hành & báo cáo (Business Function) | | BR-QuanLy |
@@ -185,34 +177,16 @@ Theo biến thể (chỉ giữ nhánh được giao; nhánh khác dùng cho ph�
 | BO-PhieuCapThuoc | Phiếu cấp thuốc | DO-DispenseRecord |
 | BO-NhatKyTruyCap | Nhật ký truy cập | DO-AuditEvent |
 | BO-ChinhSachTruyCap | Chính sách truy cập | DO-AccessPolicy |
-| BO-DongYChiaSe (A) | Đồng ý chia sẻ hồ sơ | DO-Consent |
 | RP-01 | Mã đơn/QR trên SMS hoặc bản in (Representation của BO-DonThuoc) | |
 
 ## 10. Ghi chú cho TV2/TV3
-- Xác nhận BP-01..BP-05 như TV2 đề xuất; ngoại lệ dùng **BP-06A/B/C** (không dùng BP-06 trống).
+- Xác nhận BP-01..BP-05 như TV2 đề xuất; ngoại lệ dùng **BP-06C** (biến thể C).
 - Đề nghị TV2 thêm `EXT-NationalRxSystem` (Hệ thống đơn thuốc quốc gia, mock) phục vụ BP-04.4 / FR-06, và `AS-SubmitNationalRx`.
 - AS cho bước BP-03.1 Đo sinh hiệu: dùng chung AS-RecordEncounter.
 
 ## 11. Bổ sung v0.2 (2026-11-03): mã task BPMN ngoại lệ và Baseline
 | Mã | Tên |
 |---|---|
-| BP-06A.1 | Tìm & ghép định danh liên cơ sở (MPI) |
-| BP-06A.2 | Xác minh thủ công (CCCD, BHYT, hỏi BN) |
-| BP-06A.3 | Liên kết định danh |
-| BP-06A.4 | Tạo hồ sơ mới tại cơ sở |
-| BP-06A.5 | Yêu cầu xem hồ sơ cơ sở kia |
-| BP-06A.6 | Xin đồng ý của BN |
-| BP-06A.7 | Truy vấn & chuyển đổi hồ sơ về mô hình chuẩn (FHIR) |
-| BP-06A.8 | Gắn cờ dữ liệu thiếu, cảnh báo |
-| BP-06B.1 | Tra đơn trong bộ nhớ đệm |
-| BP-06B.2 | Từ chối cấp, hướng dẫn BN |
-| BP-06B.3 | Cấp có giới hạn, ghi phiếu cấp offline (dispenseId) |
-| BP-06B.4 | Ghi hàng đợi đồng bộ cục bộ |
-| BP-06B.5 | Đồng bộ bản ghi cấp (idempotent) |
-| BP-06B.6 | Đối chiếu với trạng thái đơn |
-| BP-06B.7 | Cập nhật trạng thái đơn & ghi audit |
-| BP-06B.8 | Đối soát thủ công, liên hệ BN & nhà thuốc |
-| BP-06B.9 | Ghi kết quả đối soát (audit) |
 | BP-06C.1 | Chọn sửa/thu hồi, nhập lý do |
 | BP-06C.2 | Kiểm tra trạng thái cấp của đơn |
 | BP-06C.3 | Chuyển đơn sang REVOKED (giữ lịch sử) |
@@ -237,7 +211,7 @@ File nguồn: `02-models/ehealth-tv1-motivation-business.xml` (Archi: File > Imp
 | CAP-04 | Capability | Kê đơn an toàn | MỚI · BP-04 |
 | CAP-05 | Capability | Liên thông đơn thuốc & cấp thuốc | MỚI · BP-05 |
 | CAP-06 | Capability | Kiểm soát truy cập & lưu vết | MỚI · BF-01 |
-| CAP-07 | Capability | Quản trị dữ liệu người bệnh liên cơ sở | MỚI · BP-06A (trọng tâm biến thể A) |
+| CAP-07 | Capability | Quản trị dữ liệu người bệnh liên cơ sở | MỚI · BP-02, BP-03 (WP-07) |
 | CAP-08 | Capability | Đo lường & cải tiến vận hành | NÂNG CẤP · BF-02 |
 | CAP-09 | Capability | Thanh toán & giám định BHYT | GIỮ · BP0-05 |
 | RS-01..04 | Resource | Đội ngũ y tế · Dữ liệu BN & đơn · Nền tảng số dùng chung · Mạng lưới nhà thuốc | |

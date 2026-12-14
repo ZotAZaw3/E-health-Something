@@ -7,8 +7,8 @@ info:
     và chính sách truy cập POL-* trong ADR-002. Mọi truy cập dữ liệu bệnh nhân sinh AuditEvent (ADR-003).
 
     **Kịch bản end-to-end:** đặt lịch → check-in → bác sĩ xem hồ sơ → kê đơn (cảnh báo dị ứng) → ký & phát hành → nhà thuốc tra đơn → ghi nhận cấp thuốc → tra cứu & kiểm chứng nhật ký.
-    **Ngoại lệ lõi (không phụ thuộc biến thể):** bác sĩ không phụ trách xem hồ sơ → 403 + log DENY → truy cập khẩn cấp (break-glass) có cờ.
-    **Ngoại lệ theo biến thể:** A `/patients/match`, B `/pharmacy/sync`, C `/prescriptions/{id}/revoke|amend`.
+    **Ngoại lệ lõi:** bác sĩ không phụ trách xem hồ sơ → 403 + log DENY → truy cập khẩn cấp (break-glass) có cờ.
+    **Ngoại lệ biến thể C:** `/prescriptions/{id}/revoke|amend`, `/pharmacy/prescriptions/{rxCode}/ack`.
 
     Xác thực trong mock: token cố định (xem `x-mock-tokens`). Hệ thống thật dùng OIDC + MFA (TS-Identity).
   x-mock-tokens:
@@ -40,7 +40,7 @@ tags:
   - name: Audit
     description: AS-QueryAudit (AC-Audit) — BF-01, ADR-003
   - name: Variant
-    description: Ngoại lệ theo biến thể A/B/C (chỉ trình bày biến thể được giao)
+    description: Ngoại lệ biến thể C (sửa/thu hồi đơn, BP-06C)
 paths:
   /slots:
     get:
@@ -338,56 +338,6 @@ paths:
                   lastHash: { type: string }
                   firstBrokenIndex: { type: integer }
                   firstBrokenEventId: { type: string }
-  /patients/match:
-    get:
-      tags: [Variant]
-      summary: '[Biến thể A] Ghép định danh bệnh nhân giữa 2 cơ sở (FR-A1)'
-      operationId: matchPatient
-      parameters:
-        - { name: idNumber, in: query, schema: { type: string } }
-        - { name: fullName, in: query, schema: { type: string } }
-        - { name: birthYear, in: query, schema: { type: integer } }
-      responses:
-        '200':
-          description: AUTO_LINK (CCCD khớp) | MANUAL_REVIEW (chỉ khớp tên/năm sinh) | NO_MATCH
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  decision: { type: string, enum: [AUTO_LINK, MANUAL_REVIEW, NO_MATCH] }
-                  candidates: { type: array, items: { type: object, properties: { patientId: { type: string }, facility: { type: string }, score: { type: number } } } }
-  /pharmacy/sync:
-    post:
-      tags: [Variant]
-      summary: '[Biến thể B] Đồng bộ lô cấp thuốc ghi nhận lúc mất kết nối (FR-B2, FR-B3)'
-      operationId: syncDispenses
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                dispenses:
-                  type: array
-                  items:
-                    type: object
-                    properties:
-                      idempotencyKey: { type: string }
-                      rxCode: { type: string }
-                      dispensedAt: { type: string, format: date-time }
-                      items: { type: array, items: { type: object, properties: { itemId: { type: string }, quantity: { type: integer } } } }
-      responses:
-        '200':
-          description: Kết quả từng bản ghi — ACCEPTED | DUPLICATE | CONFLICT (mở hồ sơ đối soát) | REJECTED
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  batchId: { type: string }
-                  results: { type: array, items: { type: object, properties: { idempotencyKey: { type: string }, result: { type: string }, reconciliationCaseId: { type: string }, reason: { type: string } } } }
   /prescriptions/{prescriptionId}/revoke:
     post:
       tags: [Variant]

@@ -119,16 +119,16 @@ def set_runs(tb, lines, size=None):
 title_tb, sub_tb = boxes[0], boxes[1]
 set_runs(title_tb, ["Y TẾ ĐIỆN TỬ CHO", "PHÒNG KHÁM NGOẠI TRÚ"], 28)
 title_tb.top = Inches(2.1); title_tb.height = Inches(1.3)
-set_runs(sub_tb, ["Bài tập lớn Kiến trúc hệ thống thông tin và ứng dụng", "Nhóm [__] · Biến thể [A/B/C]", "[Họ tên 1] · [Họ tên 2] · [Họ tên 3]", "GVHD: [__]"], 14)
+set_runs(sub_tb, ["Bài tập lớn Kiến trúc hệ thống thông tin và ứng dụng", "Nhóm [__] · Biến thể C: sửa và thu hồi đơn thuốc", "Bùi Minh Long · Trần Minh Quân · Nguyễn Khánh Lâm", "GVHD: [__]"], 14)
 sub_tb.top = Inches(3.65); sub_tb.height = Inches(1.8)
 for i, p in enumerate(sub_tb.text_frame.paragraphs): p.space_before = Pt(0 if i == 0 else 6)
-cover.notes_slide.notes_text_frame.text = "Kính chào thầy cô. Nhóm gồm ba thành viên [đọc tên]. Đề tài: thiết kế hệ thống y tế điện tử cho phòng khám ngoại trú. Biến thể được giao: [A/B/C]."
+cover.notes_slide.notes_text_frame.text = "Kính chào thầy cô. Nhóm gồm ba thành viên: Bùi Minh Long, Trần Minh Quân, Nguyễn Khánh Lâm. Đề tài: thiết kế hệ thống y tế điện tử cho phòng khám ngoại trú. Phần riêng của nhóm là sửa và thu hồi đơn thuốc sau khi đã gửi."
 
 # ---------- 2 team (red panel layout) ----------
 s = prs.slides.add_slide(L_PANEL)
 drop_placeholders(s, keep=(0,))
 s.shapes.title.text = "Phân công thực hiện"
-ppl = [("1", "[Họ tên 1]", "Hiện trạng, mục tiêu, quy trình nghiệp vụ"), ("2", "[Họ tên 2]", "Ứng dụng, dữ liệu, liên thông nhà thuốc"), ("3", "[Họ tên 3]", "Hạ tầng, bảo mật, lộ trình, bản mô phỏng")]
+ppl = [("1", "Bùi Minh Long · 20235140", "Hiện trạng, mục tiêu, quy trình nghiệp vụ"), ("2", "Trần Minh Quân · 20235201", "Ứng dụng, dữ liệu, liên thông nhà thuốc, sửa và thu hồi đơn"), ("3", "Nguyễn Khánh Lâm · 20235133", "Hạ tầng, bảo mật, lộ trình, bản mô phỏng")]
 for i, (k, n, w) in enumerate(ppl):
     y = 1.35 + i * 1.3
     dot(s, 3.85, y, 0.6, k)
@@ -136,36 +136,42 @@ for i, (k, n, w) in enumerate(ppl):
     text(s, w, 4.65, y + 0.4, 5.0, 0.6, 14, False, TXT)
 hline(s, 3.85, 5.3, 5.85)
 text(s, "Công cụ AI: Claude (Anthropic), hỗ trợ soạn nháp tài liệu và viết mã cho bản mô phỏng. Các quyết định kiến trúc do nhóm thống nhất.", 3.85, 5.5, 5.85, 1.1, 13, False, GREY)
-s.notes_slide.notes_text_frame.text = "Mỗi thành viên phụ trách một phần và trình bày phần đó. Thành viên 1: hiện trạng, mục tiêu, quy trình nghiệp vụ. Thành viên 2: ứng dụng, dữ liệu, liên thông nhà thuốc. Thành viên 3: hạ tầng, bảo mật, lộ trình và bản mô phỏng. Nhóm sử dụng Claude để soạn nháp tài liệu và viết mã mô phỏng; các quyết định kiến trúc do nhóm thảo luận và thống nhất, căn cứ pháp lý được đối chiếu lại với văn bản gốc."
+s.notes_slide.notes_text_frame.text = "Mỗi thành viên phụ trách một phần và trình bày phần đó. Long: hiện trạng, mục tiêu, quy trình nghiệp vụ. Quân: ứng dụng, dữ liệu, liên thông nhà thuốc, sửa và thu hồi đơn. Lâm: hạ tầng, bảo mật, lộ trình và bản mô phỏng. Nhóm sử dụng Claude để soạn nháp tài liệu và viết mã mô phỏng; các quyết định kiến trúc do nhóm thảo luận và thống nhất, căn cứ pháp lý được đối chiếu lại với văn bản gốc."
 
 # ---------- 3 ----------
-s = content("Hiện trạng và vấn đề", "Phòng khám An Tâm là tình huống giả định: hai cơ sở, khoảng 500 lượt khám mỗi ngày, mỗi cơ sở dùng một phần mềm riêng, lịch hẹn quản lý bằng bảng tính, bệnh án giấy. Ba vấn đề chính: thời gian chờ giờ cao điểm khoảng 70 phút, 3% đơn thuốc phải điều chỉnh, và không có nhật ký truy cập do dùng chung tài khoản. Vấn đề cấp bách nhất là pháp lý: kê đơn điện tử bắt buộc từ 01/01/2026 theo Thông tư 26/2025 của Bộ Y tế, trong khi cơ sở 2 chưa đáp ứng.")
+s = content("Hiện trạng và mục tiêu", "Phòng khám An Tâm là tình huống giả định: hai cơ sở, khoảng 500 lượt khám mỗi ngày, mỗi cơ sở dùng một phần mềm riêng, bệnh án giấy. Hiện nay giờ cao điểm chờ khoảng 70 phút, mục tiêu không quá 45 phút. 3% đơn thuốc phải điều chỉnh, mục tiêu dưới 0,5%. Chưa có nhật ký truy cập hồ sơ, mục tiêu mọi lần mở hồ sơ đều được ghi lại. Việc gấp nhất là pháp lý: kê đơn điện tử bắt buộc từ 01/01/2026 theo Thông tư 26/2025 của Bộ Y tế, trong khi cơ sở 2 chưa đáp ứng.")
 text(s, "2 cơ sở · 500 lượt khám/ngày · 2 phần mềm riêng · bệnh án giấy", 0.5, 1.1, 9.0, 0.4, 14, False, GREY)
-for i, (b, l) in enumerate([("70′", "thời gian chờ giờ cao điểm"), ("3%", "đơn thuốc phải điều chỉnh"), ("0", "nhật ký truy cập hồ sơ")]):
+text(s, "Hiện nay", 0.5, 1.6, 4.0, 0.4, 13, True, GREY)
+text(s, "Mục tiêu", 0.5, 2.55, 4.0, 0.4, 13, True, RED)
+for i, (now, goal, l) in enumerate([("70′", "≤45′", "thời gian chờ giờ cao điểm"), ("3%", "≤0,5%", "đơn thuốc phải điều chỉnh"), ("0", "100%", "lần mở hồ sơ được ghi lại")]):
     x = 0.5 + i * 3.05
-    text(s, b, x, 1.8, 2.85, 1.2, 60, True, RED, anchor=MSO_ANCHOR.BOTTOM)
-    text(s, l, x, 3.1, 2.7, 0.8, 16)
-shape(s, MSO_SHAPE.RECTANGLE, 0.5, 4.6, 9.0, 1.3, TINT, name="Khối ràng buộc")
-text(s, "Kê đơn điện tử bắt buộc từ 01/01/2026, cơ sở 2 chưa đáp ứng.", 0.75, 4.6, 8.5, 1.3, 18, True, DARK, anchor=MSO_ANCHOR.MIDDLE)
-
-# ---------- 4 ----------
-s = content("Mục tiêu và chỉ số đánh giá", "Nhóm đặt năm mục tiêu, mỗi mục tiêu gắn một chỉ số đo được: thời gian chờ không quá 45 phút, tỷ lệ đơn phải điều chỉnh dưới 0,5%, toàn bộ truy cập hồ sơ được ghi nhật ký, đơn đến nhà thuốc trong 5 phút, và mỗi bệnh nhân có một hồ sơ duy nhất dùng chung cho hai cơ sở.")
-g = [("≤45′", "thời gian chờ"), ("≤0,5%", "đơn phải điều chỉnh"), ("100%", "truy cập được ghi nhật ký"), ("≤5′", "đơn đến nhà thuốc"), ("1", "hồ sơ cho mỗi bệnh nhân")]
-for i, (b, l) in enumerate(g):
-    x = 0.5 + i * 1.83
-    text(s, b, x, 1.9, 1.78, 1.0, 32, True, RED, anchor=MSO_ANCHOR.BOTTOM)
-    text(s, l, x, 3.0, 1.65, 1.0, 14)
-hline(s, 0.5, 4.4, 9.0)
-text(s, "Mỗi mục tiêu gắn với một chỉ số để đánh giá sau triển khai.", 0.5, 4.65, 9.0, 0.6, 16, False, GREY)
+    text(s, now, x, 1.85, 2.85, 0.75, 36, True, GREY)
+    text(s, goal, x, 2.8, 2.85, 0.8, 40, True, RED)
+    text(s, l, x, 3.65, 2.7, 0.7, 15)
+shape(s, MSO_SHAPE.RECTANGLE, 0.5, 4.7, 9.0, 1.2, TINT, name="Khối ràng buộc")
+text(s, "Kê đơn điện tử bắt buộc từ 01/01/2026, cơ sở 2 chưa đáp ứng.", 0.75, 4.7, 8.5, 1.2, 18, True, DARK, anchor=MSO_ANCHOR.MIDDLE)
 
 # ---------- 5 ----------
-s = content("Quy trình khám ngoại trú", "Quy trình khám ngoại trú được mô hình hóa bằng BPMN, gồm năm bước: đặt lịch, tiếp đón, khám, kê đơn, nhận thuốc. Điểm then chốt nằm ở bước kê đơn: hệ thống kiểm tra dị ứng và tương tác thuốc; nếu có cảnh báo, bác sĩ điều chỉnh đơn trước khi phát hành. Quy trình ngoại lệ cho biến thể được trình bày trong báo cáo.")
+s = content("Quy trình khám ngoại trú", "Quy trình khám ngoại trú được mô hình hóa bằng BPMN, gồm năm bước: đặt lịch, tiếp đón, khám, kê đơn, nhận thuốc. Điểm then chốt nằm ở bước kê đơn: hệ thống kiểm tra dị ứng và tương tác thuốc; nếu có cảnh báo, bác sĩ điều chỉnh đơn trước khi phát hành. Trường hợp đơn đã gửi mà cần sửa hoặc thu hồi được trình bày ở trang sau.")
 fit(s, EXP + "BPMN-01-kham-ngoai-tru.png", 0.5, 1.1, 9.0, 3.5, "Sơ đồ quy trình khám")
 for i, t in enumerate(["Đặt lịch", "Tiếp đón", "Khám", "Kê đơn", "Nhận thuốc"]):
     x = 0.5 + i * 1.84
     sh = shape(s, MSO_SHAPE.CHEVRON, x, 4.9, 1.78, 0.6, RED if i == 3 else TINT, name="Bước " + t)
     text(s, t, x + 0.2, 4.9, 1.45, 0.6, 14, True, WHITE if i == 3 else DARK, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
 text(s, "Đơn chỉ được phát hành sau khi qua kiểm tra dị ứng và tương tác thuốc.", 0.5, 5.8, 9.0, 0.6, 16, False, GREY)
+
+# ---------- 5b: biến thể C ----------
+s = content("Sửa và thu hồi đơn thuốc", "Đây là phần riêng của nhóm. Khi đơn đã gửi mà bác sĩ cần sửa hoặc thu hồi, hệ thống xem đơn đã được cấp đến đâu. Chưa cấp: thu hồi, hoặc tạo bản mới thay bản cũ. Đã cấp một phần: dừng phần còn lại, bản mới chỉ gồm phần chưa cấp. Đã cấp hết: không thu hồi được, bác sĩ kê đơn mới nếu cần. Đơn cũ không bị xóa; mỗi lần sửa phải ghi lý do và ký số. Nhà thuốc phải xác nhận đã nhận thay đổi; quá 30 phút chưa xác nhận thì phòng khám gọi điện trực tiếp. Bản mô phỏng có chạy thử cả ba trường hợp.")
+cs = [("Chưa cấp thuốc", "Thu hồi, hoặc tạo bản mới thay bản cũ"), ("Đã cấp một phần", "Dừng phần còn lại, bản mới chỉ gồm phần chưa cấp"), ("Đã cấp hết", "Không thu hồi, kê đơn mới nếu cần")]
+for i, (h, b) in enumerate(cs):
+    x = 0.5 + i * 3.05
+    box(s, x, 1.3, 2.85, 0.8, h, RED if i == 1 else TINT, WHITE if i == 1 else DARK, 17, "Trường hợp " + h)
+    text(s, b, x + 0.05, 2.25, 2.75, 1.2, 15)
+hline(s, 0.5, 3.7, 9.0)
+for i, t in enumerate(["Đơn cũ không bị xóa, mỗi lần sửa có lý do và chữ ký", "Nhà thuốc phải xác nhận đã nhận thay đổi", "Quá 30 phút chưa xác nhận thì gọi điện cho nhà thuốc"]):
+    y = 3.95 + i * 0.7
+    dot(s, 0.5, y, 0.45, "✓")
+    text(s, t, 1.15, y, 8.3, 0.45, 16, False, TXT, anchor=MSO_ANCHOR.MIDDLE)
 
 # ---------- 6 ----------
 s = content("Kiến trúc ứng dụng: một cổng liên thông", "Hệ thống mục tiêu gồm 11 ứng dụng mới; hai phần mềm cũ chỉ giữ lại chức năng thu ngân và bảo hiểm y tế. Nguyên tắc quan trọng nhất: mọi đơn thuốc ra bên ngoài, đến nhà thuốc hay hệ thống đơn thuốc quốc gia, đều đi qua một cổng liên thông. Cách làm này giúp kiểm soát tập trung và cho phép bổ sung nhà thuốc mà không thay đổi hệ thống lõi. Sơ đồ ArchiMate chi tiết có trong báo cáo.")
@@ -206,11 +212,11 @@ for i, (h, a, sc) in enumerate(q):
 text(s, "Điểm có trọng số, thang 1–5, phương án cao nhất được chọn.", 0.5, 6.15, 9.0, 0.4, 13, False, GREY)
 
 # ---------- 9 ----------
-s = content("Lộ trình triển khai 12 tháng", "Lộ trình 12 tháng gồm ba giai đoạn, mỗi giai đoạn kết thúc với một kết quả sử dụng được. Giai đoạn 1 ưu tiên bảo mật và kê đơn điện tử vì đây là yêu cầu pháp lý. Giai đoạn 2 triển khai đặt lịch và hợp nhất hồ sơ; đặt lịch đứng sau vì cần dữ liệu bệnh nhân đã hợp nhất, tránh trùng hồ sơ. Giai đoạn 3 liên thông tám nhà thuốc và ngừng hệ thống cũ.")
+s = content("Lộ trình triển khai 12 tháng", "Lộ trình 12 tháng gồm ba giai đoạn, mỗi giai đoạn kết thúc với một kết quả sử dụng được. Giai đoạn 1 ưu tiên bảo mật và kê đơn điện tử vì đây là yêu cầu pháp lý. Giai đoạn 2 triển khai đặt lịch và hợp nhất hồ sơ; đặt lịch đứng sau vì cần dữ liệu bệnh nhân đã hợp nhất, tránh trùng hồ sơ. Giai đoạn 3 liên thông tám nhà thuốc, đưa vào chức năng sửa và thu hồi đơn có nhà thuốc xác nhận, rồi ngừng hệ thống cũ.")
 hline(s, 0.85, 2.05, 8.3, LINE, 3)
 ph = [("Tháng 1–4", "Bảo mật và kê đơn điện tử", "Xác thực hai lớp, nhật ký truy cập, kê đơn điện tử có chữ ký số tại hai cơ sở"),
       ("Tháng 5–8", "Đặt lịch và hợp nhất hồ sơ", "Đặt lịch trực tuyến, tiếp đón bằng mã QR, hợp nhất hồ sơ hai cơ sở"),
-      ("Tháng 9–12", "Liên thông nhà thuốc", "8 nhà thuốc nhận đơn điện tử, ngừng hệ thống cũ")]
+      ("Tháng 9–12", "Nhà thuốc, sửa và thu hồi đơn", "8 nhà thuốc nhận đơn điện tử, sửa và thu hồi đơn có xác nhận, ngừng hệ thống cũ")]
 for i, (when, head, body) in enumerate(ph):
     x = 0.5 + i * 3.05
     dot(s, x + 0.1, 1.7, 0.7, str(i + 1), filled=(i == 0))
@@ -230,7 +236,7 @@ text(s, "bước kiểm tra đạt trên bản mô phỏng", 2.4, 3.4, 7.0, 1.2,
 text(s, "Khi thêm cơ sở 3 và 10 nhà thuốc, các quyết định kiến trúc giữ nguyên, chỉ bổ sung một gói công việc.", 0.5, 5.0, 9.0, 0.9, 16, False, GREY)
 
 # ---------- 11 ----------
-s = content("Bản mô phỏng", "Bản mô phỏng minh họa luồng chính và các ngoại lệ. [Có thể chạy demo.] Bên trái: kê Amoxicillin cho bệnh nhân dị ứng penicillin, hệ thống chặn và yêu cầu đổi thuốc. Bên phải: yêu cầu cấp thuốc lần hai cho cùng một đơn bị từ chối. Bản mô phỏng còn có các tình huống từ chối truy cập, truy cập khẩn cấp và phát hiện chỉnh sửa nhật ký. Dữ liệu trong mô phỏng là dữ liệu giả.")
+s = content("Bản mô phỏng", "Bản mô phỏng minh họa luồng chính và các ngoại lệ. [Có thể chạy demo.] Bên trái: kê Amoxicillin cho bệnh nhân dị ứng penicillin, hệ thống chặn và yêu cầu đổi thuốc. Bên phải: yêu cầu cấp thuốc lần hai cho cùng một đơn bị từ chối. Bản mô phỏng còn chạy thử sửa và thu hồi đơn, các tình huống từ chối truy cập, truy cập khẩn cấp và phát hiện chỉnh sửa nhật ký. Dữ liệu trong mô phỏng là dữ liệu giả.")
 a = fit(s, SHOT + "S3-canh-bao-di-ung.png", 0.5, 1.1, 4.4, 4.6, "Màn hình chặn thuốc dị ứng")
 b = fit(s, SHOT + "S4-gui-lai-idempotent.png", 5.1, 1.1, 4.4, 4.6, "Màn hình cấp thuốc lần hai")
 text(s, "Cảnh báo dị ứng penicillin khi kê Amoxicillin", 0.5, a[1] + a[3] + 0.12, 4.4, 0.6, 14, False, GREY, PP_ALIGN.CENTER)

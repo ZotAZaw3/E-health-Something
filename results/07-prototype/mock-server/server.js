@@ -280,33 +280,6 @@ const server = http.createServer(async (req, res) => {
     audit(u, 'DISPENSE', { type: 'Prescription', id: rx.prescriptionId, patientRef: rx.patientId }, { result: 'PERMIT', policyId: 'POL-04' }, { correlationId: corr });
     return send(res, 201, dr, { Location: `/pharmacy/dispenses/${dr.dispenseId}` }); }
 
-  // Biến thể B: đồng bộ lô cấp thuốc offline
-  if (m === 'POST' && p === '/pharmacy/sync') { if (!need(u, res, 'BR-DuocSi')) return;
-    const results = (body.dispenses || []).map(d => {
-      if (idem[d.idempotencyKey]) return { idempotencyKey: d.idempotencyKey, result: 'DUPLICATE', dispenseId: idem[d.idempotencyKey].body.dispenseId };
-      const rx = Object.values(prescriptions).find(r => r.rxCode === d.rxCode);
-      if (!rx) return { idempotencyKey: d.idempotencyKey, result: 'REJECTED', reason: 'Không tìm thấy đơn' };
-      const st = rxStatus(rx);
-      const over = (d.items || []).find(l => { const it = rx.items.find(i => i.itemId === l.itemId); return !it || it.dispensedQty + l.quantity > it.quantity; });
-      if (!['ISSUED', 'PARTIALLY_DISPENSED'].includes(st) || over) {
-        const cid = id('REC'); audit(u, 'DISPENSE_SYNC', { type: 'Prescription', id: rx.prescriptionId, patientRef: rx.patientId }, { result: 'DENY', policyId: 'FR-B3' }, { outcome: 'FAILURE', reason: 'CONFLICT ' + cid });
-        return { idempotencyKey: d.idempotencyKey, result: 'CONFLICT', reconciliationCaseId: cid, reason: over ? 'Cấp vượt số lượng (có thể đã cấp ở nơi khác)' : `Đơn ở trạng thái ${st}`, action: 'Chuyển BR-QuanLy + dược sĩ đối soát thủ công' }; }
-      d.items.forEach(l => { rx.items.find(i => i.itemId === l.itemId).dispensedQty += l.quantity; });
-      const dr = { dispenseId: id('DSP'), idempotencyKey: d.idempotencyKey, rxCode: rx.rxCode, prescriptionId: rx.prescriptionId, pharmacyId: u.pharmacyId, pharmacistId: u.userId, items: d.items, dispensedAt: d.dispensedAt, offline: true, prescriptionStatus: rxStatus(rx) };
-      dispenses[dr.dispenseId] = dr; idem[d.idempotencyKey] = { code: 201, body: dr };
-      audit(u, 'DISPENSE_SYNC', { type: 'Prescription', id: rx.prescriptionId, patientRef: rx.patientId }, { result: 'PERMIT', policyId: 'POL-04' }, {});
-      return { idempotencyKey: d.idempotencyKey, result: 'ACCEPTED', dispenseId: dr.dispenseId }; });
-    return send(res, 200, { batchId: id('SYNC'), results }); }
-
-  // Biến thể A: ghép định danh
-  if (m === 'GET' && p === '/patients/match') { if (!need(u, res, 'BR-LeTan', 'BR-BacSi')) return;
-    const idn = url.searchParams.get('idNumber'), name = (url.searchParams.get('fullName') || '').toLowerCase(), by = Number(url.searchParams.get('birthYear'));
-    const cands = Object.values(patients).map(pt => { let score = 0; if (idn && pt.idNumber === idn) score += 0.9; if (name && pt.fullName.toLowerCase() === name) score += 0.06; if (by && pt.birthYear === by) score += 0.04;
-      return { patientId: pt.patientId, facility: pt.facility, score: Math.round(score * 100) / 100 }; }).filter(c => c.score > 0).sort((a, b) => b.score - a.score);
-    audit(u, 'MATCH', { type: 'Patient', id: cands[0]?.patientId || null }, { result: 'PERMIT', policyId: 'RBAC' }, {});
-    const decision = cands[0]?.score >= 0.9 ? 'AUTO_LINK' : cands.length ? 'MANUAL_REVIEW' : 'NO_MATCH';
-    return send(res, 200, { decision, candidates: cands }); }
-
   // AS-QueryAudit (chỉ DPO; BN xem vết hồ sơ của mình)
   if (m === 'GET' && p === '/audit-events') { if (!need(u, res, 'BR-QuanTriBaoMat', 'BR-BenhNhan')) return;
     let list = auditLog; const pr = u.role === 'BR-BenhNhan' ? u.patientId : url.searchParams.get('patientRef');

@@ -7,6 +7,8 @@ date: "Hà Nội, 11/2026"
 lang: vi
 toc-title: "Mục lục"
 ---
+> **Bản cũ (trước biến thể C).** Bản mới nhất là Google Doc của nhóm; bản xuất ở `results/01-bao-cao/BaoCao-BTL-EHealth.pdf`.
+
 
 > **Ghi chú biên tập (xóa trước khi nộp).** Bản dựng tự động từ thư mục `ehealth-ea/` ngày 2026-11-04. Chỗ có dấu ⟦BIẾN THỂ⟧ là chỗ cần rút gọn về đúng biến thể giảng viên giao (A, B hoặc C); hai biến thể còn lại chuyển sang Phụ lục E. Điền tên nhóm, MSSV ở trang bìa. Kiểm tra lại số hiệu văn bản pháp luật ở mục 3.3 trên cổng văn bản chính thức.
 

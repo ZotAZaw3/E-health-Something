@@ -39,8 +39,8 @@ Cách đọc theo TOGAF: mỗi phần tử Baseline hoặc **được giữ** (I
 | — | AC-Reception, AC-MasterData, AC-Reporting | New | WP-04, WP-03 |
 | — | AC-Audit (DO-AuditEvent) | New | WP-02 |
 | Nhập tay đơn lên Hệ thống đơn thuốc quốc gia | AS-SubmitNationalRx (tự động) | Replace | WP-03 |
-| Mã BN riêng ở mỗi cơ sở | DO-Patient dùng chung (+ AC-MPI nếu biến thể A) | Replace | WP-07 (WP-06A) |
-| Biến thể | AC-IntegrationHub/AC-MPI/AC-Consent (A) · AC-PharmacyAgent/AC-Reconciliation (B) · AF-PrescriptionVersioning (C) | New | WP-06 |
+| Mã BN riêng ở mỗi cơ sở | DO-Patient dùng chung | Replace | WP-07 |
+| — | AF-PrescriptionVersioning trong AC-ePrescription (biến thể C) | New | WP-06 |
 
 ### 1.3. Tầng Nghiệp vụ (tóm tắt; chi tiết Replace/Retain/New/Eliminate ở tài liệu của TV1, mục 8)
 
@@ -51,7 +51,7 @@ Cách đọc theo TOGAF: mỗi phần tử Baseline hoặc **được giữ** (I
 | Kê đơn giấy/in, kiểm tra bằng trí nhớ | BP-04 Kê đơn điện tử (kiểm tra an toàn, ký số) | Replace | WP-03 |
 | Nhà thuốc nhận ảnh đơn | BP-05 Cấp thuốc (tra mã đơn, xác nhận cấp) | Replace | WP-05 |
 | — | BF-01 Kiểm soát truy cập & lưu vết; BR-QuanTriBaoMat | New | WP-02, WP-08 |
-| — | BP-06A/B/C (ngoại lệ biến thể) | New | WP-06 |
+| — | BP-06C Điều chỉnh/thu hồi đơn (ngoại lệ biến thể C) | New | WP-06 |
 
 ## 2. Gói công việc (Work Package) và Giao phẩm (Deliverable)
 
@@ -62,7 +62,7 @@ Cách đọc theo TOGAF: mỗi phần tử Baseline hoặc **được giữ** (I
 | WP-03 | Bệnh án lõi & Kê đơn điện tử | AC-EMR lõi (BN, lượt khám, dị ứng, chẩn đoán ICD-10), AC-ePrescription (kiểm tra an toàn, ký số), AC-MasterData (danh mục thuốc), liên thông EXT-NationalRxSystem (mock); thu hẹp HIS-Lite/ClinicSoft | DLV-07 Kê đơn điện tử ký số tại 2 cơ sở; DLV-08 Kết nối Hệ thống đơn thuốc quốc gia | Kê đơn giấy, nhập tay liên thông | WP-01, WP-02 |
 | WP-04 | Đặt lịch & tiếp đón số | AC-Booking, AC-PatientPortal, AC-Reception, kiosk + đầu đọc CCCD, AC-Notification, AC-Reporting (đo OC-01) | DLV-09 Cổng đặt lịch; DLV-10 Tiếp đón QR/CCCD; DLV-11 Báo cáo thời gian chờ | Google Sheet, Zalo, tiếp đón nhập tay | WP-02, WP-03 (dùng DO-Patient) |
 | WP-05 | Kết nối nhà thuốc | AC-PharmacyGateway, AI-PharmacyWebUI, cổng đối tác mTLS, onboard 2 nhà thuốc nội bộ + 6 đối tác (ADR-001 của TV2) | DLV-12 API nhà thuốc + webhook; DLV-13 6 nhà thuốc đối tác kết nối | Ảnh đơn qua Zalo | WP-03 |
-| WP-06 | Năng lực theo biến thể (chỉ làm biến thể được giao) | A: Integration Hub, FHIR adapter, MPI, consent · B: Pharmacy agent offline, đối soát · C: phiên bản đơn, sửa/thu hồi, thông báo | DLV-14 Năng lực biến thể + BPMN ngoại lệ chạy thật | Khoảng trống biến thể | A: WP-03; B, C: WP-05 |
+| WP-06 | Sửa/thu hồi đơn (biến thể C) | AF-PrescriptionVersioning trong AC-ePrescription: phiên bản đơn v+1 trừ phần đã cấp, thu hồi theo trạng thái cấp, sự kiện `PrescriptionAmended/Revoked` tới nhà thuốc có xác nhận, cảnh báo quá 30 phút | DLV-14 Phiên bản đơn, sửa/thu hồi, xác nhận của nhà thuốc + BPMN-02C chạy thật | Chưa sửa/thu hồi được đơn điện tử | WP-05 |
 | WP-07 | Chuyển đổi dữ liệu & ngừng hệ thống cũ | **7a (PLT-1):** nạp một lần danh sách BN + **dị ứng, đơn 90 ngày gần nhất** từ HIS-Lite và ClinicSoft vào AC-EMR (chưa khử trùng, gắn nguồn) để kiểm tra an toàn thuốc có dữ liệu ngay từ ngày đầu · **7b (PLT-2):** khử trùng/gộp BN 2 cơ sở, chạy song song có đối soát, ngừng Sheet/Zalo cho dữ liệu sức khỏe · **7c (PLT-3):** thu hồi ND-B-Server*, lưu trữ dữ liệu cũ chỉ đọc | DLV-15 Dữ liệu BN đã gộp + biên bản đối soát; DLV-16 Biên bản ngừng hệ thống cũ | T6, mã BN phân tán | WP-03 (7a), WP-04 (7b) |
 | WP-08 | Quản lý thay đổi, đào tạo & tuân thủ | Đánh giá tác động xử lý dữ liệu cá nhân, quy trình break-glass & rà soát, đào tạo theo vai trò, pilot, quy trình giấy dự phòng | DLV-17 Hồ sơ đánh giá tác động DLCN; DLV-18 Tài liệu đào tạo & SOP | Con người/quy trình | xuyên suốt |
 
@@ -75,11 +75,9 @@ Cách đọc theo TOGAF: mỗi phần tử Baseline hoặc **được giữ** (I
 | **PLT-0** Hiện trạng | T0 | Baseline mục 1 | — | — |
 | **PLT-1** Nền tảng an toàn & Kê đơn điện tử liên thông | cuối T4 | DC + mạng phân vùng; IAM/MFA, ABAC, audit bất biến hoạt động; bác sĩ 2 cơ sở kê đơn điện tử ký số, tự động liên thông Hệ thống đơn thuốc quốc gia; BN nhận mã đơn/QR in trên đơn; nhà thuốc vẫn tra đơn qua mã trên hệ thống quốc gia | WP-01, WP-02, WP-03, WP-07a (+ WP-08 đợt 1) | **Tuân thủ trước, tối ưu sau:** kê đơn điện tử đã là nghĩa vụ pháp lý (TT 26/2025/TT-BYT), hiện trạng CS2 đang vi phạm. Bảo mật/audit phải có **trước** khi đưa dữ liệu sức khỏe lên hệ thống mới (PR-04) |
 | **PLT-2** Đặt lịch, tiếp đón số & hồ sơ thống nhất | cuối T8 | Đặt lịch online/tổng đài, check-in QR/CCCD, nhắc lịch; dữ liệu BN 2 cơ sở đã gộp; Google Sheet/Zalo ngừng dùng cho dữ liệu sức khỏe; báo cáo thời gian chờ đo được OC-01 | WP-04, WP-07b (gộp dữ liệu) | Mục tiêu hiệu quả G-01 cần dữ liệu BN sạch (dựa trên PLT-1) |
-| **PLT-3** Liên thông nhà thuốc & biến thể (**Target**) | cuối T12 | 8 nhà thuốc nhận đơn qua cổng đối tác/web, phản hồi trạng thái cấp; năng lực biến thể vận hành; hệ thống cũ (máy chủ, Sheet) đã thu hồi | WP-05, WP-06, WP-07c (ngừng hệ thống) | Phụ thuộc đơn điện tử ổn định; đối tác bên ngoài cần thời gian đàm phán (CT-02) |
+| **PLT-3** Liên thông nhà thuốc & sửa/thu hồi đơn (**Target**) | cuối T12 | 8 nhà thuốc nhận đơn qua cổng đối tác/web, phản hồi trạng thái cấp; sửa/thu hồi đơn có nhà thuốc xác nhận; hệ thống cũ (máy chủ, Sheet) đã thu hồi | WP-05, WP-06, WP-07c (ngừng hệ thống) | Phụ thuộc đơn điện tử ổn định; đối tác bên ngoài cần thời gian đàm phán (CT-02) |
 
 **Hạn chế đã biết của PLT-1 (ghi rõ trong báo cáo):** dữ liệu BN 2 cơ sở chưa khử trùng, nên một BN từng khám cả 2 nơi có thể có 2 hồ sơ; kiểm tra dị ứng ở PLT-1 dựa trên dị ứng nạp từ cả 2 hệ thống cũ (WP-07a) **cộng** khai thác dị ứng bắt buộc khi khám, chứ chưa dựa trên hồ sơ đã gộp. Rủi ro này thuộc RSK-05 và được đóng ở PLT-2 (WP-07b).
-
-**Điều chỉnh theo biến thể:** nếu nhóm nhận **biến thể A**, chuyển WP-06A (MPI, Integration Hub) lên PLT-2 vì "hồ sơ thống nhất" của PLT-2 chính là bài toán liên thông 2 cơ sở; khi đó WP-07 gộp dữ liệu dùng MPI thay vì gộp thủ công. Biến thể B, C giữ ở PLT-3.
 
 ### 3.2. Khoảng trống giữa các bình cảnh (phần tử Gap trong ArchiMate)
 
@@ -87,7 +85,7 @@ Cách đọc theo TOGAF: mỗi phần tử Baseline hoặc **được giữ** (I
 |---|---|---|
 | GAP-01 | PLT-0 → PLT-1 | Thiếu hạ tầng tập trung, IAM, audit, ký số, kê đơn điện tử, liên thông quốc gia tự động |
 | GAP-02 | PLT-1 → PLT-2 | Thiếu đặt lịch/tiếp đón số, dữ liệu BN còn phân tán, còn dùng Sheet/Zalo |
-| GAP-03 | PLT-2 → PLT-3 | Thiếu kênh điện tử với nhà thuốc, thiếu năng lực biến thể, hệ thống cũ chưa thu hồi |
+| GAP-03 | PLT-2 → PLT-3 | Thiếu kênh điện tử với nhà thuốc, chưa sửa/thu hồi được đơn điện tử, hệ thống cũ chưa thu hồi |
 
 ### 3.3. Lộ trình (xem nhanh)
 
@@ -108,7 +106,7 @@ gantt
   PLT-2 đạt                            :milestone, m2, 2027-08-31, 0d
   section PLT-3 (T9–T12)
   WP-05 Kết nối nhà thuốc              :wp5, 2027-08-15, 120d
-  WP-06 Năng lực biến thể              :wp6, 2027-09-01, 100d
+  WP-06 Sửa/thu hồi đơn                :wp6, 2027-09-01, 100d
   WP-07c Ngừng hệ thống cũ             :wp7b, 2027-11-15, 45d
   PLT-3 Target                         :milestone, m3, 2027-12-31, 0d
   section Xuyên suốt

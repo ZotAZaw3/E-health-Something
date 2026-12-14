@@ -58,13 +58,13 @@ Giải thích các điểm đáng chú ý:
 | Mã | Chính sách | Thuộc tính dùng |
 |---|---|---|
 | POL-01 Quan hệ điều trị | Bác sĩ/điều dưỡng chỉ đọc/ghi bệnh án, đơn của BN **có lượt khám mở được phân cho mình** hoặc lượt khám mình đã thực hiện trong 90 ngày (tái khám) | `subject.id`, `encounter.assignedPractitioner`, `encounter.status`, `encounter.date` |
-| POL-02 Cơ sở | Nhân viên chỉ truy cập dữ liệu của cơ sở mình làm việc, trừ khi BN có lượt khám tại cơ sở đó (biến thể A: thêm điều kiện consent) | `subject.facility`, `resource.facility` |
+| POL-02 Cơ sở | Nhân viên chỉ truy cập dữ liệu của cơ sở mình làm việc, trừ khi BN có lượt khám tại cơ sở đó | `subject.facility`, `resource.facility` |
 | POL-03 Ca trực | Ngoài ca trực đã đăng ký, chỉ được đọc (không ký đơn) | `subject.shift`, `env.time` |
 | POL-04 Dược sĩ theo mã đơn | Dược sĩ chỉ xem đơn khi cung cấp đúng mã đơn + 4 số cuối điện thoại/CCCD BN, hoặc đơn được gửi đích danh tới nhà thuốc của mình | `subject.pharmacyId`, `request.rxCode`, `request.verifier` |
-| POL-05 Trạng thái đơn | Không ghi nhận cấp thuốc cho đơn `REVOKED`/`EXPIRED`; không ký lại đơn đã `ISSUED` (biến thể C: tạo phiên bản mới) | `resource.status` |
-| POL-06 Thuốc kiểm soát (CON-04) | Đơn có thuốc gây nghiện/hướng thần/tiền chất: chỉ nhà thuốc nội bộ được cấp, không cấp ở chế độ offline | `resource.controlled`, `subject.pharmacyType`, `env.online` |
+| POL-05 Trạng thái đơn | Không ghi nhận cấp thuốc cho đơn `REVOKED`/`EXPIRED`; không ký lại đơn đã `ISSUED` (sửa đơn: tạo phiên bản mới, biến thể C) | `resource.status` |
+| POL-06 Thuốc kiểm soát (CON-04) | Đơn có thuốc gây nghiện/hướng thần/tiền chất: chỉ nhà thuốc nội bộ được cấp | `resource.controlled`, `subject.pharmacyType`, `env.online` |
 | POL-07 Break-glass | Cho phép đọc ngoài POL-01/02 nếu người dùng là BR-BacSi/BR-DieuDuong, nhập lý do, phiên tối đa 4 giờ; quyết định mang cờ `breakGlass=true`; DPO phải rà soát trong 24 giờ | `request.breakGlassReason`, `subject.role` |
-| POL-08 Consent (biến thể A, hoặc khi quy định thay đổi) | Xem hồ sơ của cơ sở khác chỉ khi BN có consent còn hiệu lực | `consent.status`, `consent.scope` |
+| POL-08 Consent (khi quy định thay đổi) | Xem hồ sơ của cơ sở khác chỉ khi BN có consent còn hiệu lực | `consent.status`, `consent.scope` |
 
 ### 4.3. Luồng thực thi
 

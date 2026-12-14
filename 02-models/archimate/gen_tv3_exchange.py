@@ -82,10 +82,10 @@ el('ART-erx-db','Artifact','schema erx'); rel('Assignment','ND-DataCluster','ART
 for a,nd,ap,n in [('ART-hislite','ND-SiteServerCS1','AC-HisLite-CS1','bộ cài HIS-Lite'),('ART-clinicsoft','ND-SiteServerCS2','AC-ClinicSoft-CS2','bộ cài ClinicSoft'),('ART-pharmacy-sw','ND-PartnerPharmacy','EXT-PharmacySystem','phần mềm nhà thuốc')]:
     el(a,'Artifact',n); rel('Assignment',nd,a); rel('Realization',a,ap)
 # ---------- Migration ----------
-plts = [('PLT-0','Plateau','Hiện trạng'),('PLT-1','Plateau','Nền tảng an toàn & Kê đơn điện tử liên thông'),('PLT-2','Plateau','Đặt lịch, tiếp đón số & hồ sơ thống nhất'),('PLT-3','Plateau','Liên thông nhà thuốc & biến thể (Target)')]
+plts = [('PLT-0','Plateau','Hiện trạng'),('PLT-1','Plateau','Nền tảng an toàn & Kê đơn điện tử liên thông'),('PLT-2','Plateau','Đặt lịch, tiếp đón số & hồ sơ thống nhất'),('PLT-3','Plateau','Liên thông nhà thuốc & sửa/thu hồi đơn (Target)')]
 for c,t,n in plts: el(c,t,n)
 for a,b in [('PLT-0','PLT-1'),('PLT-1','PLT-2'),('PLT-2','PLT-3')]: rel('Triggering',a,b)
-gaps = [('GAP-01','Thiếu hạ tầng tập trung, IAM, audit, ký số, kê đơn điện tử','PLT-0','PLT-1'),('GAP-02','Thiếu đặt lịch/tiếp đón số, dữ liệu BN phân tán','PLT-1','PLT-2'),('GAP-03','Thiếu kênh điện tử với nhà thuốc, năng lực biến thể, hệ thống cũ chưa thu hồi','PLT-2','PLT-3')]
+gaps = [('GAP-01','Thiếu hạ tầng tập trung, IAM, audit, ký số, kê đơn điện tử','PLT-0','PLT-1'),('GAP-02','Thiếu đặt lịch/tiếp đón số, dữ liệu BN phân tán','PLT-1','PLT-2'),('GAP-03','Thiếu kênh điện tử với nhà thuốc, sửa/thu hồi đơn điện tử, hệ thống cũ chưa thu hồi','PLT-2','PLT-3')]
 for c,n,a,b in gaps: el(c,'Gap',n); rel('Association',c,a); rel('Association',c,b)
 for c in ['ND-B-ServerCS1','ND-B-ServerCS2','ND-B-SaaS','NW-B-LAN','APP-B-HisLite','APP-B-ClinicSoft','APP-B-Sheet']: rel('Aggregation','PLT-0',c)
 for c in ['ND-EdgeGateway','ND-AppCluster','ND-DataCluster','ND-SecurityPlatform','ND-AuditStore','ND-KeyVault','AC-IAM','AC-Audit','AC-EMR','AC-ePrescription','AC-MasterData']: rel('Aggregation','PLT-1',c)
@@ -96,7 +96,7 @@ wps = [('WP-01','Hạ tầng nền & mạng','PLT-1',[('DLV-01','Hạ tầng DC 
  ('WP-03','Bệnh án lõi & Kê đơn điện tử','PLT-1',[('DLV-07','Kê đơn điện tử ký số tại 2 cơ sở',['AC-ePrescription','AC-EMR']),('DLV-08','Kết nối Hệ thống đơn thuốc quốc gia',['AC-ePrescription'])]),
  ('WP-04','Đặt lịch & tiếp đón số','PLT-2',[('DLV-09','Cổng đặt lịch',['AC-Booking','AC-PatientPortal']),('DLV-10','Tiếp đón QR/CCCD',['AC-Reception','DV-Kiosk']),('DLV-11','Báo cáo thời gian chờ',['AC-Reporting'])]),
  ('WP-05','Kết nối nhà thuốc','PLT-3',[('DLV-12','API nhà thuốc + webhook',['AC-PharmacyGateway']),('DLV-13','6 nhà thuốc đối tác kết nối',['NW-PartnerChannel'])]),
- ('WP-06','Năng lực theo biến thể','PLT-3',[('DLV-14','Năng lực biến thể + BPMN ngoại lệ',[])]),
+ ('WP-06','Sửa/thu hồi đơn (biến thể C)','PLT-3',[('DLV-14','Phiên bản đơn, sửa/thu hồi, xác nhận của nhà thuốc + BPMN-02C',[])]),
  ('WP-07','Chuyển đổi dữ liệu & ngừng hệ thống cũ','PLT-3',[('DLV-15','Dữ liệu BN đã gộp',[]),('DLV-16','Biên bản ngừng hệ thống cũ',[])]),
  ('WP-08','Quản lý thay đổi, đào tạo & tuân thủ','PLT-3',[('DLV-17','Hồ sơ đánh giá tác động DLCN',[]),('DLV-18','Tài liệu đào tạo & SOP',[])])]
 for c,n,plt,dl in wps:

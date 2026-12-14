@@ -18,7 +18,7 @@ RX_OK = {"encounterId": "{ENC}", "diagnosis": {"icd10": "J20.9", "text": "Viêm 
 
 UI_START = 'Mở http://localhost:4010, chọn vai trò ở ô góc trên'
 
-# ======================= TV1: Bệnh nhân, lễ tân, đặt lịch, check-in, biến thể A =======================
+# ======================= TV1: Bệnh nhân, lễ tân, đặt lịch, check-in =======================
 TV1 = [
  C('TV1-01', 'Khởi tạo môi trường và xem khung giờ trống', 'S1 Đặt lịch', 'FR-01', 'Cao', 'Chuẩn bị',
    'Mock server đang chạy (node mock-server/server.js)',
@@ -93,24 +93,13 @@ TV1 = [
    [A('tok-letan-cs1', 'PATCH', '/appointments/{APT2}', {"action": "CANCEL"}, chk=['r["status"]=="CANCELLED"']),
     A('tok-letan-cs1', 'GET', '/slots', chk=['[s["available"] for s in r if s["slotId"]=="S-20261105-AN-3"]==[True]']),
     A('tok-letan-cs1', 'PATCH', '/appointments/{APT2}', {"action": "CANCEL"}, st=409)]),
- C('TV1-16', 'Biến thể A: ghép định danh khi CCCD khớp → tự liên kết', 'S2-A Ghép định danh', 'FR-A1', 'Cao', 'Biến thể A',
-   'Không', '(Chỉ kiểm thử qua API)', 'idNumber=001190067890 (P002 ở CS2)',
-   'HTTP 200; decision AUTO_LINK, ứng viên đầu P002 (facility CS2), score 0.9',
-   [A('tok-letan-cs1', 'GET', '/patients/match?idNumber=001190067890', chk=['r["decision"]=="AUTO_LINK"', 'r["candidates"][0]["patientId"]=="P002"', 'r["candidates"][0]["score"]==0.9'])]),
- C('TV1-17', 'Biến thể A: chỉ khớp họ tên + năm sinh → xác minh thủ công', 'S2-A Ghép định danh', 'FR-A1', 'Cao', 'Biến thể A',
-   'Không', '(Chỉ kiểm thử qua API)', 'fullName=Trần Thị Lan, birthYear=1990',
-   'HTTP 200; decision MANUAL_REVIEW, ứng viên P002 score 0.1 (không tự liên kết)',
-   [A('tok-letan-cs1', 'GET', '/patients/match?fullName=Tr%E1%BA%A7n%20Th%E1%BB%8B%20Lan&birthYear=1990', chk=['r["decision"]=="MANUAL_REVIEW"', 'r["candidates"][0]["score"]==0.1'])]),
- C('TV1-18', 'Biến thể A: không có ứng viên nào', 'S2-A Ghép định danh', 'FR-A1', 'Thấp', 'Biến thể A',
-   'Không', '(Chỉ kiểm thử qua API)', 'idNumber=999999999999', 'HTTP 200; decision NO_MATCH, candidates rỗng → tạo hồ sơ mới',
-   [A('tok-letan-cs1', 'GET', '/patients/match?idNumber=999999999999', chk=['r["decision"]=="NO_MATCH"', 'r["candidates"]==[]'])]),
- C('TV1-19', 'Đo thời gian check-in 1 BN có hẹn (≤ 60 giây)', 'S2 Tiếp đón', 'NFR-USB-01', 'Trung bình', 'Khả dụng',
+ C('TV1-16', 'Đo thời gian check-in 1 BN có hẹn (≤ 60 giây)', 'S2 Tiếp đón', 'NFR-USB-01', 'Trung bình', 'Khả dụng',
    'Reset mock, BN P001 đặt lịch mới (lặp TV1-01, TV1-02)',
    '1. Người test cầm đồng hồ bấm giờ\n2. Vai trò "Lễ tân CS1": nhập mã QR, CCCD, bấm "Check-in"\n3. Dừng khi thấy số thứ tự\n4. Lặp 3 lần (reset giữa các lần), ghi thời gian từng lần vào cột Kết quả thực tế',
    'QR + CCCD của P001', 'Cả 3 lần đều ≤ 60 giây', manual=True),
 ]
 
-# ======================= TV2: Bác sĩ kê đơn, nhà thuốc, biến thể B và C =======================
+# ======================= TV2: Bác sĩ kê đơn, nhà thuốc, biến thể C =======================
 TV2 = [
  C('TV2-01', 'Chuẩn bị dữ liệu: reset, P001 đặt lịch và check-in', 'Chuẩn bị', '—', 'Cao', 'Chuẩn bị',
    'Mock server đang chạy',
@@ -226,20 +215,7 @@ TV2 = [
     A('tok-bs-an', 'POST', '/prescriptions/{RX2}/issue', {}, save={'CODE2': 'r["rxCode"]'}),
     A('tok-bs-an', 'POST', '/prescriptions/{RX2}/revoke', {"reason": "BN báo đang dùng thuốc tương tự"}, chk=['r["status"]=="REVOKED"', 'r["events"][0]["type"]=="PrescriptionRevoked"']),
     A('tok-ds-nt01', 'POST', '/pharmacy/dispenses', {"rxCode": "{CODE2}", "items": [{"itemId": "L1", "quantity": 7}]}, key='NT01-20261105-000002', st=409, chk=['r["currentStatus"]=="REVOKED"'])]),
- C('TV2-25', 'Biến thể B: đồng bộ lô sau khi nhà thuốc mất mạng', 'S4-B Nhà thuốc offline', 'FR-B1, FR-B2, FR-B3', 'Cao', 'Biến thể B',
-   'TV2-14 đạt (khóa NT01-20261105-000001 đã dùng)',
-   '(Chỉ kiểm thử qua API)\n1. BS An kê + ký đơn PARA500 x10\n2. NT-01 tra đơn khi còn mạng (lưu bộ nhớ đệm)\n3. Giả định mất mạng: quầy 1 cấp 10 (NT01-OFF-001), quầy 2 cấp lại 10 (NT01-OFF-002)\n4. Có mạng lại: gửi lô 3 bản ghi',
-   'Lô: NT01-20261105-000001 (đã gửi), NT01-OFF-001, NT01-OFF-002',
-   'HTTP 200; kết quả theo thứ tự: DUPLICATE, ACCEPTED, CONFLICT (có reconciliationCaseId REC-..., lý do cấp vượt, chuyển BR-QuanLy đối soát)',
-   [A('tok-bs-an', 'POST', '/prescriptions', {"encounterId": "{ENC}", "items": [{"drugCode": "PARA500", "dosage": "khi sốt", "quantity": 10}]}, st=201, save={'RX3': 'r["prescriptionId"]'}),
-    A('tok-bs-an', 'POST', '/prescriptions/{RX3}/issue', {}, save={'CODE3': 'r["rxCode"]'}),
-    A('tok-ds-nt01', 'GET', '/pharmacy/prescriptions/{CODE3}?verifier=5678'),
-    A('tok-ds-nt01', 'POST', '/pharmacy/sync', {"dispenses": [
-        {"idempotencyKey": "NT01-20261105-000001", "rxCode": "{CODE}", "items": [{"itemId": "L1", "quantity": 14}]},
-        {"idempotencyKey": "NT01-OFF-001", "rxCode": "{CODE3}", "dispensedAt": "2026-11-05T10:12:00+07:00", "items": [{"itemId": "L1", "quantity": 10}]},
-        {"idempotencyKey": "NT01-OFF-002", "rxCode": "{CODE3}", "dispensedAt": "2026-11-05T10:20:00+07:00", "items": [{"itemId": "L1", "quantity": 10}]}]},
-      chk=['[x["result"] for x in r["results"]]==["DUPLICATE","ACCEPTED","CONFLICT"]', 'r["results"][2]["reconciliationCaseId"].startswith("REC-")'])]),
- C('TV2-26', 'Đo thời gian kê 1 đơn 5 thuốc (≤ 90 giây)', 'S3c Kê đơn', 'NFR-USB-01', 'Trung bình', 'Khả dụng',
+ C('TV2-25', 'Đo thời gian kê 1 đơn 5 thuốc (≤ 90 giây)', 'S3c Kê đơn', 'NFR-USB-01', 'Trung bình', 'Khả dụng',
    'TV2-01 đạt',
    '1. Vai trò "BS Trần An", S3c\n2. Bấm giờ: nhập chẩn đoán + 5 thuốc (CEFU500, PARA500, LORA10 và 2 dòng thêm), lưu, ký phát hành\n3. Lặp 3 lần, ghi thời gian từng lần',
    '5 dòng thuốc không dị ứng', 'Cả 3 lần đều ≤ 90 giây', manual=True),

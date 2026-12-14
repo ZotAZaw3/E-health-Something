@@ -20,7 +20,7 @@
 | ND-BackupDR | Node | Sao lưu & dự phòng thảm họa (vùng thứ 2) | DR | TS-Backup |
 | ND-SiteCS1 / ND-SiteCS2 | Node (Location) | Hạ tầng tại cơ sở 1 / cơ sở 2 (LAN phân VLAN, tường lửa, VPN) | Site | DV-* |
 | ND-SiteServerCS1 / ND-SiteServerCS2 | Node | Máy chủ tại cơ sở (OS còn hỗ trợ, ảo hóa) cho hệ thống Retain | Site | AC-HisLite-CS1 / AC-ClinicSoft-CS2 |
-| ND-PartnerPharmacy | Node (ngoài) | Hạ tầng nhà thuốc đối tác | Partner | EXT-PharmacySystem (B: AC-PharmacyAgent) |
+| ND-PartnerPharmacy | Node (ngoài) | Hạ tầng nhà thuốc đối tác | Partner | EXT-PharmacySystem |
 | DV-Workstation | Device | Máy trạm nhân viên | Site | AI-StaffUI (trình duyệt) |
 | DV-Kiosk | Device | Kiosk check-in tự phục vụ | Site | AI-StaffUI (chế độ kiosk) |
 | DV-IdCardReader | Device | Đầu đọc CCCD gắn chip | Site | dùng bởi AS-CheckIn |
@@ -77,7 +77,7 @@
 | PLT-0 | Hiện trạng (Baseline) |
 | PLT-1 | Nền tảng an toàn & Kê đơn điện tử liên thông (cuối T4) |
 | PLT-2 | Đặt lịch, tiếp đón số & hồ sơ thống nhất (cuối T8) |
-| PLT-3 | Liên thông nhà thuốc & biến thể (Target, cuối T12) |
+| PLT-3 | Liên thông nhà thuốc & sửa/thu hồi đơn (Target, cuối T12) |
 | WP-01 … WP-08 | xem `05-verification/gap-roadmap.md` |
 | GAP-01 … | xem `05-verification/gap-roadmap.md` |
 | RSK-01 … RSK-08 | xem `05-verification/risk-register.md` |

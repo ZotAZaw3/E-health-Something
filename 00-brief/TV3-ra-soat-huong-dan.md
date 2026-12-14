@@ -12,10 +12,9 @@
 | 6 | ABAC ví dụ "ngoài giờ trực → chặn" | Trái nguyên tắc PR-01 (an toàn người bệnh trên hết): chặn cứng có thể cản cấp cứu | Ngoài ca: chỉ đọc, không ký đơn (POL-03); khẩn cấp: break-glass có lý do, 4 giờ, DPO rà soát 24 giờ (POL-07) |
 | 7 | Audit "append-only, có băm chuỗi" | Chưa nói: phải ghi cả **đọc** và **bị từ chối**; không ghi nội dung y tế vào log; xử lý khi audit hỏng; SIEM không phải kho bằng chứng | ADR-003 mục 4: outbox cùng giao dịch, fail-closed với đọc thường nhưng vẫn cho break-glass, checkpoint ký số + WORM, SIEM chỉ nhận bản sao |
 | 8 | Mock API trả "200/409/503" | Thiếu mã đúng ngữ nghĩa | 403 cho từ chối quyền (kèm `policyId`), 422 cho cảnh báo an toàn/dữ liệu sai, 409 cho xung đột trạng thái, 200 cho gửi lặp idempotent, 201 khi tạo mới |
-| 9 | Biến thể B: "quy tắc xung đột: ai cấp trước theo timestamp + chữ ký" | Đồng hồ thiết bị offline không tin được, lấy timestamp nhà thuốc để phân xử là sai | Theo ADR-004 (TV2): xử lý theo thứ tự server nhận, vượt số lượng → CONFLICT → đối soát thủ công; mock `/pharmacy/sync` minh họa |
-| 10 | Biến thể C: "đã cấp → chỉ lập đơn bổ sung" | Đúng hướng nhưng thiếu: phiên bản mới phải **trừ phần đã cấp** để không cấp lại, và cảnh báo khi BN đã nhận thừa | Mock `/prescriptions/{id}/amend` chuyển số đã cấp sang v2 và trả cảnh báo |
-| 11 | Risk register chỉ có Xác suất/Tác động/Đối sách/Chủ sở hữu (tên thành viên) | Thiếu điểm mức rủi ro, dấu hiệu sớm, rủi ro còn lại, liên kết ADR/WP; chủ sở hữu thật phải là vai trò trong tổ chức | `risk-register.md`: X×T, dấu hiệu, chiến lược, còn lại, liên kết, chủ sở hữu = vai trò tổ chức / thành viên nhóm |
-| 12 | Prototype UI bằng Figma | Figma chỉ là ảnh, dễ lệch với API | Giao diện HTML bấm thử gọi thẳng mock API (`04-prototype/`); Figma không bắt buộc |
-| 13 | RTM mẫu dùng `NFR-03` | Mã đã đổi | Dùng `NFR-SEC-03` theo catalog TV1 |
-| 14 | Câu hỏi "tăng ×5" gợi ý "ADR monolith vs services" | Bài không có ADR này | Trả lời bằng scale ngang cụm ứng dụng, read replica, phân vùng audit theo tháng (`technology.md` mục 3.5, RSK-06) |
-| 15 | Catalog TV1 (CON-02) ghi "NĐ 13/2023" | NĐ 13/2023 đã được thay bởi khung Luật BVDLCN 2025 + NĐ 356/2025 (cần kiểm tra lại) | Đã báo TV1 cập nhật |
+| 9 | Biến thể C: "đã cấp → chỉ lập đơn bổ sung" | Đúng hướng nhưng thiếu: phiên bản mới phải **trừ phần đã cấp** để không cấp lại, và cảnh báo khi BN đã nhận thừa | Mock `/prescriptions/{id}/amend` chuyển số đã cấp sang v2 và trả cảnh báo |
+| 10 | Risk register chỉ có Xác suất/Tác động/Đối sách/Chủ sở hữu (tên thành viên) | Thiếu điểm mức rủi ro, dấu hiệu sớm, rủi ro còn lại, liên kết ADR/WP; chủ sở hữu thật phải là vai trò trong tổ chức | `risk-register.md`: X×T, dấu hiệu, chiến lược, còn lại, liên kết, chủ sở hữu = vai trò tổ chức / thành viên nhóm |
+| 11 | Prototype UI bằng Figma | Figma chỉ là ảnh, dễ lệch với API | Giao diện HTML bấm thử gọi thẳng mock API (`04-prototype/`); Figma không bắt buộc |
+| 12 | RTM mẫu dùng `NFR-03` | Mã đã đổi | Dùng `NFR-SEC-03` theo catalog TV1 |
+| 13 | Câu hỏi "tăng ×5" gợi ý "ADR monolith vs services" | Bài không có ADR này | Trả lời bằng scale ngang cụm ứng dụng, read replica, phân vùng audit theo tháng (`technology.md` mục 3.5, RSK-06) |
+| 14 | Catalog TV1 (CON-02) ghi "NĐ 13/2023" | NĐ 13/2023 đã được thay bởi khung Luật BVDLCN 2025 + NĐ 356/2025 (cần kiểm tra lại) | Đã báo TV1 cập nhật |

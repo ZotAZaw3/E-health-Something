@@ -4,9 +4,9 @@ Nov 3, 2026 · @Long
 
 ## 0. Phạm vi và giả định
 
-Tài liệu này là phần TV2 (pha C của TOGAF ADM: Application + Data). Phần lõi dùng được cho cả 3 biến thể; phần riêng theo biến thể được tách thành khối "Bổ sung biến thể" để khi giảng viên giao biến thể chỉ cần giữ lại một khối.
+Tài liệu này là phần TV2 (pha C của TOGAF ADM: Application + Data). Nhóm được giao biến thể C (sửa/thu hồi đơn).
 
-**Trạng thái biến thể:** chưa biết (đang chờ giảng viên giao). ADR-001 viết đủ cho cả A, B, C ở mức phương án và chấm điểm; khi có biến thể sẽ rút gọn về một.
+**Biến thể:** C.
 
 **Giả định** lấy từ catalog TV1 (`01-vision/catalog.md`), chỉ nhắc lại những điểm ảnh hưởng tới tầng ứng dụng/dữ liệu:
 
@@ -172,7 +172,7 @@ AuditEvent, Notification, OutboxEvent không vẽ quan hệ cứng: chúng tham 
 | DO-OutboxEvent | eventId, eventType (PrescriptionIssued, DispenseRecorded…), aggregateId, payload, createdAt, publishedAt | Ghi cùng giao dịch với thay đổi đơn (ADR-001) |
 | DO-AuditEvent | actor, action, entityType, entityId, at, sourceIp, result, prevHash | Append-only; cấu trúc chi tiết do TV3 chốt (ADR-003) |
 
-### 3.3. Trạng thái đơn thuốc (dùng chung cho mọi biến thể)
+### 3.3. Trạng thái đơn thuốc (có nhánh biến thể C)
 
 ```mermaid
 stateDiagram-v2
@@ -189,7 +189,7 @@ stateDiagram-v2
   DISPENSED --> [*]
 ```
 
-Quy tắc cố định: không trạng thái nào đi ngược; số lượng đã cấp không bao giờ bị xóa (PR-05). Các nhánh (C) chỉ vẽ khi nhóm nhận biến thể C. Với biến thể B, trạng thái không đổi, nhưng mỗi chuyển trạng thái có thể đến muộn qua đồng bộ (xem ADR-004).
+Quy tắc cố định: không trạng thái nào đi ngược; số lượng đã cấp không bao giờ bị xóa (PR-05). Các nhánh (C) là phần biến thể C.
 
 ### 3.4. Nguồn chuẩn và Data Delivery Architecture
 
@@ -227,7 +227,6 @@ AC-Reporting đọc từ bản sao chỉ đọc (read replica) để không làm
 | DO-DispenseRecord | MedicationDispense |
 | DO-Drug | Medication |
 | DO-AuditEvent | AuditEvent |
-| DO-Consent (biến thể A) | Consent |
 
 ## 4. Bảng API chính
 
@@ -247,12 +246,10 @@ AC-Reporting đọc từ bản sao chỉ đọc (read replica) để không làm
 | 10 | `POST /pharmacy/dispenses` (header `Idempotency-Key: <dispenseId>`) | AS-RecordDispense | AC-PharmacyGateway | 201 mới; 200 + `idempotentReplay` khi gửi lặp; 409 vượt số lượng còn lại |
 | 11 | `GET /audit-events`, `GET /audit-events/verify` | AS-QueryAudit | AC-Audit | (TV3, ADR-003) |
 
-API bổ sung theo biến thể (giữ đúng một nhóm khi biết biến thể):
+API bổ sung cho biến thể C:
 
 | Biến thể | API (khớp mock) | Application Service | Ghi chú |
 | --- | --- | --- | --- |
-| A | `GET /patients/match`; tra hồ sơ cơ sở kia qua AC-IntegrationHub (FHIR) | AS-MatchPatient, AS-ExchangeRecord, AS-RecordConsent | Nhiều ứng viên khớp → xác minh thủ công; 403 chưa có consent |
-| B | `POST /pharmacy/sync` | AS-SyncDispense, AS-ReconcileDispense | Mỗi bản ghi trả ACCEPTED / DUPLICATE / CONFLICT, xử lý theo thứ tự server nhận |
 | C | `POST /prescriptions/{prescriptionId}/amend`; `POST /prescriptions/{prescriptionId}/revoke`; sự kiện `PrescriptionAmended`, `PrescriptionRevoked` | AS-AmendPrescription, AS-RevokePrescription | 409 nếu đơn đã DISPENSED; nhà thuốc xác nhận đã nhận thay đổi qua POST /pharmacy/prescriptions/{rxCode}/ack (FR-C3, BP-06C.7) |
 
 ## 5. Quyết định kiến trúc (ADR-001, ADR-004)
@@ -294,14 +291,14 @@ Hai ADR của TV2 chọn **cổng tích hợp + hàng đợi bền** (4,35/5) v�
 
 **Phần tử bị ảnh hưởng:** AC-ePrescription, AC-PharmacyGateway, AI-PharmacyAPI, AI-PharmacyWebUI, AI-EventChannel, DO-OutboxEvent, DO-DispenseRecord, EXT-PharmacySystem, EXT-NationalRxSystem; TS-Messaging, TS-ApiGateway, NW-PartnerChannel.
 
-**Theo biến thể.** A: mở rộng thành hub-and-spoke (AC-IntegrationHub + AC-FhirAdapter mỗi cơ sở), số kết nối tăng tuyến tính thay vì n(n−1)/2; cần thêm ADR ghép định danh (MPI tất định theo CCCD/BHYT hay xác suất). B: thêm AC-PharmacyAgent giữ outbox cục bộ, đồng bộ bằng `POST /pharmacy/sync`. C: sự kiện Amended/Revoked đi chung kênh, nhà thuốc phải xác nhận (`POST /pharmacy/acks`).
+**Biến thể C.** Sự kiện Amended/Revoked đi chung kênh, nhà thuốc phải xác nhận (`POST /pharmacy/acks`).
 
 **Xem lại khi:** đối tác vượt khoảng 50 hoặc cần đẩy dưới 1 giây; hoặc Bộ Y tế bắt buộc nhà thuốc chỉ nhận đơn qua hệ thống quốc gia.
 
 ### ADR-004: Mô hình lưu dữ liệu đơn thuốc
 
 - **Trạng thái:** Đề xuất (chờ nhóm duyệt) · **Tác giả:** TV2 · **Người duyệt:** TV1, TV3
-- **Liên quan:** G-02, G-03, FR-05, FR-07, FR-11, NFR-DAT-01, NFR-SEC-03, PR-05, CON-03; FR-B2, FR-B3, FR-C1, FR-C2; ADR-001, ADR-003; RSK-04
+- **Liên quan:** G-02, G-03, FR-05, FR-07, FR-11, NFR-DAT-01, NFR-SEC-03, PR-05, CON-03; FR-C1, FR-C2; ADR-001, ADR-003; RSK-04
 
 **Bối cảnh.** Đơn đã ký số là chứng từ pháp lý (CON-03), không được sửa nội dung (PR-05). Một đơn có thể cấp nhiều lần; tổng đã cấp không được vượt số kê kể cả khi bản ghi đến muộn hoặc đến hai lần. Báo cáo FR-11 cần đếm nhanh. Nhóm 3 người, 5 tuần.
 
@@ -335,7 +332,7 @@ Hai ADR của TV2 chọn **cổng tích hợp + hàng đợi bền** (4,35/5) v�
 
 **Phần tử bị ảnh hưởng:** DO-Prescription, DO-PrescriptionItem, DO-DispenseRecord, DO-OutboxEvent; AF-ManagePrescriptionState; AS-RecordDispense; ART-erx-db.
 
-**Theo biến thể.** B: bản ghi offline mang `source = OFFLINE_SYNC`; khi đồng bộ mỗi bản ghi là ACCEPTED, DUPLICATE (trùng `dispenseId`) hoặc CONFLICT (vượt số còn lại → hàng đối soát cho BR-QuanLy, BR-DuocSi). Thứ tự xử lý theo thời điểm server nhận, **không** theo đồng hồ nhà thuốc. Nhờ ASSUMP-10, xung đột chỉ xảy ra trong nội bộ một nhà thuốc. C: thêm DO-PrescriptionVersion, DO-AmendmentReason; đơn đã cấp một phần không bị thu hồi ngược, phần còn lại đóng (`CLOSED_BY_REVOCATION`) và kê đơn mới nếu cần. A: không đổi mô hình đơn; thêm DO-PatientLink, DO-CodeMapping ở AC-MPI.
+**Biến thể C.** Thêm DO-PrescriptionVersion, DO-AmendmentReason; đơn đã cấp một phần không bị thu hồi ngược, phần còn lại đóng (`CLOSED_BY_REVOCATION`) và kê đơn mới nếu cần.
 
 **Xem lại khi:** luật yêu cầu dựng lại toàn bộ lịch sử ở mức sự kiện (chuyển dần sang C); hoặc bỏ ASSUMP-10 (cần cơ chế giữ chỗ đơn trước khi cấp).
 
@@ -345,7 +342,7 @@ Gap tầng ứng dụng đã nằm trong bảng tổng hợp của TV3 (`05-veri
 
 | Baseline | Target | Loại | Pain point | WP |
 | --- | --- | --- | --- | --- |
-| Mã BN riêng trong HIS-Lite và ClinicSoft | DO-Patient dùng chung, nguồn chuẩn AC-EMR (biến thể A: + DO-PatientLink qua AC-MPI) | Replace | PP-01 | WP-07 |
+| Mã BN riêng trong HIS-Lite và ClinicSoft | DO-Patient dùng chung, nguồn chuẩn AC-EMR | Replace | PP-01 | WP-07 |
 | Lịch hẹn dòng tự do trong Google Sheet | DO-Appointment có khóa khung giờ | Replace | PP-02 | WP-04 |
 | Đơn giấy, bản in từ HIS-Lite | DO-Prescription ký số + DO-PrescriptionItem, trạng thái theo mục 3.3 | New | PP-03 | WP-03 |
 | Danh mục thuốc riêng mỗi phần mềm | DO-Drug theo danh mục quốc gia trong AC-MasterData | Replace | PP-03 | WP-03 |
@@ -358,7 +355,7 @@ Một điểm cần TV3 xác nhận: WP-07 (gộp dữ liệu BN) nằm ở PLT-
 
 ## 7. Ma trận truy vết (RTM)
 
-RTM có 4 yêu cầu lõi (vượt mức ≥3 của đề) cộng 1 hàng riêng cho biến thể được giao; mỗi hàng đi đủ Goal → BPMN → Business → Application → Technology → ADR → cách kiểm chứng. Bản file: `05-verification/rtm.md`.
+RTM có 4 yêu cầu lõi (vượt mức ≥3 của đề) cộng 1 hàng biến thể C; mỗi hàng đi đủ Goal → BPMN → Business → Application → Technology → ADR → cách kiểm chứng. Bản file: `05-verification/rtm.md`.
 
 | Goal | Yêu cầu | BPMN task | Business | Application (AS / AC / DO) | Technology | ADR | Kiểm chứng |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -366,8 +363,6 @@ RTM có 4 yêu cầu lõi (vượt mức ≥3 của đề) cộng 1 hàng riêng
 | G-02 | FR-05 Kê đơn có kiểm tra an toàn, ký số | BP-04.1, BP-04.2, BP-04.3 | BP-04, BS-04, BR-BacSi, BO-DonThuoc | AS-CheckDrugSafety, AS-IssuePrescription / AC-ePrescription (+ AC-EMR, AC-MasterData) / DO-Prescription, DO-Drug | ND-AppCluster, TS-Signing, TS-Database | ADR-004 | E2E: kê thuốc BN dị ứng → cảnh báo chặn → sửa → phát hành |
 | G-04 | FR-07 + NFR-DAT-01 Cấp thuốc, không mất/không trùng | BP-04.4, BP-05.1, BP-05.3 | BP-05, BS-05, BR-DuocSi, BO-PhieuCapThuoc | AS-SendPrescription, AS-ReceivePrescription, AS-RecordDispense / AC-PharmacyGateway / DO-DispenseRecord, DO-OutboxEvent | TS-Messaging, TS-ApiGateway, NW-PartnerChannel | ADR-001, ADR-004 | Gửi cùng `dispenseId` 2 lần → lần 2 trả 200 kết quả cũ; cấp vượt → 409 |
 | G-03 | NFR-SEC-03 100% truy cập có log bất biến | BP-03.2, BP-04.x (BF-01) | BF-01, BS-07, BR-QuanTriBaoMat, BO-NhatKyTruyCap | AS-Authorize, AS-RecordAudit / AC-IAM, AC-Audit / DO-AuditEvent | TS-PolicyDecision, TS-Audit, TS-ObjectStorage (WORM) | ADR-002, ADR-003 | Bác sĩ không có lượt khám mở hồ sơ → 403 + AuditEvent DENIED |
-| G-05 (A) | FR-A1 Ghép định danh 2 cơ sở | BPMN-02A | BP-06A, BR-LeTan | AS-MatchPatient / AC-MPI, AC-IntegrationHub / DO-PatientLink | TS-Messaging, NW-SiteVPN | ADR-001 (A) | Cùng CCCD, khác cách viết tên → hàng xác minh thủ công |
-| G-04 (B) | FR-B3 Chặn cấp trùng khi đồng bộ | BPMN-02B | BP-06B, BR-DuocSi, BR-QuanLy | AS-SyncDispense, AS-ReconcileDispense / AC-PharmacyAgent, AC-Reconciliation | TS-Messaging, ND-PartnerPharmacy | ADR-001, ADR-004 (B) | Lô offline có bản ghi vượt số còn lại → CONFLICT vào hàng đối soát |
 | G-02 (C) | FR-C2 Thu hồi theo trạng thái cấp | BPMN-02C | BP-06C, BR-BacSi, BR-DuocSi | AS-RevokePrescription / AC-ePrescription / DO-PrescriptionVersion, DO-AmendmentReason | TS-Signing, TS-Messaging | ADR-004 (C) | Thu hồi đơn PARTIALLY\_DISPENSED → CLOSED\_BY\_REVOCATION, nhà thuốc ack |
 
 **Chiều ngược** (trả lời "thành phần này tồn tại vì sao?"): ND-MessageBroker → AC-PharmacyGateway → NFR-DAT-01, FR-06 (ADR-001) → G-04. Ràng buộc `qty_dispensed ≤ qty_prescribed` → AS-RecordDispense → NFR-DAT-01 (ADR-004) → G-02, G-04. AC-MasterData → AS-CheckDrugSafety → FR-05 → G-02. Cột "số hình" sẽ điền khi ghép báo cáo.
@@ -376,7 +371,7 @@ RTM có 4 yêu cầu lõi (vượt mức ≥3 của đề) cộng 1 hàng riêng
 
 Lần chạy đầu tiên (2026-11-03) đạt 8/9 mục; mục còn lại chờ file Archi tầng Application.
 
-- [x] Mọi BPMN task có mã BP-0x.y trùng với ArchiMate và có Application Service: đã đối chiếu 16 task luồng chính trong `bpmn/BPMN-01` với bảng 2.3 (ngoại lệ khai báo: BP-05.2 thủ công); 25 task BP-06A/B/C đã gán AS trong `app-catalog.md` mục 6.
+- [x] Mọi BPMN task có mã BP-0x.y trùng với ArchiMate và có Application Service: đã đối chiếu 16 task luồng chính trong `bpmn/BPMN-01` với bảng 2.3 (ngoại lệ khai báo: BP-05.2 thủ công); 8 task BP-06C đã gán AS trong `app-catalog.md` mục 6.
 - [x] Mọi Application Service phục vụ ít nhất 1 Business Process/Function (bảng 2.3).
 - [x] Mọi Application Component chạy trên ít nhất 1 Node/Tech Service (đối chiếu `technology.md` của TV3, kể cả AC-Reporting, AI-PharmacyWebUI).
 - [x] Mọi FR-01…FR-11 có Goal ở trên và ít nhất 1 AS ở dưới (FR-02 → AS-CancelAppointment, FR-06 → AS-SubmitNationalRx, FR-11 → AS-ReportOperations…).
@@ -390,19 +385,17 @@ Lỗi nhất quán đã phát hiện và sửa trong lần này: giả định c
 
 ## 9. Rà file hướng dẫn tham khảo: chỗ cần sửa
 
-File hướng dẫn dùng được làm khung, nhưng có 9 chỗ sai hoặc thiếu liên quan tới phần ứng dụng/dữ liệu; chỗ nào đã xử lý trong tài liệu này thì ghi mục tương ứng.
+File hướng dẫn dùng được làm khung, nhưng có 7 chỗ sai hoặc thiếu liên quan tới phần ứng dụng/dữ liệu; chỗ nào đã xử lý trong tài liệu này thì ghi mục tương ứng.
 
 | # | Vị trí trong hướng dẫn | Vấn đề | Cách làm đúng |
 | --- | --- | --- | --- |
 | 1 | Mục 6.1, mẫu RTM | Tự vi phạm quy tắc "một tên một mã": cùng một hàng ghi "BP-01 Đặt lịch" ở cột BPMN và "Đặt lịch hẹn" ở cột ArchiMate | Dùng đúng mã + tên trong catalog ở mọi cột (mục 7) |
 | 2 | Mục 6.1, hàng NFR-03 | "Role-based access policy" đặt ở cột ArchiMate Business, nhưng đó không phải loại phần tử Business nào | Business: BF-01 + BR-QuanTriBaoMat + BO-ChinhSachTruyCap; chính sách là DO-AccessPolicy ở tầng ứng dụng |
 | 3 | Mục 6.2, mẫu ADR | Bộ tiêu chí và trọng số cố định cho mọi ADR; không nói thang điểm, không nói chiều điểm của "độ phức tạp" | Mỗi ADR tự chọn tiêu chí gắn mã NFR/CON, ghi rõ thang 1–5, "5 = đơn giản/rẻ", có dòng tổng (mục 5) |
-| 4 | Mục 2.2, biến thể B | Quy tắc xung đột "ai cấp trước theo timestamp": đồng hồ của máy đang offline không tin được | Xếp theo thời điểm server nhận + ràng buộc số lượng còn lại (ADR-004, mục B) |
-| 5 | Mục 2.2, biến thể B | Không nói đơn được giao cho một hay nhiều nhà thuốc; nếu nhiều nhà thuốc cùng offline thì không thể chặn trùng, chỉ phát hiện sau | Nêu giả định ASSUMP-10 và hệ quả của nó (mục 0) |
-| 6 | Mục 2.2, biến thể C | State machine ghi `AMENDED → ISSUED v2`, nhưng v2 là bản ghi khác; v1 không "quay lại" ISSUED. Mục 6.4 #3 lại cho `PARTIALLY_DISPENSED → REVOKE_REQUESTED`, mâu thuẫn với câu "đã cấp → không thu hồi" ngay trên | v1 chuyển `SUPERSEDED`, v2 là đơn mới `ISSUED`; cấp một phần thì đóng phần còn lại (`CLOSED_BY_REVOCATION`) (mục 3.3) |
-| 7 | Mục 1.3.2 | Xếp Motivation và Strategy chung "tầng 1". Trong ArchiMate 3.x, Strategy là một tầng riêng còn Motivation là một khía cạnh (aspect) | Vẽ view Strategy (TV1) tách khỏi Motivation |
-| 8 | Mục 4 (giai đoạn 5) và cây repo | Chỉ có Cooperation + Usage; thiếu các góc nhìn Structure, Integration, trình tự mà slide chương 4 (Kiến trúc ứng dụng) dạy; thiếu hoàn toàn nội dung chương 4 (Kiến trúc dữ liệu): 3 mức mô hình, Data Delivery Architecture, Information Value Chain | Bổ sung mục 2.4, 2.5, 3.4, 3.5 |
-| 9 | Mục 5.1 và kế hoạch đã chốt của nhóm | Hướng dẫn giao prototype cho TV3, bản kế hoạch đầu tiên của nhóm lại giao cho TV2 | Đang theo hướng dẫn (TV3 làm prototype, TV2 cung cấp bảng API ở mục 4); cần cả nhóm chốt một lần |
+| 4 | Mục 2.2, biến thể C | State machine ghi `AMENDED → ISSUED v2`, nhưng v2 là bản ghi khác; v1 không "quay lại" ISSUED. Mục 6.4 #3 lại cho `PARTIALLY_DISPENSED → REVOKE_REQUESTED`, mâu thuẫn với câu "đã cấp → không thu hồi" ngay trên | v1 chuyển `SUPERSEDED`, v2 là đơn mới `ISSUED`; cấp một phần thì đóng phần còn lại (`CLOSED_BY_REVOCATION`) (mục 3.3) |
+| 5 | Mục 1.3.2 | Xếp Motivation và Strategy chung "tầng 1". Trong ArchiMate 3.x, Strategy là một tầng riêng còn Motivation là một khía cạnh (aspect) | Vẽ view Strategy (TV1) tách khỏi Motivation |
+| 6 | Mục 4 (giai đoạn 5) và cây repo | Chỉ có Cooperation + Usage; thiếu các góc nhìn Structure, Integration, trình tự mà slide chương 4 (Kiến trúc ứng dụng) dạy; thiếu hoàn toàn nội dung chương 4 (Kiến trúc dữ liệu): 3 mức mô hình, Data Delivery Architecture, Information Value Chain | Bổ sung mục 2.4, 2.5, 3.4, 3.5 |
+| 7 | Mục 5.1 và kế hoạch đã chốt của nhóm | Hướng dẫn giao prototype cho TV3, bản kế hoạch đầu tiên của nhóm lại giao cho TV2 | Đang theo hướng dẫn (TV3 làm prototype, TV2 cung cấp bảng API ở mục 4); cần cả nhóm chốt một lần |
 
 Ngoài ra, khi dùng ví dụ "chi phí tăng tuyến tính thay vì bình phương" (mục 6.4 #1): với 2–3 cơ sở chênh lệch rất nhỏ (1 so với 2 kết nối, 3 so với 3), nên khi bảo vệ hãy nói đúng là lợi ích rõ từ khoảng 4 cơ sở hoặc khi tính cả nhà thuốc vào mạng lưới, để không bị bắt bẻ.
 
